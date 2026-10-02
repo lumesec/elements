@@ -460,7 +460,7 @@ export const bitmap = (rows: readonly string[]): Point[] => {
   return pts;
 };
 
-/* global theme watcher: every pixel component re-reads its palette */
+/* Theme watcher for the whole page: every pixel component re-reads its palette */
 
 /** Connected canvas elements; {@link repaint} refreshes them after a theme change. */
 export const LIVE = new Set<PxBase>();
@@ -480,6 +480,10 @@ if (typeof window !== "undefined") {
   new MutationObserver(repaint).observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["data-theme", "class", "style"],
+  });
+  // a hidden tab drops or holds animation frames; animations that were running carry on when it returns
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) LIVE.forEach((el) => el.resume());
   });
 }
 
@@ -664,6 +668,20 @@ export class PxBase extends Base {
     return getComputedStyle(this).getPropertyValue("--_mono").trim() || "monospace";
   }
 
+  /**
+   * Restart the loop after the tab was hidden: drop a frame request the browser may have discarded and
+   * re-read whether the element is on screen (observing again reports the current intersection).
+   */
+  resume(): void {
+    cancelAnimationFrame(this._raf);
+    this._raf = 0;
+    if (this._io) {
+      this._io.unobserve(this);
+      this._io.observe(this);
+    }
+    this.kick();
+  }
+
   /** Schedule a frame unless one is pending or the element is detached or off screen. */
   kick(): void {
     if (this._raf || !this.isConnected || !this._vis) return;
@@ -828,6 +846,7 @@ function context2d(canvas: HTMLCanvasElement, settings?: CanvasRenderingContext2
  * A class constructor returning `T`. TypeScript only accepts a mixin base whose construct signature takes
  * `...args: any[]` (TS2545), so this alias is the one place the engine spells `any`.
  */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- TS2545: a mixin base must take `...args: any[]`
 export type Constructor<T = object> = new (...args: any[]) => T;
 
 /** A value an element can submit with its form. */

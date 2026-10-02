@@ -7,6 +7,12 @@ updated: "2026-10-01"
 
 <ComponentPreview tag="sv-placement" />
 
+<Callout title="Demo data" type="warning">
+
+The services, hosts, ports and CPU estimates come from the demo inventory; nothing can be set. It cannot show your own data yet, so use it as a template: replace the invented data in its source before it shows anything real. See [Your data](/docs/data).
+
+</Callout>
+
 ## Installation
 
 <Install tag="sv-placement" />
@@ -40,6 +46,7 @@ Events bubble and cross the shadow boundary unless the description says otherwis
 
 - Services are focusable `role="button"` chips labelled with name, host and port. The picked-up chip has `aria-grabbed="true"`.
 - A polite live region reports each move and each port clash; a clash message contains a button that moves the service under the suggested port.
+- Move it as :\<port\> in a port-clash message moves focus to the moved service.
 - Reduced motion: the chip pop-in after a move and the column highlight transitions are switched off.
 
 ## Theming

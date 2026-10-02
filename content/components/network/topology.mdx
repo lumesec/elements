@@ -7,6 +7,12 @@ updated: "2026-10-01"
 
 <ComponentPreview tag="ln-topology" />
 
+<Callout title="Demo data" type="warning">
+
+The devices come from the shared demo network and the link rates are simulated; only `label` and `height` can be set. It cannot show your own data yet, so use it as a template: replace the invented data in its source before it shows anything real. See [Your data](/docs/data).
+
+</Callout>
+
 ## Playground
 
 Change a prop and the component updates. Props marked live animate to the new value; the others rebuild the element.
@@ -31,7 +37,7 @@ The whole site as a graph. Device cards and links are plain interface. The pixel
 
 | Attribute | React prop | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `label` | `label` | `string` | `Innsbruck HQ` | Title shown in the toolbar. Read once when the element connects; later changes are ignored. |
+| `label` | `label` | `string` | `Main site` | Title shown in the toolbar. Read once when the element connects; later changes are ignored. |
 | `height` | `height` | `number` | `560` | Stage height in pixels. Read once when the element connects. When it is not set, stages narrower than 640px size their height to fit the graph. |
 
 ### Events

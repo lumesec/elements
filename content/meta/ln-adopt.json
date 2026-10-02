@@ -23,5 +23,9 @@
     "Shows three built-in discovered devices (a switch, an access point and a camera). No attribute supplies devices; adoption is simulated and gives each device its site name.",
     "Adopt all starts every device that is neither ignored nor adopted, 400 ms apart.",
     "Uses a container query: below 480px the lanes and step labels hide."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The three discovered devices are invented and adoption is simulated; nothing can be set."
+  }
 }

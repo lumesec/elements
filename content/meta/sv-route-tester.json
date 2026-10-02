@@ -19,5 +19,9 @@
   "notes": [
     "Routes against the demo routes in `INFRA`: hosts outside `*.lumesec.local` fail TLS, unknown hosts get 404, the longest matching path wins, routes with SSO required redirect, and the upstream is picked at random from the route's backends.",
     "The field starts with https://api.lumesec.local/v1/infer; no attribute sets it. Example buttons fill in and send sample URLs, including docs.lumesec.local, which has no route."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "Routing follows the demo proxy routes and certificate and the upstream is picked at random; nothing can be set (the URL is typed in)."
+  }
 }

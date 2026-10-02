@@ -275,6 +275,12 @@ function decimalPlaces(step: number) {
   return text.includes(".") ? text.split(".")[1].length : 0;
 }
 
+/**
+ * Round an SVG coordinate to 3 decimals. Server and browser trig can differ in the last digits, and the
+ * ticks render on the server, so unrounded values would not hydrate.
+ */
+const coord = (value: number) => Math.round(value * 1000) / 1000;
+
 /** Tick geometry: with 16 or fewer detents each step gets a major tick plus two minor ones. */
 function buildTicks(min: number, max: number, step: number): Tick[] {
   const detents = Math.round((max - min) / step) + 1;
@@ -290,10 +296,10 @@ function buildTicks(min: number, max: number, step: number): Tick[] {
       degrees,
       major,
       detent: major ? j / perDetent : -1,
-      x1: 74 + Math.sin(radians) * outer,
-      y1: 74 - Math.cos(radians) * outer,
-      x2: 74 + Math.sin(radians) * inner,
-      y2: 74 - Math.cos(radians) * inner,
+      x1: coord(74 + Math.sin(radians) * outer),
+      y1: coord(74 - Math.cos(radians) * outer),
+      x2: coord(74 + Math.sin(radians) * inner),
+      y2: coord(74 - Math.cos(radians) * inner),
     };
   });
 }

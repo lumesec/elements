@@ -16,5 +16,9 @@
   "notes": [
     "The ticker items are built-in demo data (model, latency, errors, agents, uptime); there is no attribute for your own text.",
     "Hover pausing applies to mouse pointers only. The board is 50px tall and scrolls with a CSS transform; the text is set in the monospace font."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The ticker items (model, latency, errors, agents, uptime) are invented; nothing can be set."
+  }
 }

@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./hf-context.tsx.
+ *
+ * Demo data: The 200k window and its four segment sizes are invented; only `addTo()` and `compact()` change
+ * them. It cannot show your own data yet; use it as a template and replace the invented data before it shows
+ * anything real.
  */
 import { HF, bayer, clamp, define, h2, mix, now, reduced, rollText, shake, type PaletteKey } from "@/lib/lumesec/pixel";
 

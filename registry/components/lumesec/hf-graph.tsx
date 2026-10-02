@@ -19,6 +19,8 @@ export interface HfGraphProps extends Omit<LumesecElementProps<HfGraphElement>, 
 /**
  * Agent graph · `<hf-graph>` · LumeSec Elements, Pixel HD.
  * Agent workflow graph that plays a run from lead agent to planner, three parallel agents and a reviewer, with light along live edges.
+ *
+ * Demo data: The agent graph, its labels and the run timings (partly random) are invented; only `label` and `autoplay` can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-hd/graph
  */
 export function HfGraph({ label, autoplay, onDone, ...props }: HfGraphProps) {

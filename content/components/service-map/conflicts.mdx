@@ -7,6 +7,12 @@ updated: "2026-10-01"
 
 <ComponentPreview tag="sv-conflicts" />
 
+<Callout title="Demo data" type="warning">
+
+The four conflicts and their fixes are hard-coded; nothing can be set. It cannot show your own data yet, so use it as a template: replace the invented data in its source before it shows anything real. See [Your data](/docs/data).
+
+</Callout>
+
 ## Installation
 
 <Install tag="sv-conflicts" />
@@ -31,7 +37,7 @@ Events bubble and cross the shadow boundary unless the description says otherwis
 
 ## Accessibility
 
-- Conflicts are a `role="list"`. Each fix is a button that is disabled once pressed.
+- Conflicts are a `role="list"`. Each fix is a button; once pressed it is `aria-disabled` while its row slides out, then focus moves to the next fix, else the previous one, else the list with the all-clear note.
 - A polite live region announces each resolved conflict and how many are left.
 - When none are left, a `role="status"` message says the plan can be applied.
 - Reduced motion: resolved items disappear without sliding out, the counter changes without rolling, and the final pixel burst is skipped.

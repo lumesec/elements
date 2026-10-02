@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./hf-marquee.tsx.
+ *
+ * Demo data: The ten wordmarks are fictional placeholder logos; only `label` can be set. It cannot show your
+ * own data yet; use it as a template and replace the invented data before it shows anything real.
  */
 import { HF, bayer, define, escapeHtml, mix, reduced, rrSdf, type Point } from "@/lib/lumesec/pixel";
 

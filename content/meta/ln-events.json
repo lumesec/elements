@@ -23,5 +23,9 @@
     "Events are picked at random from a built-in pool of 13 demo messages, never the same message twice in a row; no attribute supplies events. The log keeps 40 events and shows the latest 7 that match the filter.",
     "While paused, no events are generated and `event` does not fire.",
     "Uses a container query: below 460px the device column hides."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "Events are picked at random from a built-in pool of demo messages; nothing can be set."
+  }
 }

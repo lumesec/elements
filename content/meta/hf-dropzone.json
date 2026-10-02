@@ -33,5 +33,9 @@
     "Files over 25 MB are marked too large. The limit and the `up to 25 MB each` text are fixed.",
     "Up to six files per batch are listed and the list keeps the five most recent rows; `files` still carries every file.",
     "Not form-associated: a `name` attribute has no effect and files are not submitted with a form."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "Upload progress is simulated on a timer; only the file names and sizes come from the files the user drops."
+  }
 }

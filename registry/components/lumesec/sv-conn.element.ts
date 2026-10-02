@@ -4,6 +4,11 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-conn.tsx.
+ *
+ * Demo data: Connections, protocol, authentication and the connection string come from the demo inventory,
+ * rate, pool use and latency are simulated and the secret is a placeholder; only `from` and `to` (demo service
+ * ids) choose which demo connection is shown. It cannot show your own data yet; use it as a template and
+ * replace the invented data before it shows anything real.
  */
 import {
   Base,

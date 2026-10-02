@@ -11,6 +11,7 @@ import { MobileSheet } from "@/components/site/mobile-sheet";
 import { useSearch } from "@/components/site/search-context";
 import { ThemeToggle } from "@/components/site/theme";
 import { site } from "@/config/site";
+import { useAdminNav } from "@/lib/use-admin-nav";
 import { cn } from "@/lib/utils";
 
 export type NavCollection = { slug: string; title: string; count: number };
@@ -134,19 +135,23 @@ export function Banner() {
   return (
     <div className="relative z-50 bg-foreground text-background">
       <Link
-        href="/components/service-map"
+        href="/docs/data"
         className="group mx-auto flex h-[var(--banner-height)] max-w-[var(--container)] items-center justify-center gap-2 px-4 text-[13px] font-medium"
       >
         <span className="font-mono text-[11px] opacity-60">New</span>
         <span className="h-3 w-px bg-background/25" aria-hidden />
-        <span className="truncate">Service Map: 30 components for hosts, ports and routes</span>
+        <span className="truncate">Your data: charts, lists and meters that take your records</span>
         <ArrowRightIcon size={14} className="shrink-0 transition-transform duration-300 ease-[var(--ease-expo)] group-hover:translate-x-1" />
       </Link>
     </div>
   );
 }
 
-export function Header({ total, collections }: HeaderProps) {
+export function Header({ total: publicTotal, collections: publicCollections }: HeaderProps) {
+  // a signed-in admin also sees the hidden collections
+  const hidden = useAdminNav();
+  const collections = hidden.length ? [...publicCollections, ...hidden.map((c) => ({ slug: c.slug, title: c.title, count: c.count }))] : publicCollections;
+  const total = publicTotal + hidden.reduce((sum, c) => sum + c.count, 0);
   const items = [
     { href: "/components", label: "Components", count: total, Icon: GridIcon },
     { href: "/collections", label: "Collections", count: collections.length, Icon: LayersIcon },

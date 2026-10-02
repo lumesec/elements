@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./ln-firmware.tsx.
+ *
+ * Demo data: The six devices, versions and the rollout itself are simulated; nothing can be set. It cannot
+ * show your own data yet; use it as a template and replace the invented data before it shows anything real.
  */
 import {
   LnBase,
@@ -115,7 +118,7 @@ class LnFirmware extends LnBase {
       @container (max-width: 460px) { .r { grid-template-columns: 22px minmax(0, 1fr) 84px; } .r .v { display: none; } }
       `,
       `<div class="card"><div class="hd"><div><span class="eb">Firmware</span><div class="ti">Staged rollout · ${FW_TARGET}</div></div><div class="hd"><button class="btn" type="button" data-a="pause" disabled>Pause</button><button class="btn pri" type="button" data-a="go">${icon("play")}Start rollout</button></div></div>
-        <div class="lane"><canvas class="fx" aria-hidden="true"></canvas><span class="a">Update server<small>signed</small></span><span></span><span class="b">Innsbruck HQ<small>${FW_DEV.length} devices</small></span></div>
+        <div class="lane"><canvas class="fx" aria-hidden="true"></canvas><span class="a">Update server<small>signed</small></span><span></span><span class="b">Main site<small>${FW_DEV.length} devices</small></span></div>
         <div class="rgs"></div><div class="ft"><span class="msg" aria-live="polite">Each wave waits for 10 min of healthy telemetry before the next one starts.</span></div></div>`,
     );
   }

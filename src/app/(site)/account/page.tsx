@@ -63,7 +63,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             <p className="font-mono text-[11px] text-muted-foreground">Elements Pro</p>
             <h2 className="mt-3 text-[24px] font-medium tracking-[-0.02em]">Templates and composite blocks</h2>
             <p className="mt-2 max-w-[48ch] text-[14.5px] leading-relaxed text-muted-foreground">
-              Application layouts built from these components: network operations, service maps and AI consoles. Pro items will install with a licence key; the free components stay free.
+              Application layouts built from these components: operations dashboards, admin consoles and AI workspaces. Pro items will install with a licence key; the free components stay free.
             </p>
             <div className="mt-6">
               <JoinWaitlist joined={Boolean(row)} />

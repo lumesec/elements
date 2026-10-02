@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-placement.tsx.
+ *
+ * Demo data: The services, hosts, ports and CPU estimates come from the demo inventory; nothing can be set. It
+ * cannot show your own data yet; use it as a template and replace the invented data before it shows anything
+ * real.
  */
 import { Base, INFRA, define, esc, icon, type ServiceType } from "@/lib/lumesec/service";
 
@@ -204,6 +208,8 @@ class SvPlacement extends Base {
       if (!item || !to) return;
       item.port = Number(button.dataset.alt);
       this.move(item, to, true);
+      // the button is replaced by the confirmation: focus the moved service
+      this.focusChip(item.id);
     });
     this.paint();
   }

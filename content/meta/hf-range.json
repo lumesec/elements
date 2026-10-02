@@ -47,5 +47,9 @@
     "Attributes are read when the element connects and are not observed. The thumbs always stay at least one `step` apart.",
     "There is no `value` property; read the range from the `input` and `change` details or from the form data.",
     "The Min and Max fields' native `input` events stay inside the shadow root; only the element's own `input` and `change` events, with `min` and `max` in `detail`, reach the host."
-  ]
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass your histogram as `data` and the count factor as `scale`. Without `data` the histogram is a generated demo distribution."
+  }
 }

@@ -19,6 +19,8 @@ export interface PxHourglassProps extends Omit<LumesecElementProps<PxHourglassEl
 /**
  * Rate-limit hourglass · `<px-hourglass>` · LumeSec Elements, Pixel Lab.
  * Falling-sand hourglass that counts down to a usage reset; the remaining time is derived from the sand left in the top chamber.
+ *
+ * Data: Set `duration` to the seconds left until your limit resets; nothing else is shown.
  * @see https://elements.lumesec.ai/components/pixel-lab/hourglass
  */
 export function PxHourglass({ duration, onFlip, onReset, ...props }: PxHourglassProps) {

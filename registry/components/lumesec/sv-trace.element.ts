@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-trace.tsx.
+ *
+ * Demo data: The two traces and their spans are hard-coded; nothing can be set. It cannot show your own data
+ * yet; use it as a template and replace the invented data before it shows anything real.
  */
 import { Base, clamp, define, esc, hostOf, icon, reduced, svcOf, type Service } from "@/lib/lumesec/service";
 

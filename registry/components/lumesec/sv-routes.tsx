@@ -17,13 +17,15 @@ export interface SvRoutesProps extends Omit<LumesecElementProps<SvRoutesElement>
 /**
  * Routes · `<sv-routes>` · LumeSec Elements, Service Map.
  * Reverse-proxy routes in priority order, reordered by drag or Alt and arrow keys. A route that a broader one above always catches is shadowed.
+ *
+ * Demo data: The routes and their upstreams are the demo inventory; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/service-map/routes
  */
 export function SvRoutes({ onReorder, onChange, ...props }: SvRoutesProps) {
   return useLumesecElement(
     "sv-routes",
     props,
-    {  },
+    {},
     { "reorder": onReorder, "change": onChange },
   );
 }

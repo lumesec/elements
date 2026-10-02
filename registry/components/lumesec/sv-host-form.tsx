@@ -15,13 +15,15 @@ export interface SvHostFormProps extends Omit<LumesecElementProps<SvHostFormElem
 /**
  * Register a host · `<sv-host-form>` · LumeSec Elements, Service Map.
  * Form that registers a host after checking the name is unique and the IPv4 address sits in the chosen network and is not in use.
+ *
+ * Demo data: The networks, hypervisors and the names and addresses it checks against are the demo inventory; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/service-map/host-form
  */
 export function SvHostForm({ onChange, ...props }: SvHostFormProps) {
   return useLumesecElement(
     "sv-host-form",
     props,
-    {  },
+    {},
     { "change": onChange },
   );
 }

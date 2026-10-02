@@ -63,7 +63,7 @@ const KIND_COLOR: Readonly<Record<PiiKind, PaletteKey>> = {
 };
 
 const REDACT_SAMPLE =
-  "Hi, I’m Anna Berger from the Graz office. Please refund the March invoice to IBAN AT61 1904 3002 3457 3201 and send the receipt to anna.berger@example.at. If anything is unclear, call me on +43 660 123 4567.";
+  "Hi, I’m Anna Berger from the Hamburg office. Please refund the March invoice to IBAN DE89 3704 0044 0532 0130 00 and send the receipt to anna.berger@example.com. If anything is unclear, call me on +49 151 2345 6789.";
 
 const WHITE: RGB = [255, 255, 255];
 

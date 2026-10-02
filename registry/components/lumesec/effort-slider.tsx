@@ -103,6 +103,11 @@ export function EffortSlider({
   const arrival = React.useRef<Animation[]>([]);
   const glow = React.useRef<Animation | null>(null);
 
+  function measureCaption() {
+    const half = (captionRef.current?.offsetWidth ?? 0) / 2;
+    if (half) setCaptionHalfWidth(half);
+  }
+
   const loop = useAnimationLoop(panelRef, step);
   const colors = usePalette(panelRef, SLIDER_COLORS, () => loop.kick());
   const dots = useCanvas(dotsRef, (surface) => {
@@ -150,11 +155,6 @@ export function EffortSlider({
   React.useLayoutEffect(() => {
     measureCaption();
   }, [strings.recommended]);
-
-  function measureCaption() {
-    const half = (captionRef.current?.offsetWidth ?? 0) / 2;
-    if (half) setCaptionHalfWidth(half);
-  }
 
   function step(time: number, delta: number) {
     const state = motion.current;

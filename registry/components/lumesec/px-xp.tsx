@@ -19,6 +19,8 @@ export interface PxXpProps extends Omit<LumesecElementProps<PxXpElement>, "level
 /**
  * Level up · `<px-xp>` · LumeSec Elements, Pixel Lab.
  * XP bar with a hot leading edge; when it overflows the bar flashes and the level number bursts into pixels that reassemble as the next level.
+ *
+ * Demo data: The starting XP of 196 is invented; only `level` can be set and `gain()` adds to it. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-lab/xp
  */
 export function PxXp({ level, onGain, onLevelup, ...props }: PxXpProps) {

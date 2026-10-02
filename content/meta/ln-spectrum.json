@@ -23,5 +23,9 @@
     "Shows built-in scan data for 2.4, 5 and 6 GHz; your network is LumeSec Staff. No attribute selects other data; 5 GHz is selected on load.",
     "Candidates are channels 1, 6 and 11 on 2.4 GHz and fixed lists on 5 and 6 GHz. Overlap is weighted by each neighbour's signal strength. Switching band resets the network to its default channel.",
     "The plot is 190 px tall and redraws when the element is resized."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The channel scan of neighbouring networks is invented; nothing can be set."
+  }
 }

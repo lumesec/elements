@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-port-map.tsx.
+ *
+ * Demo data: The hosts and their occupied ports are the demo inventory (plus SSH on 22); nothing can be set.
+ * It cannot show your own data yet; use it as a template and replace the invented data before it shows
+ * anything real.
  */
 import {
   Base,

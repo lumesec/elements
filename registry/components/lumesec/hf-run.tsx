@@ -25,6 +25,8 @@ export interface HfRunProps extends Omit<LumesecElementProps<HfRunElement>, "ste
 /**
  * Agent run · `<hf-run>` · LumeSec Elements, Pixel HD.
  * Simulated agent run: steps show a spinning arc while running and a carved check when done, with elapsed time and tokens on top.
+ *
+ * Demo data: Step durations are random and the token count is generated; only the step labels, `label` and the failing step can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-hd/run
  */
 export function HfRun({ steps, label, autoplay, fail, onStep, onDone, ...props }: HfRunProps) {

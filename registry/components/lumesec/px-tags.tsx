@@ -56,6 +56,27 @@ const EMPTY: readonly string[] = [];
 /** Chips scale in with a little overshoot. */
 const CHIP_IN: Keyframe[] = [{ transform: "scale(.6)", opacity: 0 }, { transform: "none", opacity: 1 }];
 
+/** The pixels of a removed chip: it breaks apart from left to right, starting now. */
+function shatter(rect: Rect): TagPixel[] {
+  const now = performance.now() / 1000;
+  const pixels: TagPixel[] = [];
+  for (let y = rect.y + 2; y < rect.y + rect.height - 1; y += 3) {
+    for (let x = rect.x + 2; x < rect.x + rect.width - 1; x += 3) {
+      pixels.push({
+        x,
+        y,
+        vx: rand(10, 90),
+        vy: rand(-60, 10),
+        age: 0,
+        life: rand(0.35, 0.8),
+        tone: Math.random() * 0.5,
+        delay: now + ((x - rect.x) / rect.width) * 0.15,
+      });
+    }
+  }
+  return pixels;
+}
+
 /**
  * Tag input: Enter or a comma adds the typed text as a chip, Backspace twice on an empty field removes
  * the last chip, and pasting comma-separated text adds each part. New chips spray pixels, duplicates
@@ -229,22 +250,7 @@ export function PxTags({
     const chip = chipRefs.current.get(tag);
     const rect = chip && rectOf(chip);
     if (rect && !prefersReducedMotion()) {
-      // the chip breaks into its pixels, left to right
-      const now = performance.now() / 1000;
-      for (let y = rect.y + 2; y < rect.y + rect.height - 1; y += 3) {
-        for (let x = rect.x + 2; x < rect.x + rect.width - 1; x += 3) {
-          pixels.current.push({
-            x,
-            y,
-            vx: rand(10, 90),
-            vy: rand(-60, 10),
-            age: 0,
-            life: rand(0.35, 0.8),
-            tone: Math.random() * 0.5,
-            delay: now + ((x - rect.x) / rect.width) * 0.15,
-          });
-        }
-      }
+      pixels.current.push(...shatter(rect));
     }
     setTags(tags.filter((_, i) => i !== index));
     markHot(tag, false);

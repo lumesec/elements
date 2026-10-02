@@ -193,11 +193,11 @@ export function BurstLayer({ ref }: { ref: React.Ref<HTMLSpanElement> }) {
  * A burst layer plus a stable function that fires into it.
  *
  * @example
- * const sparks = useBurst();
+ * const { ref: sparksRef, fire: fireSparks } = useBurst();
  * return (
- *   <button className="relative" onClick={(event) => sparks.fire(event.currentTarget)}>
+ *   <button className="relative" onClick={(event) => fireSparks(event.currentTarget)}>
  *     Copy
- *     <BurstLayer ref={sparks.ref} />
+ *     <BurstLayer ref={sparksRef} />
  *   </button>
  * );
  */

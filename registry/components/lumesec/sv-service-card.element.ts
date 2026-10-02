@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-service-card.tsx.
+ *
+ * Demo data: The service, ports and counts come from the demo inventory and the request rate and latency are
+ * simulated; only `svc` (a demo service id) chooses which demo service is shown. It cannot show your own data
+ * yet; use it as a template and replace the invented data before it shows anything real.
  */
 import {
   Base,
@@ -57,7 +61,7 @@ const STYLE = `
       .big { display: flex; align-items: baseline; gap: 8px; } .big b { font-family: var(--_mono); font-size: 24px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .big span { font-size: 12px; color: var(--_muted); }
       svg.spk { width: 100%; height: 48px; display: block; } .spk .l { fill: none; stroke: var(--_fg2); stroke-width: 1.5; } .spk .a { fill: color-mix(in srgb, var(--_fg2) 9%, transparent); } .spk .hd2 { fill: var(--_accent); }
       .kv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .kv div { border: 1px solid var(--_bd); border-radius: 9px; padding: 6px 9px; } .kv small { display: block; font-size: 11px; color: var(--_muted); } .kv b { font-family: var(--_mono); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
-      .ft { display: flex; gap: 8px; justify-content: flex-end; }
+      .ft { display: flex; gap: 8px; justify-content: flex-end; } .ft .btn[aria-disabled="true"] { opacity: .5; cursor: default; } .ft .btn[aria-disabled="true"]:active { transform: none; }
       `;
 
 const TEMPLATE = `<div class="card"><div class="hd"><span class="ibx"></span><span class="tx"><b class="nm"></b><span class="sub hs"></span></span><span class="pill st"></span></div>
@@ -142,19 +146,22 @@ class SvServiceCard extends Base {
     head.setAttribute("cy", String(48 - 2 - (current / max) * 44));
   }
 
-  /** Simulates a restart: the status shows Restarting and the rate drops to zero for 2.2 s, then `restart` fires. */
+  /**
+   * Simulates a restart: the status shows Restarting and the rate drops to zero for 2.2 s, then `restart` fires.
+   * Does nothing while a restart runs. The button is `aria-disabled` meanwhile, not `disabled`, so it keeps the focus.
+   */
   restart(): void {
     const service = this.service;
-    if (!service) return;
+    if (!service || this.restarting) return;
     const button = this.$<HTMLButtonElement>('[data-a="restart"]');
-    button.disabled = true;
+    button.setAttribute("aria-disabled", "true");
     this.restarting = true;
     this.paint();
     this.$(".sr").textContent = `Restarting ${service.name}`;
     setTimeout(
       () => {
         this.restarting = false;
-        button.disabled = false;
+        button.removeAttribute("aria-disabled");
         this.paint();
         this.$(".sr").textContent = `${service.name} is running`;
         this.emit<SvServiceCardRestartDetail>("restart", { service: service.id });

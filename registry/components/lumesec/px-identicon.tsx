@@ -21,7 +21,7 @@ export function PxIdenticon({ onChange, ...props }: PxIdenticonProps) {
   return useLumesecElement(
     "px-identicon",
     props,
-    {  },
+    {},
     { "change": onChange },
   );
 }

@@ -21,6 +21,8 @@ export interface HfRevealProps extends Omit<LumesecElementProps<HfRevealElement>
 /**
  * Secret field · `<hf-reveal>` · LumeSec Elements, Pixel HD.
  * Secret field that hides its value under live static; revealing dissolves the noise outward from the click and re-hides after 15 s.
+ *
+ * Data: Pass the value to hide as `secret`. Without it a demo API key is shown.
  * @see https://elements.lumesec.ai/components/pixel-hd/reveal
  */
 export function HfReveal({ secret, hint, onToggle, onCopy, ...props }: HfRevealProps) {

@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./ln-device-card.tsx.
+ *
+ * Demo data: The device comes from the shared demo network and its rates, CPU and memory are simulated; only
+ * `device` picks which demo record is shown. It cannot show your own data yet; use it as a template and
+ * replace the invented data before it shows anything real.
  */
 import {
   LnBase,

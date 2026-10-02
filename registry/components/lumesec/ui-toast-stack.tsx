@@ -82,7 +82,6 @@ export function UiToastStack({ trigger = true, ref, className, ...props }: UiToa
   const [expanded, setExpanded] = React.useState(false);
   const reduced = useReducedMotion();
   const regionRef = React.useRef<HTMLDivElement>(null);
-  const nodes = React.useRef(new Map<number, HTMLDivElement>());
   const lives = React.useRef(new Map<number, number>());
   const drags = React.useRef(new Map<number, { x: number; time: number }>());
   const removals = React.useRef(new Set<number>());
@@ -150,14 +149,6 @@ export function UiToastStack({ trigger = true, ref, className, ...props }: UiToa
 
   React.useImperativeHandle(ref, () => ({ show }), [show]);
 
-  // new toasts render once below the stack; reading layout commits that start position, so the move up transitions
-  React.useLayoutEffect(() => {
-    const entering = toasts.filter((toast) => toast.entering);
-    if (entering.length === 0) return;
-    for (const toast of entering) nodes.current.get(toast.id)?.getBoundingClientRect();
-    setToasts((list) => list.map((toast) => (toast.entering ? { ...toast, entering: false } : toast)));
-  }, [toasts]);
-
   // timers pause while the stack is expanded or a toast is held
   useInterval(
     () => {
@@ -203,8 +194,11 @@ export function UiToastStack({ trigger = true, ref, className, ...props }: UiToa
             <div
               key={toast.id}
               ref={(node) => {
-                if (node) nodes.current.set(toast.id, node);
-                else nodes.current.delete(toast.id);
+                // a new toast renders once below the stack; reading layout commits that start position, so the move up transitions
+                if (node && toast.entering) {
+                  node.getBoundingClientRect();
+                  updateToast(toast.id, { entering: false });
+                }
               }}
               role="status"
               data-dragging={toast.dragging ? "" : undefined}

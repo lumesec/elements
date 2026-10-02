@@ -7,6 +7,12 @@ updated: "2026-10-01"
 
 <ComponentPreview tag="sv-service-form" />
 
+<Callout title="Demo data" type="warning">
+
+The hosts, ports in use, dependencies and existing routes it checks against are the demo inventory; nothing can be set. It cannot show your own data yet, so use it as a template: replace the invented data in its source before it shows anything real. See [Your data](/docs/data).
+
+</Callout>
+
 ## Installation
 
 <Install tag="sv-service-form" />
@@ -40,6 +46,7 @@ Events bubble and cross the shadow boundary unless the description says otherwis
 - Templates are a `role="radiogroup"` of `role="radio"` buttons with `aria-checked`.
 - Consumes is a `role="group"` of `aria-pressed` toggle buttons. Reverse-proxy exposure is a labelled `role="switch"`.
 - On a validation error the field gets `aria-invalid="true"` and focus, and the message is in an assertive live region. `aria-invalid` is removed once the field is valid: the port is re-checked as it is typed, the name and domain on the next submit. The success message has `role="status"`.
+- Use \<port\> in a port error fills in the field and moves focus to it.
 - Reduced motion: the pixel burst on success is skipped and CSS transitions are switched off.
 
 ## Theming

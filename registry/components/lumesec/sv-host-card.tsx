@@ -17,6 +17,8 @@ export interface SvHostCardProps extends Omit<LumesecElementProps<SvHostCardElem
 /**
  * Host card · `<sv-host-card>` · LumeSec Elements, Service Map.
  * Card for one demo host with kind, address, live CPU and memory, and each service with its ports and request rate.
+ *
+ * Demo data: The host, its services, CPU, memory and request rates come from the demo inventory and are simulated; only `host` (a demo host id) chooses which demo host is shown. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/service-map/host-card
  */
 export function SvHostCard({ host, onRestart, ...props }: SvHostCardProps) {

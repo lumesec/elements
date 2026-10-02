@@ -51,5 +51,9 @@
     "Commands and output are built-in demo content: `help`, `ls`, `test` (also `npm … test`), `deploy`, `ultracode` and `clear`. Anything else prints `command not found`.",
     "The terminal uses fixed dark colours in both themes.",
     "The output area is 196px tall and keeps the last 120 lines."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "Commands and their output are built-in demo content; `print()` adds your own lines."
+  }
 }

@@ -24,5 +24,9 @@
   "notes": [
     "No microphone is used. Audio levels are generated and the transcript is the `text` attribute revealed word by word; listening stops on its own 0.7 seconds after the last word.",
     "The host carries `data-state=\"listening\"` or `data-state=\"closing\"` during those phases."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "No microphone is used and the audio levels are generated; only the transcript can be set with `text`."
+  }
 }

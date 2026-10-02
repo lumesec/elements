@@ -41,5 +41,9 @@
   "notes": [
     "Bar lengths are relative to the largest value.",
     "Rows are built once on connect; attributes are not observed."
-  ]
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass your `label:value` rows as `data` (or the `items` property). Without it the list shows demo file names with invented edit counts."
+  }
 }

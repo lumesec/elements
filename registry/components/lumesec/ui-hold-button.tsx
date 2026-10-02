@@ -54,7 +54,7 @@ export function UiHoldButton({
   const buttonRef = React.useRef<HTMLButtonElement>(null);
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
   const lidRef = React.useRef<SVGGElement>(null);
-  const sparks = useBurst();
+  const { ref: sparksRef, fire: fireSparks } = useBurst();
 
   // hold progress 0–1, the confirm flash and the phase live outside React state: they change every frame
   const hold = React.useRef({ progress: 0, flash: 0, holding: false, phase: "idle" as HoldPhase });
@@ -170,7 +170,7 @@ export function UiHoldButton({
     window.clearTimeout(timers.current.label);
     setLabelState({ kind: "done", direction: 1 });
     if (buttonRef.current) {
-      sparks.fire(buttonRef.current, {
+      fireSparks(buttonRef.current, {
         count: 34,
         colors: ["--destructive", "--lumesec-glint"],
         speed: [70, 230],
@@ -270,7 +270,7 @@ export function UiHoldButton({
           aria-live="polite"
         />
       </span>
-      <BurstLayer ref={sparks.ref} />
+      <BurstLayer ref={sparksRef} />
     </button>
   );
 }

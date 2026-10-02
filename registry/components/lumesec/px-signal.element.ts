@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./px-signal.tsx.
+ *
+ * Demo data: The latency samples, spikes and p50/p95 readout are simulated; nothing can be set. It cannot show
+ * your own data yet; use it as a template and replace the invented data before it shows anything real.
  */
 import { PxBase, clamp, css, define, hash, mix, rand, reduced, rollText } from "@/lib/lumesec/pixel";
 

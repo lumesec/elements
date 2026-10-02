@@ -15,13 +15,15 @@ export interface LnSpectrumProps extends Omit<LumesecElementProps<LnSpectrumElem
 /**
  * Channel scan · `<ln-spectrum>` · LumeSec Elements, Network.
  * Channel scan per band showing each network by width and signal; one button moves your network to the channel with the least overlap.
+ *
+ * Demo data: The channel scan of neighbouring networks is invented; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/network/spectrum
  */
 export function LnSpectrum({ onChannel, ...props }: LnSpectrumProps) {
   return useLumesecElement(
     "ln-spectrum",
     props,
-    {  },
+    {},
     { "channel": onChannel },
   );
 }

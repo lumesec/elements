@@ -21,5 +21,9 @@
   "notes": [
     "With the built-in demo tasks the first one starts checked; custom `items` all start unchecked.",
     "The host gets a `data-all` attribute when every task is checked."
-  ]
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass your tasks in `items`. Without it the list shows demo tasks."
+  }
 }

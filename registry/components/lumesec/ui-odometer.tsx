@@ -130,28 +130,24 @@ export function UiOdometer({
   const stopRepeat = () => window.clearTimeout(repeatTimer.current);
 
   /** Press and hold: one step now, repeats after 380 ms, speeding up; after 14 repeats, four steps at a time. */
-  const stepButtonProps = (direction: 1 | -1) => ({
-    onPointerDown: (event: React.PointerEvent<HTMLButtonElement>) => {
-      if (event.button !== 0) return;
-      event.preventDefault();
-      bump(direction);
-      let repeats = 0;
-      const repeat = () => {
-        repeats++;
-        bump(direction * (repeats > 14 ? 4 : 1));
-        repeatTimer.current = window.setTimeout(repeat, Math.max(45, 110 - repeats * 6));
-      };
-      stopRepeat();
-      repeatTimer.current = window.setTimeout(repeat, 380);
-    },
-    onPointerUp: stopRepeat,
-    onPointerLeave: stopRepeat,
-    onPointerCancel: stopRepeat,
-    // keyboard activation (Enter / Space) arrives as a click with no pointer
-    onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
-      if (event.detail === 0) bump(direction);
-    },
-  });
+  const startRepeat = (event: React.PointerEvent<HTMLButtonElement>, direction: 1 | -1) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    bump(direction);
+    let repeats = 0;
+    const repeat = () => {
+      repeats++;
+      bump(direction * (repeats > 14 ? 4 : 1));
+      repeatTimer.current = window.setTimeout(repeat, Math.max(45, 110 - repeats * 6));
+    };
+    stopRepeat();
+    repeatTimer.current = window.setTimeout(repeat, 380);
+  };
+
+  // keyboard activation (Enter / Space) arrives as a click with no pointer
+  const stepByKey = (event: React.MouseEvent<HTMLButtonElement>, direction: 1 | -1) => {
+    if (event.detail === 0) bump(direction);
+  };
 
   const endDrag = () => {
     if (!drag.current) return;
@@ -197,7 +193,17 @@ export function UiOdometer({
     >
       <span className="text-[12.5px] text-muted-foreground">{label}</span>
       <div className="flex items-center gap-3">
-        <button type="button" aria-label="Decrease" aria-disabled={value <= min} className={STEP_BUTTON_CLASS} {...stepButtonProps(-1)}>
+        <button
+          type="button"
+          aria-label="Decrease"
+          aria-disabled={value <= min}
+          className={STEP_BUTTON_CLASS}
+          onPointerDown={(event) => startRepeat(event, -1)}
+          onPointerUp={stopRepeat}
+          onPointerLeave={stopRepeat}
+          onPointerCancel={stopRepeat}
+          onClick={(event) => stepByKey(event, -1)}
+        >
           <svg viewBox="0 0 14 14" aria-hidden="true" className="size-3.5 fill-none stroke-current [stroke-linecap:round] [stroke-width:2]">
             <path d="M3 7h8" />
           </svg>
@@ -243,7 +249,17 @@ export function UiOdometer({
         >
           {wheels}
         </div>
-        <button type="button" aria-label="Increase" aria-disabled={value >= max} className={STEP_BUTTON_CLASS} {...stepButtonProps(1)}>
+        <button
+          type="button"
+          aria-label="Increase"
+          aria-disabled={value >= max}
+          className={STEP_BUTTON_CLASS}
+          onPointerDown={(event) => startRepeat(event, 1)}
+          onPointerUp={stopRepeat}
+          onPointerLeave={stopRepeat}
+          onPointerCancel={stopRepeat}
+          onClick={(event) => stepByKey(event, 1)}
+        >
           <svg viewBox="0 0 14 14" aria-hidden="true" className="size-3.5 fill-none stroke-current [stroke-linecap:round] [stroke-width:2]">
             <path d="M3 7h8M7 3v8" />
           </svg>

@@ -15,13 +15,15 @@ export interface LnAdoptProps extends Omit<LumesecElementProps<LnAdoptElement>, 
 /**
  * Adoption · `<ln-adopt>` · LumeSec Elements, Network.
  * Devices waiting for adoption; each runs identity check, configuration and firmware while its lane shows data flowing to the device.
+ *
+ * Demo data: The three discovered devices are invented and adoption is simulated; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/network/adopt
  */
 export function LnAdopt({ onAdopt, ...props }: LnAdoptProps) {
   return useLumesecElement(
     "ln-adopt",
     props,
-    {  },
+    {},
     { "adopt": onAdopt },
   );
 }

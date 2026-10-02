@@ -15,13 +15,15 @@ export interface PxDissolveProps extends Omit<LumesecElementProps<PxDissolveElem
 /**
  * Dissolve to delete · `<px-dissolve>` · LumeSec Elements, Pixel Lab.
  * Chat list where deleting a row turns it into pixels sampled from its own text, which drift away left to right before the gap closes.
+ *
+ * Demo data: The five chats are invented; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-lab/dissolve
  */
 export function PxDissolve({ onDelete, ...props }: PxDissolveProps) {
   return useLumesecElement(
     "px-dissolve",
     props,
-    {  },
+    {},
     { "delete": onDelete },
   );
 }

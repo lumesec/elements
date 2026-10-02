@@ -3,11 +3,12 @@ import type { Metadata } from "next";
 import { ComponentsExplorer, type ExplorerCard } from "@/components/gallery/explorer";
 import { SubNavStatic } from "@/components/docs/sub-nav-static";
 import { collections, elementHref, elements, newest } from "@/lib/catalog";
+import { countWord } from "@/lib/utils";
 import { breadcrumbJsonLd, itemListJsonLd, JsonLd, ogImage } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "All components",
-  description: `Browse ${elements.length} interactive components across six collections: controls, meters, dot-matrix displays, network and service maps. Every preview runs live.`,
+  description: `Browse ${elements.length} interactive components across ${countWord(collections.length)} collections: controls, meters, charts and dot-matrix displays. Every preview runs live.`,
   alternates: { canonical: "/components", types: { "text/markdown": "/components.md" } },
   openGraph: { title: "All components", url: "/components", images: ogImage("/components", "All components") },
   twitter: { card: "summary_large_image", images: ogImage("/components", "All components") },
@@ -27,6 +28,7 @@ export default function ComponentsPage() {
     added: e.added,
     group: e.group,
     isNew: fresh.has(e.tag),
+    demo: e.data === "demo",
     keywords: [e.title, e.tag, e.group, ...e.attributes.map((a) => a.name), ...e.events.map((v) => v.name)].join(" ").toLowerCase(),
   }));
   const cols = collections.map((c) => ({ slug: c.slug, title: c.title, count: c.count, summary: c.summary }));

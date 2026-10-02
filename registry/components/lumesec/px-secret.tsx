@@ -15,6 +15,8 @@ export interface PxSecretProps extends Omit<LumesecElementProps<PxSecretElement>
 /**
  * Secret field · `<px-secret>` · LumeSec Elements, Pixel Lab.
  * API key field hidden under crawling pixel noise; holding the eye wipes the noise away and each character decodes before it locks.
+ *
+ * Data: Pass your key as `value`. Without it the field shows a fake demo key.
  * @see https://elements.lumesec.ai/components/pixel-lab/secret
  */
 export function PxSecret({ value, ...props }: PxSecretProps) {
@@ -22,6 +24,6 @@ export function PxSecret({ value, ...props }: PxSecretProps) {
     "px-secret",
     props,
     { "value": value },
-    {  },
+    {},
   );
 }

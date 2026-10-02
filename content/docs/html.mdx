@@ -4,7 +4,7 @@ description: The custom-element collections run without React. Load one ES modul
 updated: "2026-10-02"
 ---
 
-Pixel Lab, Pixel HD, Network and Service Map are standard custom elements. They work in plain HTML and in every framework that renders the DOM, and React is optional for them.
+Pixel Lab and Pixel HD are standard custom elements. They work in plain HTML and in every framework that renders the DOM, and React is optional for them.
 
 Interaction and Pixel UI are native React components. They are installed with the shadcn CLI and have no HTML build.
 
@@ -21,7 +21,7 @@ Each custom element has its own module with its engine inlined. Load it once and
 A collection bundle registers every element in it:
 
 ```html
-<script type="module" src="https://elements.lumesec.ai/cdn/network.js"></script>
+<script type="module" src="https://elements.lumesec.ai/cdn/pixel-hd.js"></script>
 ```
 
 | Bundle | Contains |
@@ -29,8 +29,6 @@ A collection bundle registers every element in it:
 | `/cdn/{tag}.js` | One element and its engine |
 | `/cdn/pixel-lab.js` | Pixel Lab |
 | `/cdn/pixel-hd.js` | Pixel HD |
-| `/cdn/network.js` | Network |
-| `/cdn/service-map.js` | Service Map |
 
 Loading two modules that share an engine is safe: each tag registers once.
 

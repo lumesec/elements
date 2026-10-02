@@ -15,6 +15,8 @@ export interface HfFunnelProps extends Omit<LumesecElementProps<HfFunnelElement>
 /**
  * Funnel · `<hf-funnel>` · LumeSec Elements, Pixel HD.
  * Funnel chart where dots fall through the stages in proportion to conversion and drop-outs turn red and drift off the side.
+ *
+ * Data: Pass your `Label:count` stages as `data`. Without it the funnel shows invented visitor counts.
  * @see https://elements.lumesec.ai/components/pixel-hd/funnel
  */
 export function HfFunnel({ data, ...props }: HfFunnelProps) {
@@ -22,6 +24,6 @@ export function HfFunnel({ data, ...props }: HfFunnelProps) {
     "hf-funnel",
     props,
     { "data": data },
-    {  },
+    {},
   );
 }

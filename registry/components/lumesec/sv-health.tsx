@@ -15,13 +15,15 @@ export interface SvHealthProps extends Omit<LumesecElementProps<SvHealthElement>
 /**
  * Health checks · `<sv-health>` · LumeSec Elements, Service Map.
  * Health checks of demo services with probe, interval, latency and the last 30 results. New results slide in from the right.
+ *
+ * Demo data: The seven checks, their results and latencies are simulated, including random failures; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/service-map/health
  */
 export function SvHealth({ onCheck, ...props }: SvHealthProps) {
   return useLumesecElement(
     "sv-health",
     props,
-    {  },
+    {},
     { "check": onCheck },
   );
 }

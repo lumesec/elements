@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-upstream.tsx.
+ *
+ * Demo data: The route, its backends and weights are hard-coded and open connections are simulated; nothing
+ * can be set. It cannot show your own data yet; use it as a template and replace the invented data before it
+ * shows anything real.
  */
 import {
   Base,
@@ -198,7 +202,7 @@ class SvUpstream extends Base {
       if (!toggle) return;
       const b = this.backends[Number(toggle.dataset.k)];
       b.enabled = !b.enabled;
-      this.paint();
+      this.keepFocus(() => this.paint());
       this.$(".msg").textContent = b.enabled
         ? `${backendLabel(b)} takes traffic again.`
         : `Draining ${backendLabel(b)}: open connections finish, no new requests.`;

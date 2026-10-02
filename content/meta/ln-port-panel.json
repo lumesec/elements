@@ -37,5 +37,9 @@
     "Shows the built-in Core Switch (SW-24 PoE) demo: 16 ports with a connected device, port 5 with its link down, and a 400 W PoE budget. No attribute selects other data.",
     "Port 3 is selected on load. Activity LEDs update every 160 ms while the element is on screen.",
     "The face scrolls horizontally when its container is narrower than the panel."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The switch, its connected devices, speeds, PoE draw and activity LEDs are invented; nothing can be set."
+  }
 }

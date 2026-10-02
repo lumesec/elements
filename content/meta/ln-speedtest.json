@@ -1,31 +1,67 @@
 {
-  "summary": "Speed test that measures latency, then download and upload against a test server, and keeps the three latest results for comparison.",
-  "attributes": [],
+  "summary": "Speed test for latency, download and upload against a test server that keeps the three latest results for comparison; simulated unless you set `measure`.",
+  "attributes": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "WAN 1 · Fibre",
+      "description": "Title above the figure. With `data` or `measure` set and no `label`, the title is \"Internet\"."
+    },
+    {
+      "name": "site",
+      "type": "string",
+      "default": "Main site",
+      "description": "Local end of the lane. With `data` or `measure` set and no `site`, it reads \"This network\"."
+    },
+    {
+      "name": "data",
+      "type": "json",
+      "tsType": "ElementModule.LnSpeedtestDatum | readonly ElementModule.LnSpeedtestDatum[]",
+      "description": "Finished results to show without running: one `{ down, up, ping, jitter?, server?, date? }` record (Mbit/s and ms, `date` as an ISO string or epoch ms) or a list of them, newest first. The first fills the figures; up to three fill the history. Observed."
+    }
+  ],
   "events": [
     {
       "name": "result",
-      "detail": "{ ping: number, down: number, up: number }",
-      "description": "Fires when a run finishes. `ping` is in ms; `down` and `up` are in Mb/s."
+      "detail": "{ ping: number, down: number, up: number, jitter: number | null, server: string | null, date: string, simulated: boolean }",
+      "description": "Fires when a run finishes. `ping` and `jitter` are in ms; `down` and `up` are in Mb/s; `date` is an ISO string. `simulated` is true when the run was the built-in simulation (no `measure` set) and the figures are invented."
     }
   ],
   "methods": [
     {
-      "signature": "run()",
-      "description": "Runs a test and returns a promise that resolves when it finishes. Same as Run test. Calling it during a run starts a second, overlapping run."
+      "signature": "run(): Promise<LnSpeedtestDatum>",
+      "description": "Runs a test and resolves with its result. Same as Run test. With `measure` set it runs your test; without it, a simulation that measures nothing. With only `data` set it rejects (there is nothing to run). If your test throws, the phase line shows the error and the promise rejects. Calling it during a run returns the running test."
     }
   ],
-  "properties": [],
+  "properties": [
+    {
+      "name": "measure",
+      "type": "LnSpeedtestMeasure | null",
+      "description": "Your speed test: `(progress) => Promise<{ down, up, ping, jitter?, server?, date? }>`. Report progress with `progress(phase, value)`, `phase` being `ping`, `download` or `upload` and `value` in ms for ping and Mbit/s otherwise; the figure and the lane traffic follow it, and the resolved result is shown and added to the history. Set it through a ref in React (a function cannot be an attribute)."
+    },
+    {
+      "name": "data",
+      "type": "LnSpeedtestDatum | readonly LnSpeedtestDatum[] | null",
+      "description": "The same results as the `data` attribute, without JSON. Setting it redraws; `null` returns to the demo results (or to none while `measure` is set). Reading it returns the shown results newest first, including runs measured since, or `null` in the demo."
+    }
+  ],
   "keyboard": [],
   "accessibility": [
-    "Run test is a native button, disabled while a test runs.",
-    "The phase line (Measuring latency, Testing download, Testing upload, Done) is `aria-live=\"polite\"`.",
+    "Run test is a native button, disabled while a test runs and hidden while only `data` is set.",
+    "The phase line (Measuring latency, Testing download, Testing upload, Done, Test failed) is `aria-live=\"polite\"`.",
     "The large figure changes many times per second during a run and is not a live region.",
     "The traffic lane canvas is `aria-hidden`."
   ],
-  "motion": "Traffic pixels are not drawn and each measurement step waits 20 ms, so a run takes about 1.4 s instead of about 6 s.",
+  "motion": "Traffic pixels are not drawn. A simulated run waits 20 ms per step, so it takes about 1.4 s instead of about 6 s; your `measure` runs at its own pace.",
   "slots": [],
   "notes": [
-    "Results are simulated against a fixed Vienna test server (about 7 to 9 ms ping, 930 to 950 Mb/s down, 905 to 925 Mb/s up); nothing is measured over the network. Two earlier results are shown on load.",
-    "The React wrapper's `ref` is typed as the element class, so its methods can be called once the element is connected."
-  ]
+    "Without `data` or `measure` everything is simulated: the three results on load are invented, and Run test plays a test against a fixed Frankfurt test server (about 7 to 9 ms ping, 930 to 950 Mb/s down, 905 to 925 Mb/s up) without sending anything over the network. Its `result` event has `simulated: true`.",
+    "With `measure` set, Run test calls your function, animates the figure from its progress reports and shows the result it resolves with. Nothing invented is shown: before the first run the figures read \"—\". The far end of the lane is the result's `server`.",
+    "With only `data` set, the element shows your results and hides Run test. Set both to show past results and measure new ones.",
+    "The React wrapper's `ref` is typed as the element class, so `measure` can be set and `run()` called once the element is connected."
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Set `measure` to run your own test, or pass finished results as `data`; without either the results are invented and Run test is a simulation."
+  }
 }

@@ -28,5 +28,9 @@
     "After a rollout finishes, Start rollout is enabled again; another run repeats the rollout for every ring.",
     "Uses a container query: below 460px the version column hides.",
     "The React wrapper's `ref` is typed as the element (`LnFirmwareElement`), so `run()` can be called on it once the element is connected."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The six devices, versions and the rollout itself are simulated; nothing can be set."
+  }
 }

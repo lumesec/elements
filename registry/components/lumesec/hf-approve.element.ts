@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./hf-approve.tsx.
+ *
+ * Demo data: It starts on, and its Next request button cycles through, four built-in demo requests;
+ * `request()` shows your own. It cannot show your own data yet; use it as a template and replace the invented
+ * data before it shows anything real.
  */
 import { HF, bayer, clamp, define, h2, mix, now, reduced, rollText } from "@/lib/lumesec/pixel";
 

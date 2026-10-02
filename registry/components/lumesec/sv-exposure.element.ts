@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-exposure.tsx.
+ *
+ * Demo data: The five endpoints, their reasons and their traffic are hard-coded; nothing can be set. It cannot
+ * show your own data yet; use it as a template and replace the invented data before it shows anything real.
  */
 import {
   Base,
@@ -181,7 +184,7 @@ class SvExposure extends Base {
       if (x.port === 443) return;
       x.open = !x.open;
       x.stream.ps = [];
-      this.paint();
+      this.keepFocus(() => this.paint());
       this.emit<SvExposureChangeDetail>("change", {
         action: x.open ? "open-port" : "close-port",
         host: x.host,

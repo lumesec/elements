@@ -28,5 +28,9 @@
     "The component does not deploy anything; listen for `deploy` and `live` to drive real work.",
     "The host carries `data-state=\"deploying\"` and then `data-state=\"live\"`; it returns to idle 2.6 seconds after going live.",
     "The track is 56px tall and fills the host's width."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The deploy run and the Live state are simulated on a timer, not on your deploy; only `version` can be set."
+  }
 }

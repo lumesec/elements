@@ -21,7 +21,7 @@ export function PxTokenize({ onChange, ...props }: PxTokenizeProps) {
   return useLumesecElement(
     "px-tokenize",
     props,
-    {  },
+    {},
     { "change": onChange },
   );
 }

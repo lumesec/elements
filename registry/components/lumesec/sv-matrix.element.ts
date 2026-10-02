@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-matrix.tsx.
+ *
+ * Demo data: Consumers, providers and request rates are the demo inventory with simulated live rates; nothing
+ * can be set. It cannot show your own data yet; use it as a template and replace the invented data before it
+ * shows anything real.
  */
 import {
   Base,

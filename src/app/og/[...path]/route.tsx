@@ -1,5 +1,6 @@
 import { collections, elements, getCollection, getElementByPath, totalComponents } from "@/lib/catalog";
 import { renderOg } from "@/lib/og";
+import { countWord } from "@/lib/utils";
 import { componentsSource, docsSource } from "@/lib/source";
 
 export const dynamic = "force-static";
@@ -25,15 +26,15 @@ export async function GET(_req: Request, ctx: { params: Promise<{ path: string[]
     return renderOg({
       eyebrow: "LumeSec Elements · shadcn registry",
       title: "Built in the lab. Shipped to your repo.",
-      description: "Interactive components for React and plain HTML: controls, meters, dot-matrix displays, network and service maps.",
+      description: "Interactive components for React and plain HTML: controls, meters, charts and dot-matrix displays.",
       footer: "npx shadcn add @lumesec/…",
     });
   }
   if (key === "components") {
-    return renderOg({ eyebrow: `Components · ${totalComponents} live previews`, title: "Every component. Running, not pictured.", description: "Six collections in one registry. Every preview is the real element." });
+    return renderOg({ eyebrow: `Components · ${totalComponents} live previews`, title: "Every component. Running, not pictured.", description: `${countWord(collections.length, true)} collections in one registry. Every preview is the real element.` });
   }
   if (key === "collections") {
-    return renderOg({ eyebrow: "Collections", title: "Six collections. One way of moving.", description: collections.map((c) => c.title).join(" · ") });
+    return renderOg({ eyebrow: "Collections", title: `${countWord(collections.length, true)} collections. One way of moving.`, description: collections.map((c) => c.title).join(" · ") });
   }
   if (path[0] === "docs") {
     const page = docsSource.getPage(path.slice(1).filter((s) => s !== "docs"));

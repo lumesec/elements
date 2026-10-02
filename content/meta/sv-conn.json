@@ -20,5 +20,9 @@
   "notes": [
     "Built-in demo data: every direct dependency (`dep` edge) in `INFRA`. Protocol, authentication and pool size follow the provider type; rate, pool use and p95 latency are simulated.",
     "Copy writes the string as displayed: the secret stays masked unless Reveal is on. The secret is a fixed placeholder."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "Connections, protocol, authentication and the connection string come from the demo inventory, rate, pool use and latency are simulated and the secret is a placeholder; only `from` and `to` (demo service ids) choose which demo connection is shown."
+  }
 }

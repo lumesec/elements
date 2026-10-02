@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./hf-carousel.tsx.
+ *
+ * Demo data: The four slides, generated scenes with built-in captions, cannot be replaced; nothing can be set.
+ * It cannot show your own data yet; use it as a template and replace the invented data before it shows
+ * anything real.
  */
 import { HF, bayer, clamp, define, fbm, h2, hash, mix, now, reduced, rollText, type RGB } from "@/lib/lumesec/pixel";
 

@@ -23,5 +23,9 @@
     "Cells run left to right in 16 rows: system ports 0 to 1023 are the first 16 cells, ephemeral ports from 49152 the last four rows.",
     "The free-port check names the usual service of well-known ports and warns about the ephemeral range.",
     "Hovering or clicking the canvas moves the cursor."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The hosts and their occupied ports are the demo inventory (plus SSH on 22); nothing can be set."
+  }
 }

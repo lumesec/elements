@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-vm-stack.tsx.
+ *
+ * Demo data: The two hypervisors, their VMs and capacities are hard-coded and migration is simulated; nothing
+ * can be set. It cannot show your own data yet; use it as a template and replace the invented data before it
+ * shows anything real.
  */
 import {
   Base,
@@ -105,6 +109,7 @@ const STYLE = `
       .vm .mono { margin-left: auto; font-size: 10.5px; color: var(--_muted); }
       .vm.moving { border-style: dashed; }
       .ft { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--_muted); } .ft .btn { margin-left: auto; }
+      .ft .btn[aria-disabled="true"] { opacity: .5; cursor: default; } .ft .btn[aria-disabled="true"]:active { transform: none; }
       @container (max-width: 470px) { .lane { grid-template-columns: 1fr; grid-template-rows: auto 46px auto; } }
       `;
 
@@ -149,16 +154,22 @@ class SvVmStack extends Base {
       if (!button || this.mig) return;
       const vm = button.dataset.n ?? "";
       this.sel = this.sel === vm ? null : vm;
-      this.paint();
+      this.keepFocus(() => this.paint());
     });
     this.$(".ft .btn").addEventListener("click", () => this.migrate());
     this.paint();
   }
 
+  /**
+   * Redraws the cards and the Migrate button. While a migration runs the button is `aria-disabled` rather than
+   * `disabled`, so it keeps the focus; `migrate()` ignores presses meanwhile.
+   */
   private paint(): void {
     HV.forEach((h, k) => this.paintHypervisor(h, k));
     const button = this.$<HTMLButtonElement>(".ft .btn");
-    button.disabled = !this.sel || !!this.mig;
+    button.disabled = !this.sel;
+    if (this.mig) button.setAttribute("aria-disabled", "true");
+    else button.removeAttribute("aria-disabled");
     button.textContent = this.sel ? `Migrate ${this.sel} to ${otherHypervisor(this.place[this.sel])}` : "Migrate";
   }
 
@@ -201,7 +212,7 @@ class SvVmStack extends Base {
     const to = otherHypervisor(this.place[id]);
     const migration: Migration = { vm: id, from: this.place[id], to, p: 0, t0: performance.now() };
     this.mig = migration;
-    this.paint();
+    this.keepFocus(() => this.paint());
     this.kick();
     const duration = reduced() ? 50 : 2600 + vm.mem * 30;
     const msg = this.$(".msg");
@@ -209,7 +220,7 @@ class SvVmStack extends Base {
       this.place[id] = to;
       this.mig = null;
       msg.textContent = `${id} now runs on ${to}. Downtime 38 ms.`;
-      this.paint();
+      this.keepFocus(() => this.paint());
       this.emit<SvVmStackChangeDetail>("change", { action: "migrate", vm: id, to });
     };
     const step = (): void => {

@@ -24,5 +24,9 @@
   "notes": [
     "The mock app and its four steps are built in. The tour targets elements inside the component and cannot point at your page.",
     "The frame is 236px tall. Next reads Done on the last step."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The mock app and its four tour steps are built in; nothing can be set."
+  }
 }

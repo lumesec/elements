@@ -57,5 +57,9 @@
     "The secret is plain text in the shadow DOM and is only masked visually; scripts on the page can read it.",
     "The `API key` label text is fixed.",
     "When the clipboard write fails, for example outside a secure context, the button shows `Failed` instead of `Copied` and there is no green flash; `copy` still fires, with `ok: false`."
-  ]
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass the value to hide as `secret`. Without it a demo API key is shown."
+  }
 }

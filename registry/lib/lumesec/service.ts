@@ -352,6 +352,16 @@ interface Timer {
   fn: () => void;
 }
 
+/** Selectors that find a focused control again after its list was re-rendered; see `Base.keepFocus`. */
+function focusKey(el: HTMLElement): { exact: string; row: string | null } | null {
+  const data = [...el.attributes].filter((a) => a.name.startsWith("data-"));
+  if (!data.length) return null;
+  const cls = el.classList[0] ? `.${CSS.escape(el.classList[0])}` : "";
+  const exact = el.localName + cls + data.map((a) => `[${a.name}="${CSS.escape(a.value)}"]`).join("");
+  const k = el.closest<HTMLElement>("[data-k]")?.dataset.k;
+  return { exact, row: k === undefined ? null : `[data-k="${CSS.escape(k)}"]:not(button, input, select)` };
+}
+
 /**
  * Base class of every Service Map element: shadow root with the tokens, palette, canvas sizing, a render loop
  * that sleeps while nothing moves or the element is off screen, and live-data timers.
@@ -420,6 +430,22 @@ export class Base extends HTMLElementBase {
   num(name: string, fallback: number): number {
     const value = parseFloat(this.getAttribute(name) ?? "");
     return Number.isFinite(value) ? value : fallback;
+  }
+
+  /**
+   * Runs `render`, which rebuilds part of the shadow DOM, and puts focus back on the control that had it: the
+   * new element with the same tag, class and `data-*` attributes. When that control is gone (Renew after a
+   * renewal), focus moves to the first control left in the same row (same `data-k`).
+   */
+  keepFocus(render: () => void): void {
+    const active = this.root.activeElement;
+    const key = active instanceof HTMLElement ? focusKey(active) : null;
+    render();
+    if (!key || this.root.activeElement === active) return;
+    const next =
+      this.root.querySelector<HTMLElement>(key.exact) ??
+      (key.row ? this.root.querySelector<HTMLElement>(`${key.row} :is(button, input, select, [tabindex])`) : null);
+    next?.focus();
   }
 
   /** The resolved theme palette, read on first use and again after a theme change. */
@@ -1303,7 +1329,7 @@ const isIconName = (k: string): k is IconName => Object.hasOwn(ICON, k);
 /** Icon SVG markup for a name; unknown names get the `api` icon. */
 export const icon = (k: string): string => (isIconName(k) ? ICON[k] : ICON.api);
 
-/* shared demo infrastructure: Innsbruck HQ · Production
+/* shared demo infrastructure: Main site · Production
    hosts carry services; services listen on ports; edges say who consumes whom
    (route = via the reverse proxy, dep = direct, scrape = monitoring). */
 
@@ -1394,7 +1420,7 @@ export interface Infra {
   routes: Route[];
 }
 
-/** Shared demo infrastructure: Innsbruck HQ · Production. */
+/** Shared demo infrastructure: Main site · Production. */
 export const INFRA: Infra = {
   env: "Production",
   hosts: [

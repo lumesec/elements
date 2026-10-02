@@ -157,6 +157,9 @@ function reactPage(el, meta, push) {
 
 /* ---------------------------------------------------------------- custom element page */
 
+/** Attribute type for the table: JSON attributes show the record type they hold. */
+const attrType = (a) => (a.type === "json" && a.tsType ? `${a.tsType.replace(/ElementModule\./g, "")} (JSON)` : (a.type ?? "string"));
+
 function elementPage(el, meta, push) {
   if (meta?.attributes?.length) push("## Playground", "", "Change a prop and the component updates. Props marked live animate to the new value; the others rebuild the element.", "", `<Playground tag="${el.tag}" />`, "");
   push("## Installation", "", `<Install tag="${el.tag}" />`, "");
@@ -173,7 +176,7 @@ function elementPage(el, meta, push) {
   if (attrs.length) {
     const reactProp = (name) => el.attributes.find((a) => a.name === name)?.prop ?? name.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
     push("### Attributes", "", "| Attribute | React prop | Type | Default | Description |", "| --- | --- | --- | --- | --- |");
-    for (const a of attrs) push(`| ${codeCell(a.name)} | ${codeCell(reactProp(a.name))} | ${codeCell(a.type ?? "string")} | ${a.default !== undefined && a.default !== "" ? codeCell(a.default) : "—"} | ${cell(a.description) || "—"} |`);
+    for (const a of attrs) push(`| ${codeCell(a.name)} | ${codeCell(reactProp(a.name))} | ${codeCell(attrType(a))} | ${a.default !== undefined && a.default !== "" ? codeCell(a.default) : "—"} | ${cell(a.description) || "—"} |`);
     push("");
   }
   if (events.length) {
@@ -211,11 +214,29 @@ function elementPage(el, meta, push) {
 
 /* ---------------------------------------------------------------- page */
 
+/** Says right under the preview whether the component takes your data or only shows demo data. */
+function dataCallout(meta, push) {
+  const d = meta?.data;
+  if (d?.kind === "demo") {
+    push(
+      `<Callout title="Demo data" type="warning">`,
+      "",
+      `${mdx(d.note)} It cannot show your own data yet, so use it as a template: replace the invented data in its source before it shows anything real. See [Your data](/docs/data).`,
+      "",
+      "</Callout>",
+      "",
+    );
+  } else if (d?.kind === "input") {
+    push(`<Callout title="Your data">`, "", `${mdx(d.note)} See [Your data](/docs/data).`, "", "</Callout>", "");
+  }
+}
+
 function page(el, meta) {
   const lines = [];
   const push = (...l) => lines.push(...l);
   push("---", `title: ${JSON.stringify(el.title)}`, `description: ${JSON.stringify(summaryOf(el, meta))}`, `tag: ${el.tag}`, `updated: "${el.added}"`, "---", "");
   push(`<ComponentPreview tag="${el.tag}" />`, "");
+  dataCallout(meta, push);
   if (el.kind === "react") reactPage(el, meta, push);
   else elementPage(el, meta, push);
   push(`<RelatedComponents tag="${el.tag}" />`, "");

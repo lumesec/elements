@@ -43,5 +43,9 @@
   "notes": [
     "Runs on built-in demo data: a 200k window holding System 8k, Tools 14k, Files 46k and Conversation 62k. There are no attributes for capacity or segment sizes.",
     "The buttons `Send a message (+6k)`, `Attach file (+18k)` and `Compact` are always shown."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The 200k window and its four segment sizes are invented; only `addTo()` and `compact()` change them."
+  }
 }

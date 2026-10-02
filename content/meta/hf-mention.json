@@ -36,5 +36,9 @@
     "The list opens after an `@` at the start of the text or after whitespace, followed by letters, digits, `.`, `/`, `_` or `-`.",
     "Only mentions from the built-in list are drawn as chips. The textarea grows with its content from a minimum of 92px.",
     "The inner textarea's native `input` events stay inside the shadow root, so `input` listeners on the host receive one event per keystroke, the element's own, with `detail.value`."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The six suggestions (files, people and an agent) are invented; only `label`, `placeholder` and `value` can be set."
+  }
 }

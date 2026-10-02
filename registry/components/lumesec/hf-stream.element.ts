@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./hf-stream.tsx.
+ *
+ * Demo data: The streaming, its timing and the tokens-per-second figures are simulated; only the `text` can be
+ * set. It cannot show your own data yet; use it as a template and replace the invented data before it shows
+ * anything real.
  */
 import { HF, bayer, clamp, define, h2, mix, now, reduced, sparkSdf } from "@/lib/lumesec/pixel";
 

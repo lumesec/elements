@@ -17,6 +17,8 @@ export interface HfTerminalProps extends Omit<LumesecElementProps<HfTerminalElem
 /**
  * Terminal · `<hf-terminal>` · LumeSec Elements, Pixel HD.
  * Simulated shell with phosphor-flash output, dotted progress bars and a glowing block caret; runs a set of built-in demo commands.
+ *
+ * Demo data: Commands and their output are built-in demo content; `print()` adds your own lines. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-hd/terminal
  */
 export function HfTerminal({ autorun, onCommand, ...props }: HfTerminalProps) {

@@ -19,6 +19,8 @@ export interface PxDeployProps extends Omit<LumesecElementProps<PxDeployElement>
 /**
  * Slide to deploy · `<px-deploy>` · LumeSec Elements, Pixel Lab.
  * Slide-to-deploy control whose pixel trail heats up as you drag; releasing past 90% bursts, runs a deploy scan and shows Live.
+ *
+ * Demo data: The deploy run and the Live state are simulated on a timer, not on your deploy; only `version` can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-lab/deploy
  */
 export function PxDeploy({ version, onDeploy, onLive, ...props }: PxDeployProps) {

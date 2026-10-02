@@ -21,5 +21,9 @@
   "notes": [
     "The categories are built-in demo data: Projects 3.2 GB, Files 2.1 GB, Chats 1.5 GB, Memory 0.9 GB and Free 2.3 GB, out of 10 GB.",
     "The ring is a fixed 200 by 200px, with the legend beside it or below it when space is narrow."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The storage categories and their sizes are invented; nothing can be set."
+  }
 }

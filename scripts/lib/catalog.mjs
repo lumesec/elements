@@ -48,6 +48,7 @@ export const COLLECTIONS = [
     slug: "network",
     title: "Network",
     prefix: "ln-",
+    hidden: true,
     summary: "Topology, devices, traffic and security, with the traffic as the only pixels.",
     description:
       "Thirty components for running a site network. Devices, links and labels are regular interface. The pixels are traffic, and their density follows the measured rate.",
@@ -56,11 +57,23 @@ export const COLLECTIONS = [
     slug: "service-map",
     title: "Service Map",
     prefix: "sv-",
+    hidden: true,
     summary: "Hosts, ports, services and routes on one map, with requests as pixels.",
     description:
       "An application layout and thirty components for servers: hosts, virtual machines, containers, ports, dependencies and reverse-proxy routes.",
   },
 ];
+
+/**
+ * Collections only a signed-in admin sees. Everywhere public they do not exist: no pages, lists, search,
+ * registry items, CDN modules, sitemap, llms.txt or counts. Their pages are served at the same URLs through
+ * the admin-only `/staff` routes (see the rewrites in next.config.ts).
+ */
+export const HIDDEN_COLLECTIONS = COLLECTIONS.filter((c) => c.hidden);
+/** Tag prefixes of the hidden collections, for example `ln-`. */
+export const HIDDEN_PREFIXES = HIDDEN_COLLECTIONS.map((c) => c.prefix);
+/** Engines (registry/lib/lumesec/{name}.ts) used only by hidden collections. */
+export const HIDDEN_ENGINES = ["network", "service"];
 
 /** Source kits in catalog order. `added` dates order the "newest" sort. */
 export const KITS = [
@@ -142,6 +155,7 @@ export const LIB_MODULES = {
   sparks: ["Sparks", "Square pixel sparks, in a canvas or as a one-off burst over a component."],
   "roll-text": ["Rolling text", "Text that rolls over a horizontal axis when it changes."],
   "use-controllable-state": ["Controllable state", "State that can be controlled or uncontrolled, like a native input."],
+  data: ["Data inputs", "Reads and validates the JSON `data` attribute and property that custom elements take for your records."],
   fuzzy: ["Fuzzy match", "Fuzzy matching and match highlighting for search and command lists."],
   react: ["React bindings", "Renders LumeSec custom elements from React 19 and wires their custom events."],
   pixel: ["Pixel engine", "Runtime for the Pixel Lab and Pixel HD custom elements: theme tokens, base element, animation loop, drawing helpers."],

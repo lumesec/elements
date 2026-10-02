@@ -39,9 +39,9 @@ Files you edit:
 | Path | Contents |
 | --- | --- |
 | `registry/components/lumesec/{tag}.tsx` | Native React component (Interaction, Pixel UI) |
-| `registry/components/lumesec/{tag}.element.ts` | Custom element (Pixel Lab, Pixel HD, Network, Service Map) |
+| `registry/components/lumesec/{tag}.element.ts` | Custom element (Pixel Lab, Pixel HD) |
 | `registry/examples/{tag}-demo.tsx` | Live demo of a React component |
-| `registry/lib/lumesec/` | Shared modules, the engines (`pixel.ts`, `network.ts`, `service.ts`) and the React bindings (`react.ts`) |
+| `registry/lib/lumesec/` | Shared modules, the engine (`pixel.ts`) and the React bindings (`react.ts`) |
 | `content/catalog.json` | One curated entry per component: title, description, collection, group, layout, demo markup |
 | `content/meta/{tag}.json` | Verified API notes: props or attributes, events, keyboard, accessibility, motion, usage |
 | `content/docs/*.mdx` | The guides |
@@ -124,7 +124,7 @@ the site type-checks under `strict`, and that every usage snippet in the docs ty
 ## Commit messages
 
 - Write the subject in the imperative mood, at most 72 characters, without a trailing period:
-  `Fix focus loss in sv-exposure after a row click`, not `Fixed focus bug.`
+  `Fix focus loss in hf-tree after a row click`, not `Fixed focus bug.`
 - Start with the tag when the change concerns one component: `px-tabs: Measure the underline against the
   tab list`.
 - Use the body, wrapped at 72 characters, to explain why. Reference the issue: `Fixes #123`.

@@ -21,7 +21,7 @@ export function PxCharge({ onGenerate, ...props }: PxChargeProps) {
   return useLumesecElement(
     "px-charge",
     props,
-    {  },
+    {},
     { "generate": onGenerate },
   );
 }

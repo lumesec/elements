@@ -7,6 +7,18 @@ updated: "2026-10-01"
 
 <ComponentPreview tag="sv-certs" />
 
+<Callout title="Your data">
+
+Pass your certificates as `data` (name, expiry or days left, usage, auto-renew); without it the list shows demo certificates and a simulated renewal. See [Your data](/docs/data).
+
+</Callout>
+
+## Playground
+
+Change a prop and the component updates. Props marked live animate to the new value; the others rebuild the element.
+
+<Playground tag="sv-certs" />
+
 ## Installation
 
 <Install tag="sv-certs" />
@@ -21,20 +33,34 @@ Certificates by remaining lifetime, what uses them and whether they renew on the
 
 ## API reference
 
+### Attributes
+
+| Attribute | React prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `data` | `data` | `readonly SvCertsDatum[] (JSON)` | — | Your certificates, in display order: `{ name, expires \| daysLeft, id?, issuer?, issued?, lifetimeDays?, usedBy?, autoRenew?, renewing? }` (dates as ISO strings or epoch ms). Entries without a name or without `expires` and `daysLeft` are dropped. Observed: changing it re-renders the list. Without it the list shows demo certificates. |
+
 ### Events
 
 Events bubble and cross the shadow boundary unless the description says otherwise.
 
 | Event | React prop | Detail | Description |
 | --- | --- | --- | --- |
-| `change` | `onChange` | `{ action: 'auto-renew', cert: string, on: boolean } \| { action: 'renew-cert', cert: string }` | Fires when auto-renew is toggled or a renewal finishes. `cert` is the common name, for example `s3.lumesec.local`. |
+| `change` | `onChange` | `{ action: 'auto-renew', cert: string, id: string, on: boolean } \| { action: 'renew-cert', cert: string, id: string }` | Fires when auto-renew is toggled or a renewal is requested. `cert` is the common name, for example `s3.lumesec.local`; `id` is the certificate's `id` from `data`, or its common name. With `data`, `renew-cert` fires when Renew is pressed and your app does the renewal; in demo mode it fires when the simulated renewal finishes. |
+
+### Properties
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `data` | `readonly SvCertsDatum[] \| null` | The same certificates as the `data` attribute, without JSON. Setting it re-renders the list; `null` returns to the demo certificates. Reading it returns your certificates as parsed (dates as ISO strings, auto-renew as currently switched) or `null`. |
 
 ## Accessibility
 
-- Certificates are a `role="list"`. Each lifetime bar is `role="meter"` with `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and a label that states the days left.
-- Auto-renew controls are `role="switch"` elements labelled Auto-renew plus the certificate name.
-- The summary of certificates expiring within 14 days is a polite live region.
-- Reduced motion: a renewal completes after 50 ms instead of 1.4 s and the pixel burst is skipped.
+- Certificates are a `role="list"`. Each lifetime bar is `role="meter"` with `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and a label that states the days left, or that the certificate expires today or has expired.
+- Auto-renew controls are `role="switch"` elements labelled Auto-renew plus the certificate name. Renew buttons are labelled Renew plus the certificate name.
+- A pending renewal shows Renewing… with `aria-disabled="true"` rather than `disabled`, so the focused button keeps focus; presses are ignored while it is pending.
+- Focus stays on the switch or button that had it when the list re-renders after an interaction or a `data` change. When Renew disappears after a renewal, focus moves to the auto-renew switch of the same row.
+- The summary of expired certificates and those expiring within 14 days is a polite live region.
+- Reduced motion: a demo renewal completes after 50 ms instead of 1.4 s and the pixel burst is skipped.
 
 ## Theming
 
@@ -46,7 +72,12 @@ To restyle only LumeSec elements, set the matching `--ui-*` overrides: `--ui-bor
 
 ## Notes
 
-- Built-in demo data: five certificates from the internal CA (*.lumesec.local, id.lumesec.local, s3.lumesec.local, ldap.auth-01, db-01.lumesec.local). No attribute selects a record.
-- Lifetime turns red at 7 days or fewer and amber at 21 or fewer. Renew restores the full lifetime.
+- Without `data` the list is the demo list: five invented certificates from an internal CA (*.lumesec.local, id.lumesec.local, s3.lumesec.local, ldap.auth-01, db-01.lumesec.local) and Renew is simulated. Set `data` to show your certificates; an empty array shows No certificates.
+- Days left are computed from `expires` (and refreshed hourly), else taken from `daysLeft`. The meter length is `lifetimeDays`, else the time from `issued` to `expires`, else 90 days or the days left if more. A certificate past its expiry shows Expired.
+- Lifetime turns red at 7 days or fewer and amber at 21 or fewer. Renew appears at 21 days or fewer, or while a renewal is pending.
+- With `data`, Renew only fires `change` (`renew-cert`) and shows Renewing… until your app changes that certificate in `data`, for example a new `expires`; a longer lifetime then gets the renewal burst. To end a failed renewal, change the entry (for example set `renewing: false`). `renewing: true` shows Renewing… on its own. In demo mode Renew restores the full lifetime after 1.4 s.
+- The auto-renew switch flips at once and fires `change`; the next `data` from your app wins.
+- The issuer shows under the name when there is no `usedBy`, and in the tooltip of the name.
+- `data` is observed.
 
 <RelatedComponents tag="sv-certs" />

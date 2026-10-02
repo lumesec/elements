@@ -8,7 +8,7 @@ import type * as ElementModule from "@/components/lumesec/sv-map.element";
 export type SvMapElement = ElementModule.SvMap;
 
 export interface SvMapProps extends Omit<LumesecElementProps<SvMapElement>, "label" | "height" | "fill" | "onSelect" | "onFollow" | "onChange" | "onMove"> {
-  /** Title shown in the toolbar. Read once on first connect. Default: `Innsbruck HQ · Production`. */
+  /** Title shown in the toolbar. Read once on first connect. Default: `Main site · Production`. */
   label?: string;
   /** Stage height in pixels. Without it the stage is 600 px tall in wide containers and sizes itself to the content under 640 px. Read once on first connect. Default: `600`. */
   height?: number;
@@ -27,6 +27,8 @@ export interface SvMapProps extends Omit<LumesecElementProps<SvMapElement>, "lab
 /**
  * Service map · `<sv-map>` · LumeSec Elements, Service Map.
  * Pan-and-zoom map of demo hosts and their services, linked by proxy routes and dependencies that carry live request traffic.
+ *
+ * Demo data: Hosts, services, links and routes are the demo inventory and the request rates are simulated; only the title (`label`) can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/service-map/map
  */
 export function SvMap({ label, height, fill, onSelect, onFollow, onChange, onMove, ...props }: SvMapProps) {

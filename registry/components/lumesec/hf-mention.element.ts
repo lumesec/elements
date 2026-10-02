@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./hf-mention.tsx.
+ *
+ * Demo data: The six suggestions (files, people and an agent) are invented; only `label`, `placeholder` and
+ * `value` can be set. It cannot show your own data yet; use it as a template and replace the invented data
+ * before it shows anything real.
  */
 import {
   FormMixin,

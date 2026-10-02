@@ -17,13 +17,15 @@ export interface HfDropzoneProps extends Omit<LumesecElementProps<HfDropzoneElem
 /**
  * Drop zone · `<hf-dropzone>` · LumeSec Elements, Pixel HD.
  * File drop zone drawn as a ripple simulation; dropped or picked files are listed with a simulated dotted progress bar.
+ *
+ * Demo data: Upload progress is simulated on a timer; only the file names and sizes come from the files the user drops. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-hd/dropzone
  */
 export function HfDropzone({ onFiles, onUploaded, ...props }: HfDropzoneProps) {
   return useLumesecElement(
     "hf-dropzone",
     props,
-    {  },
+    {},
     { "files": onFiles, "uploaded": onUploaded },
   );
 }

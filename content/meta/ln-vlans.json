@@ -33,5 +33,9 @@
     "Validation: a name of 1 to 24 characters; a unique VLAN ID from 1 to 4094; a subnet in CIDR form with a prefix from /16 to /30; with DHCP on, a range that starts at 2 or higher, ends above its start and fits the subnet.",
     "Create network adds one draft at a time with the next free VLAN ID from 70 upward in steps of 10. VLAN 1 (Management) cannot be deleted.",
     "Uses a container query: below 500px the lease and isolation columns hide."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The six networks and their changing lease counts are invented; nothing can be set."
+  }
 }

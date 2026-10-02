@@ -7,9 +7,13 @@ import { CloseIcon } from "@/components/icons";
 import { SidebarNav } from "@/components/docs/sidebar";
 import { SubNav } from "@/components/docs/sub-nav";
 import type { Nav } from "@/lib/nav";
+import { useAdminNav } from "@/lib/use-admin-nav";
 
 /** Sub-navigation, the sidebar column and its mobile drawer around the docs pages. */
-export function DocsFrame({ nav, children }: { nav: Nav; children: React.ReactNode }) {
+export function DocsFrame({ nav: publicNav, children }: { nav: Nav; children: React.ReactNode }) {
+  // a signed-in admin also sees the hidden collections
+  const hidden = useAdminNav();
+  const nav = React.useMemo(() => (hidden.length ? { ...publicNav, collections: [...publicNav.collections, ...hidden] } : publicNav), [publicNav, hidden]);
   const [drawer, setDrawer] = React.useState(false);
   const pathname = usePathname();
   React.useEffect(() => setDrawer(false), [pathname]);
@@ -24,7 +28,7 @@ export function DocsFrame({ nav, children }: { nav: Nav; children: React.ReactNo
     };
   }, [drawer]);
 
-  const cols = nav.collections.map((c) => ({ slug: c.slug, title: c.title, count: c.count }));
+  const cols = publicNav.collections.map((c) => ({ slug: c.slug, title: c.title, count: c.count }));
 
   return (
     <>

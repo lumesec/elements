@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-host-list.tsx.
+ *
+ * Demo data: Hosts, addresses and ports are the demo inventory and CPU is simulated; nothing can be set. It
+ * cannot show your own data yet; use it as a template and replace the invented data before it shows anything
+ * real.
  */
 import { Base, INFRA, clamp, define, esc, hostOf, icon, walk, type Host, type HostKind } from "@/lib/lumesec/service";
 
@@ -137,7 +141,7 @@ class SvHostList extends Base {
     const pick = (row: HTMLElement): void => {
       const host = row.dataset.h ?? "";
       this.selected = host;
-      this.paint();
+      this.keepFocus(() => this.paint());
       this.emit<{ host: string }>("select", { host });
     };
     const tbody = this.$("tbody");

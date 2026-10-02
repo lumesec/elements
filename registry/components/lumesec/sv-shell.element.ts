@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-shell.tsx.
+ *
+ * Demo data: The navigation counts, the site name and the agent-sync clock are fixed demo values; the
+ * pending-changes queue lists the real `change` events of its children. It cannot show your own data yet; use
+ * it as a template and replace the invented data before it shows anything real.
  */
 import {
   Base,
@@ -171,6 +175,7 @@ const STYLE = `
       .chg { position: relative; display: flex; align-items: center; gap: 8px; }
       .count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--_raised); font-family: var(--_mono); font-size: 11px; font-variant-numeric: tabular-nums; }
       .chg[data-n="0"] .count { color: var(--_muted); }
+      .chg .btn[aria-disabled="true"] { opacity: .5; cursor: default; } .chg .btn[aria-disabled="true"]:active { transform: none; }
       .pop { position: absolute; top: calc(100% + 8px); right: 0; width: 320px; max-width: calc(100vw - 40px); background: var(--_bg); border: 1px solid var(--_bd); border-radius: 12px; box-shadow: var(--_shm); padding: 10px; z-index: 40; display: grid; gap: 8px; }
       .pop ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; max-height: 220px; overflow: auto; }
       .pop li { display: flex; gap: 8px; align-items: baseline; font-size: 12px; padding: 6px 4px; border-top: 1px solid var(--_bd); }
@@ -203,7 +208,7 @@ const TEMPLATE = `<div class="app"><aside class="side" aria-label="Main navigati
         <nav>${NAV_HTML}</nav>
         <div class="foot"><i class="dot live"></i><span>Agents in sync · <span class="mono tn sync">just now</span></span></div></aside>
         <div class="scrim"></div>
-        <div class="mainc"><header class="top"><button class="menu" type="button" aria-label="Open navigation">${icon("menu")}</button><div class="crumb"><span>Innsbruck HQ</span><span>/</span><b class="cur">Service map</b></div>
+        <div class="mainc"><header class="top"><button class="menu" type="button" aria-label="Open navigation">${icon("menu")}</button><div class="crumb"><span>Main site</span><span>/</span><b class="cur">Service map</b></div>
           <label class="search">${icon("search")}<input type="search" placeholder="Search hosts, services, ports" aria-label="Search hosts, services and ports"><kbd>/</kbd></label>
           <div class="chg" data-n="0"><button class="btn" type="button" data-a="review" aria-haspopup="dialog"><span class="lab">Pending changes</span><span class="count rollslot"></span></button><button class="btn pri" type="button" data-a="apply" disabled>Apply</button>
             <div class="pop" role="dialog" aria-label="Pending changes" hidden><ol></ol><div class="sub nochg">Nothing to apply. Add a service or a dependency on the map.</div></div></div>
@@ -220,6 +225,8 @@ class SvShell extends Base {
   private pending: PendingChange[] = [];
   /** Start of the demo agent-sync clock. */
   private readonly startedAt = Date.now();
+  /** Apply is running; the button is `aria-disabled` meanwhile, not `disabled`, so it keeps the focus. */
+  private applying = false;
 
   constructor() {
     super(STYLE, TEMPLATE);
@@ -308,7 +315,7 @@ class SvShell extends Base {
     const n = this.pending.length;
     rollText(this.$(".count"), String(n), dir);
     this.$(".chg").dataset.n = String(n);
-    this.$<HTMLButtonElement>('[data-a="apply"]').disabled = !n;
+    this.$<HTMLButtonElement>('[data-a="apply"]').disabled = !n && !this.applying;
     this.$(".pop ol").innerHTML = this.pending
       .map((c) => `<li><span>${esc(describe(c))}</span><span class="mono">${c.at}</span></li>`)
       .join("");
@@ -320,11 +327,12 @@ class SvShell extends Base {
    * descendant that has it and fires `apply`. Does nothing when the queue is empty.
    */
   apply(): void {
-    if (!this.pending.length) return;
+    if (!this.pending.length || this.applying) return;
     const button = this.$<HTMLButtonElement>('[data-a="apply"]');
     const bar = this.$(".prog i");
     const n = this.pending.length;
-    button.disabled = true;
+    this.applying = true;
+    button.setAttribute("aria-disabled", "true");
     this.$(".pop").hidden = true;
     // restart the bar from 0: drop the transition, reset, force a layout, then animate to full width
     bar.style.transition = "none";
@@ -336,8 +344,13 @@ class SvShell extends Base {
     setTimeout(
       () => {
         pixelBurst(this, this.$(".fxl"), this.$('[data-a="review"]'), { count: 54, speed: [70, 280] });
+        this.applying = false;
+        button.removeAttribute("aria-disabled");
+        // the queue is empty, so Apply becomes disabled: a focus on it moves to the pending-changes button
+        const hadFocus = this.root.activeElement === button;
         this.pending = [];
         this.paintPending(-1);
+        if (hadFocus) this.$('[data-a="review"]').focus();
         button.textContent = "Apply";
         bar.style.transition = "opacity .6s";
         bar.style.opacity = "0";

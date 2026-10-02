@@ -14,12 +14,16 @@
   "accessibility": [
     "A polite live region announces the restart and when the service is running again.",
     "The sparkline is `aria-hidden`; the current rate and p95 latency are plain text.",
-    "The Restart button is disabled while the restart runs."
+    "The Restart button is `aria-disabled` while the restart runs, so it keeps the focus; presses are ignored."
   ],
   "motion": "The restart finishes after 50 ms instead of 2.2 s. The sparkline still updates every second.",
   "slots": [],
   "notes": [
     "Reads the shared demo infrastructure `INFRA`; `svc=\"api-1\"` selects the record. Service ids: `proxy`, `nx-edge`, `api-1`, `admin`, `nx-app1`, `api-2`, `worker`, `nx-app2`, `idp`, `ldap`, `prom`, `grafana`, `loki`, `pgb`, `pg`, `nx-db`, `redis`, `infer`, `s3`.",
     "Consumers and Depends on count the demo edges into and out of the service. Rate and p95 latency are simulated; a service without inbound edges idles around 5 req/s."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The service, ports and counts come from the demo inventory and the request rate and latency are simulated; only `svc` (a demo service id) chooses which demo service is shown."
+  }
 }

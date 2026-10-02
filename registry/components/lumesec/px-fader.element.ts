@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./px-fader.tsx.
+ *
+ * Demo data: The meter signal is simulated; only the fader position is a real control. It cannot show your own
+ * data yet; use it as a template and replace the invented data before it shows anything real.
  */
 import { PxBase, clamp, css, define, mix, rand, reduced } from "@/lib/lumesec/pixel";
 

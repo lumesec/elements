@@ -19,6 +19,8 @@ export interface HfStatusProps extends Omit<LumesecElementProps<HfStatusElement>
 /**
  * Uptime · `<hf-status>` · LumeSec Elements, Pixel HD.
  * Uptime chart of daily bars coloured by incidents, with today pulsing; hover or use the arrow keys to read a day's figures.
+ *
+ * Demo data: Daily status and uptime are generated from a hash of `name`; only `incidents` and `state` override them. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-hd/status
  */
 export function HfStatus({ name, incidents, state, ...props }: HfStatusProps) {
@@ -26,6 +28,6 @@ export function HfStatus({ name, incidents, state, ...props }: HfStatusProps) {
     "hf-status",
     props,
     { "name": name, "incidents": incidents, "state": state },
-    {  },
+    {},
   );
 }

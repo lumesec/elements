@@ -15,13 +15,15 @@ export interface SvHostListProps extends Omit<LumesecElementProps<SvHostListElem
 /**
  * Host list · `<sv-host-list>` · LumeSec Elements, Service Map.
  * Sortable table of the demo hosts with kind, address, occupied ports and live CPU, filtered by kind or by name, address or port.
+ *
+ * Demo data: Hosts, addresses and ports are the demo inventory and CPU is simulated; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/service-map/host-list
  */
 export function SvHostList({ onSelect, ...props }: SvHostListProps) {
   return useLumesecElement(
     "sv-host-list",
     props,
-    {  },
+    {},
     { "select": onSelect },
   );
 }

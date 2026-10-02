@@ -22,5 +22,9 @@
     "A route is shadowed when an earlier route has the same host and a shorter path that is a prefix of its path.",
     "A new route needs a host like `docs.lumesec.local`, a path that starts with `/`, and a host and path that are not taken. It starts as Planned with TLS and points at one upstream: AIOP API, Admin UI, Identity, Grafana, Object store or Prometheus.",
     "Container query: compact rows and a two-column form under 480 px."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The routes and their upstreams are the demo inventory; nothing can be set."
+  }
 }

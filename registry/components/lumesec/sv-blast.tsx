@@ -15,13 +15,15 @@ export interface SvBlastProps extends Omit<LumesecElementProps<SvBlastElement>, 
 /**
  * What breaks if… · `<sv-blast>` · LumeSec Elements, Service Map.
  * Simulates stopping one demo service and lists what depends on it hop by hop, plus the proxy routes that go down or lose an upstream.
+ *
+ * Demo data: The services in the menu and the dependencies and routes the cascade follows are the demo inventory; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/service-map/blast
  */
 export function SvBlast({ onSimulate, ...props }: SvBlastProps) {
   return useLumesecElement(
     "sv-blast",
     props,
-    {  },
+    {},
     { "simulate": onSimulate },
   );
 }

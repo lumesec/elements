@@ -21,6 +21,8 @@ export interface HfCountdownProps extends Omit<LumesecElementProps<HfCountdownEl
 /**
  * Countdown · `<hf-countdown>` · LumeSec Elements, Pixel HD.
  * HH:MM:SS countdown set over a dot grid; changed digits roll over as their tile reprints, the last ten seconds turn red and zero bursts.
+ *
+ * Data: Set the duration in `seconds` or call `restart(seconds)`. Without it a demo countdown of 2 h 14 min 9 s runs.
  * @see https://elements.lumesec.ai/components/pixel-hd/countdown
  */
 export function HfCountdown({ seconds, loop, label, onDone, ...props }: HfCountdownProps) {

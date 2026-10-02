@@ -20,5 +20,9 @@
     "Built-in demo data: 8 consumers by 10 providers from the `INFRA` edges, monitoring scrapes excluded. No attribute selects a record.",
     "Shading follows the square root of each rate relative to the busiest connection. Rates are simulated.",
     "The grid scrolls horizontally in narrow containers."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "Consumers, providers and request rates are the demo inventory with simulated live rates; nothing can be set."
+  }
 }

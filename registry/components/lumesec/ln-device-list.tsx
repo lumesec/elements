@@ -15,13 +15,15 @@ export interface LnDeviceListProps extends Omit<LumesecElementProps<LnDeviceList
 /**
  * Device list · `<ln-device-list>` · LumeSec Elements, Network.
  * Sortable, searchable table of every device at the demo site, with a status filter and a live throughput sparkline on each row.
+ *
+ * Demo data: The devices come from the shared demo network and their throughput is simulated; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/network/device-list
  */
 export function LnDeviceList({ onSelect, ...props }: LnDeviceListProps) {
   return useLumesecElement(
     "ln-device-list",
     props,
-    {  },
+    {},
     { "select": onSelect },
   );
 }

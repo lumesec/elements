@@ -53,5 +53,9 @@
   "notes": [
     "Streaming is simulated from `text` with random delays. It starts automatically after `delay`; there is no attribute to turn that off.",
     "The speaker name `Claude` is fixed text."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The streaming, its timing and the tokens-per-second figures are simulated; only the `text` can be set."
+  }
 }

@@ -14,12 +14,16 @@
   "accessibility": [
     "Services are a `role=\"list\"` of `role=\"listitem\"` rows.",
     "A polite live region announces the restart and when the host is back.",
-    "The Restart host button is disabled while the restart runs."
+    "The Restart host button is `aria-disabled` while the restart runs, so it keeps the focus; presses are ignored."
   ],
   "motion": "The restart finishes after 50 ms instead of 2.4 s, and the meter bars change without a width transition.",
   "slots": [],
   "notes": [
     "Reads the shared demo infrastructure `INFRA`; `host=\"db-01\"` selects the record.",
     "CPU, memory and request rates are simulated and drift every 1.2 s. A service's rate is the sum of its inbound demo edges; services without any show idle."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The host, its services, CPU, memory and request rates come from the demo inventory and are simulated; only `host` (a demo host id) chooses which demo host is shown."
+  }
 }

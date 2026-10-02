@@ -27,5 +27,9 @@
     "The host gets a `data-done` attribute while the top chamber is empty, which turns the time green; it is cleared on the next flip.",
     "Flipping part-way through inverts the current sand, so the remaining time becomes the elapsed time.",
     "The glass canvas is a fixed 120 by 168px."
-  ]
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Set `duration` to the seconds left until your limit resets; nothing else is shown."
+  }
 }

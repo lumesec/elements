@@ -21,6 +21,8 @@ export type CardData = {
   layout: "center" | "fill" | "wide";
   summary?: string;
   isNew?: boolean;
+  /** The component shows invented data only (no input for your own values). */
+  demo?: boolean;
 };
 
 const TAG_RE = /<([a-z][a-z0-9]*-[a-z0-9-]+)/g;
@@ -86,6 +88,11 @@ export function ComponentCard({ data, height = 248, className, index = 0, zoom }
           <span className="flex items-center gap-2 text-[14px] font-medium tracking-tight">
             <span className="truncate">{data.title}</span>
             {data.isNew && <span className="rounded-[4px] border border-border px-1 font-mono text-[9.5px] leading-[15px] text-muted-foreground">new</span>}
+            {data.demo && (
+              <span title="Shows invented demo data and cannot show your own yet. Use it as a template." className="shrink-0 rounded-[4px] border border-dashed border-border px-1 font-mono text-[9.5px] leading-[15px] text-muted-foreground">
+                demo data
+              </span>
+            )}
           </span>
           <span className="mt-0.5 flex items-center gap-1.5 truncate font-mono text-[11px] text-muted-foreground">
             <CollectionGlyph slug={data.collection} size={11} className="shrink-0" />

@@ -21,6 +21,8 @@ export interface HfProgressProps extends Omit<LumesecElementProps<HfProgressElem
 /**
  * Progress · `<hf-progress>` · LumeSec Elements, Pixel HD.
  * Progress bar drawn as a fluid with rising bubbles; at 100% the label rolls to its done text. Omit `value` for indeterminate.
+ *
+ * Data: Set `value` from 0 to 100, or omit it for an indeterminate bar. The bubbles are decoration, not data.
  * @see https://elements.lumesec.ai/components/pixel-hd/progress
  */
 export function HfProgress({ value, label, doneLabel, onComplete, ...props }: HfProgressProps) {

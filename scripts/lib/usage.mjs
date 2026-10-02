@@ -37,6 +37,7 @@ function jsxAttr(name, value, meta) {
   const prop = a?.prop ?? camel(name);
   if (a?.type === "boolean" || (value === "" && !a)) return prop;
   if (a?.type === "number" && /^-?\d+(\.\d+)?$/.test(value)) return `${prop}={${value}}`;
+  if (a?.type === "json") return `${prop}={${value}}`;
   return `${prop}=${JSON.stringify(value)}`;
 }
 

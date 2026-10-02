@@ -1,19 +1,43 @@
 {
   "summary": "Download and upload chart for the last minute, hour or day, with a live head on the newest sample and exact values on hover.",
-  "attributes": [],
+  "attributes": [
+    {
+      "name": "data",
+      "type": "json",
+      "tsType": "readonly ElementModule.LnThroughputDatum[]",
+      "description": "Your samples, oldest first: `{ down, up, time? }` records with rates in Mbit/s and `time` as an ISO string or epoch ms. Observed: changing it redraws the chart. Without it the chart shows demo traffic."
+    }
+  ],
   "events": [],
-  "methods": [],
-  "properties": [],
+  "methods": [
+    {
+      "signature": "push(sample: LnThroughputDatum)",
+      "description": "Appends one sample for a live feed and drops the oldest once the chart holds as many samples as the last `data` did (at least 60). Without `data` the first push replaces the demo traffic. Invalid samples are ignored."
+    }
+  ],
+  "properties": [
+    {
+      "name": "data",
+      "type": "readonly LnThroughputDatum[] | null",
+      "description": "The same samples as the `data` attribute, without JSON. Setting it redraws the chart; `null` returns to the demo traffic. Reading it returns your samples including pushed ones, or `null`."
+    }
+  ],
   "keyboard": [],
   "accessibility": [
-    "The range control is a `role=\"group\"` labelled Range with `aria-pressed` buttons (1 min, 1 h, 24 h).",
+    "The range control is a `role=\"group\"` labelled Range with `aria-pressed` buttons (1 min, 1 h, 24 h). It is hidden while the chart shows your data.",
     "The chart canvas has `role=\"img\"` and `aria-label=\"WAN throughput chart\"`; the current download and upload values are text above it.",
     "Hover values appear in a tooltip on pointer movement only; there is no keyboard equivalent."
   ],
   "motion": "The chart appears without its 0.6 s reveal and without the slide on each new sample, and no pixels rise from the newest point.",
   "slots": [],
   "notes": [
-    "Data is generated around 420 Mb/s down and 64 Mb/s up; no attribute selects a source. Only the 1 min range adds a sample every second while the element is on screen; the 1 h and 24 h ranges are static.",
+    "With `data`, the chart shows all your samples and nothing is generated: the values above the chart are the latest sample, the time axis and tooltip use the sample times (or count samples back without them) and the pixels rising off the newest point follow its download rate. An empty array shows \"No data\".",
+    "Without `data` the traffic is generated around 420 Mb/s down and 64 Mb/s up. Only the 1 min range adds a sample every second while the element is on screen; the 1 h and 24 h ranges are static.",
+    "The value axis scales to the higher of download and upload.",
     "The chart is 180 px tall and fills the width of its container."
-  ]
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass your samples as `data` and call `push()` for live updates; without it the chart shows invented demo traffic."
+  }
 }

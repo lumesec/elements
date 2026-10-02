@@ -17,6 +17,8 @@ export interface HfGanttProps extends Omit<LumesecElementProps<HfGanttElement>, 
 /**
  * Roadmap · `<hf-gantt>` · LumeSec Elements, Pixel HD.
  * Roadmap Gantt chart with dithered progress bars, a pulsing milestone and a today line; bars drag or resize, snapping by day.
+ *
+ * Demo data: The six tasks, their dates and progress and the today line are invented; only `label` can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-hd/gantt
  */
 export function HfGantt({ label, onChange, ...props }: HfGanttProps) {

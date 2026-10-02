@@ -15,13 +15,15 @@ export interface PxSignalProps extends Omit<LumesecElementProps<PxSignalElement>
 /**
  * Latency scope · `<px-signal>` · LumeSec Elements, Pixel Lab.
  * Scrolling pixel oscilloscope for latency with dithered tails, amber and red spikes over a 400 ms line, and a rolling p50/p95 readout.
+ *
+ * Demo data: The latency samples, spikes and p50/p95 readout are simulated; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-lab/signal
  */
 export function PxSignal({ onOutage, ...props }: PxSignalProps) {
   return useLumesecElement(
     "px-signal",
     props,
-    {  },
+    {},
     { "outage": onOutage },
   );
 }

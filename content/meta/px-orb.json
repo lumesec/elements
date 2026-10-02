@@ -24,5 +24,9 @@
   "slots": [],
   "notes": [
     "The orb canvas is a fixed 164 by 164px and is followed by one button per state."
-  ]
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Set the agent's state with `state`. Without it the orb starts at `thinking`."
+  }
 }

@@ -8,7 +8,7 @@
   "properties": [],
   "keyboard": [],
   "accessibility": [
-    "Conflicts are a `role=\"list\"`. Each fix is a button that is disabled once pressed.",
+    "Conflicts are a `role=\"list\"`. Each fix is a button; once pressed it is `aria-disabled` while its row slides out, then focus moves to the next fix, else the previous one, else the list with the all-clear note.",
     "A polite live region announces each resolved conflict and how many are left.",
     "When none are left, a `role=\"status\"` message says the plan can be applied."
   ],
@@ -17,5 +17,9 @@
   "notes": [
     "Built-in demo data: four fixed conflicts (port 3000 on app-01, the shadowed /v1/infer route, Redis on 0.0.0.0, a missing firewall rule from app-02 to store-01:9000). It does not inspect other components. No attribute selects a record.",
     "The Redis fix (Bind to 10.0.30.20) emits `{ action: 'bind', service: 'Redis', port: 6379, bind: '10.0.30.20' }`, the same shape as the `change` event of `sv-bindings`."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The four conflicts and their fixes are hard-coded; nothing can be set."
+  }
 }

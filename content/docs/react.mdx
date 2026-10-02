@@ -9,7 +9,7 @@ Every component is used from React through a named export from its file: `ui-dia
 | Collections | Kind | Props | Events | Ref |
 | --- | --- | --- | --- | --- |
 | Interaction, Pixel UI | Native React component | React props, controlled or uncontrolled | Typed callbacks with plain values | Root DOM element, or a typed handle |
-| Pixel Lab, Pixel HD, Network, Service Map | Custom element with a typed wrapper | Attributes as camelCase props | `on` handlers receiving a typed `CustomEvent` | The element, typed with its methods |
+| Pixel Lab, Pixel HD | Custom element with a typed wrapper | Attributes as camelCase props | `on` handlers receiving a typed `CustomEvent` | The element, typed with its methods |
 
 ## Native React components
 
@@ -76,7 +76,7 @@ Pixel UI inputs render native form controls, or a hidden input where the control
 <form action={save}>
   <PxInput name="email" type="email" label="Work email" required />
   <PxPassword name="password" label="New password" minScore={3} />
-  <PxSelect name="region" label="Region" options={[{ label: "Frankfurt", value: "fra" }, { label: "Vienna", value: "vie" }]} />
+  <PxSelect name="region" label="Region" options={[{ label: "Frankfurt", value: "fra" }, { label: "Paris", value: "par" }]} />
   <button type="submit">Create account</button>
 </form>
 ```

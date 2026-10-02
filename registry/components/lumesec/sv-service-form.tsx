@@ -15,13 +15,15 @@ export interface SvServiceFormProps extends Omit<LumesecElementProps<SvServiceFo
 /**
  * Deploy a service · `<sv-service-form>` · LumeSec Elements, Service Map.
  * Form that plans a service deployment from a template: host, free port, listen address, dependencies and an optional proxy domain.
+ *
+ * Demo data: The hosts, ports in use, dependencies and existing routes it checks against are the demo inventory; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/service-map/service-form
  */
 export function SvServiceForm({ onChange, ...props }: SvServiceFormProps) {
   return useLumesecElement(
     "sv-service-form",
     props,
-    {  },
+    {},
     { "change": onChange },
   );
 }

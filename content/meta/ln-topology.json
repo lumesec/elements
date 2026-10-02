@@ -4,7 +4,7 @@
     {
       "name": "label",
       "type": "string",
-      "default": "Innsbruck HQ",
+      "default": "Main site",
       "description": "Title shown in the toolbar. Read once when the element connects; later changes are ignored."
     },
     {
@@ -101,5 +101,9 @@
     "Edits (moved devices, new devices and links) exist only inside the element and are lost when it is recreated.",
     "Ctrl or ⌘ with the mouse wheel zooms between 30% and 220%, two pointers pinch-zoom, and dragging the background pans.",
     "The React wrapper's `ref` is typed as the element class, so its methods can be called once the element is connected."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The devices come from the shared demo network and the link rates are simulated; only `label` and `height` can be set."
+  }
 }

@@ -17,6 +17,8 @@ export interface PxReactProps extends Omit<LumesecElementProps<PxReactElement>, 
 /**
  * Pixel reactions · `<px-react>` · LumeSec Elements, Pixel Lab.
  * Pixel like button whose heart explodes and snaps back filled; press and hold opens four more reactions that the same pixels fly into.
+ *
+ * Data: Pass the starting reaction count as `count`. Without it the count starts at 128.
  * @see https://elements.lumesec.ai/components/pixel-lab/react
  */
 export function PxReact({ count, onReact, ...props }: PxReactProps) {

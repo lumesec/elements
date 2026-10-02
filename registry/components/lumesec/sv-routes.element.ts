@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-routes.tsx.
+ *
+ * Demo data: The routes and their upstreams are the demo inventory; nothing can be set. It cannot show your
+ * own data yet; use it as a template and replace the invented data before it shows anything real.
  */
 import { Base, INFRA, clamp, define, esc, hostOf, icon, svcOf, type Route } from "@/lib/lumesec/service";
 

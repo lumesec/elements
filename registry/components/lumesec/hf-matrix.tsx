@@ -15,6 +15,8 @@ export interface HfMatrixProps extends Omit<LumesecElementProps<HfMatrixElement>
 /**
  * Usage heatmap · `<hf-matrix>` · LumeSec Elements, Pixel HD.
  * Weekday-by-hour usage heatmap in which dot density is the value; the peak pulses, and hover or arrow keys show a cell's count.
+ *
+ * Demo data: The weekday-by-hour message and token counts are synthetic; only `label` can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-hd/matrix
  */
 export function HfMatrix({ label, ...props }: HfMatrixProps) {
@@ -22,6 +24,6 @@ export function HfMatrix({ label, ...props }: HfMatrixProps) {
     "hf-matrix",
     props,
     { "label": label },
-    {  },
+    {},
   );
 }

@@ -4,7 +4,7 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://elements.lumesec.ai").replace(/\/$/, ""),
   title: "LumeSec Elements · Interactive components for shadcn",
   description:
-    "211 interactive components from the LumeSec design lab: controls, meters, dot-matrix displays, network and service maps. React and TypeScript, installed with the shadcn CLI. You own the source.",
+    "Interactive components from the LumeSec design lab: controls, meters, charts and dot-matrix displays. React and TypeScript, installed with the shadcn CLI. You own the source.",
   registry: {
     namespace: "@lumesec",
     url: "https://elements.lumesec.ai/r/{name}.json",
@@ -37,7 +37,6 @@ export const site = {
     "animated components",
     "micro-interactions",
     "dashboard components",
-    "network topology component",
     "LumeSec",
   ],
 } as const;
@@ -80,7 +79,7 @@ export const products: Product[] = [
     name: "Elements Pro",
     tagline: "Templates and composite blocks.",
     description:
-      "Full application layouts built from these components: network operations, service maps and AI consoles. Join the list to hear first.",
+      "Full application layouts built from these components: operations dashboards, admin consoles and AI workspaces. Join the list to hear first.",
     href: "/account",
     cta: "Join the list",
     meta: "Coming later",

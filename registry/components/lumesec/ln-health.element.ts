@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./ln-health.tsx.
+ *
+ * Demo data: The area scores, open issues and the simulated WAN rates are invented; nothing can be set. It
+ * cannot show your own data yet; use it as a template and replace the invented data before it shows anything
+ * real.
  */
 import {
   LnBase,
@@ -150,7 +154,7 @@ class LnHealth extends LnBase {
       `,
       `<div class="card"><div class="hd"><div><span class="eb">Overview</span><div class="ti">Network health</div></div><span class="sub when"></span></div>
         <div class="top"><div class="ring" role="img"><svg viewBox="0 0 132 132" aria-hidden="true"><circle class="tr" cx="66" cy="66" r="${RING_R}" fill="none" stroke-width="8"/><circle class="vl" cx="66" cy="66" r="${RING_R}" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="${RING_C.toFixed(1)}"/></svg><div><b class="sc"></b><small>of 100</small></div></div><div class="areas"></div></div>
-        <div class="lane"><canvas class="fx" aria-hidden="true"></canvas><span class="a">${icon("internet")}Internet</span><span></span><span class="rt"></span><span class="b">${icon("site")}Innsbruck HQ</span></div>
+        <div class="lane"><canvas class="fx" aria-hidden="true"></canvas><span class="a">${icon("internet")}Internet</span><span></span><span class="rt"></span><span class="b">${icon("site")}Main site</span></div>
         <div><div class="eb" style="margin-bottom:6px">Needs attention</div><div class="iss"></div></div><div class="sr" aria-live="polite"></div></div>`,
     );
   }

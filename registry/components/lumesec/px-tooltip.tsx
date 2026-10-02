@@ -61,7 +61,13 @@ export function PxTooltip({
   // the bubble stays rendered while it shrinks back; `ready` fades the text in once it has mostly grown
   const [shown, setShown] = React.useState(open);
   const [ready, setReady] = React.useState(false);
+  const [wasOpen, setWasOpen] = React.useState(open);
   if (open && !shown) setShown(true);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    // every opening fades the text in again
+    if (open) setReady(false);
+  }
 
   /** How far the bubble has grown out of the arrow, 0 to 1. */
   const growth = React.useRef(0);
@@ -108,7 +114,6 @@ export function PxTooltip({
       // every opening grows the bubble from the arrow again
       growth.current = prefersReducedMotion() ? 1 : 0;
       readyRef.current = false;
-      setReady(false);
     }
     redraw();
   }, [open, redraw]);

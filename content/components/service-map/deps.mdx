@@ -7,6 +7,12 @@ updated: "2026-10-01"
 
 <ComponentPreview tag="sv-deps" />
 
+<Callout title="Demo data" type="warning">
+
+Services and links are the demo inventory and the live rates are simulated; only `svc` (a demo service id) chooses the centred service. It cannot show your own data yet, so use it as a template: replace the invented data in its source before it shows anything real. See [Your data](/docs/data).
+
+</Callout>
+
 ## Playground
 
 Change a prop and the component updates. Props marked live animate to the new value; the others rebuild the element.
@@ -45,6 +51,7 @@ Events bubble and cross the shadow boundary unless the description says otherwis
 
 - The service menu is labelled Service. Consumers and dependencies are buttons that show their host and request rate as text.
 - The traffic canvas and the column headings are `aria-hidden`.
+- After a consumer or dependency is activated, focus moves to the centre card (a `role="group"` labelled with the centred service), as that node is now in the centre.
 - Reduced motion: no request particles are drawn and the connecting lines are static.
 
 ## Theming

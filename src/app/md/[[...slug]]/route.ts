@@ -1,4 +1,4 @@
-import { collections, elements } from "@/lib/catalog";
+import { collections, elements, isHiddenCollection } from "@/lib/catalog";
 import { collectionMarkdown, componentMarkdown, docMarkdown, indexMarkdown } from "@/lib/llm";
 import { componentsSource, docsSource } from "@/lib/source";
 
@@ -24,7 +24,8 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug?: string[
     const page = docsSource.getPage(rest);
     if (page) return md(await docMarkdown(page));
   }
-  if (section === "components") {
+  // hidden collections have no Markdown twin, for anyone
+  if (section === "components" && !(rest[0] && isHiddenCollection(rest[0]))) {
     if (rest.length === 0) return md(indexMarkdown());
     if (rest.length === 1) {
       const text = collectionMarkdown(rest[0]);

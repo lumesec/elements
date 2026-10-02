@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./px-stepper.tsx.
+ *
+ * Demo data: The five onboarding steps and their subtitles are fixed demo content; nothing can be set. It
+ * cannot show your own data yet; use it as a template and replace the invented data before it shows anything
+ * real.
  */
 import { PxBase, Sparks, css, define, mix, reduced, rollText, type Point } from "@/lib/lumesec/pixel";
 

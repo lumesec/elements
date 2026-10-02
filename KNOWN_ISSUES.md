@@ -5,6 +5,34 @@ the same day, and again during the TypeScript conversion (2026-10-02). The regis
 `registry/` are the source of truth: fix them there, then run `pnpm catalog`, `pnpm docs:generate --force`
 and `pnpm verify`.
 
+## Fixed after the external review (2026-10-03)
+
+Data
+- Components that display records are classified in `content/meta/{tag}.json` (`data.kind`): `input` takes
+  your records through `data`, `demo` only shows invented data. Demo components carry a "Demo data" note on
+  their page, a badge on their card, a line in their registry description, llms.txt, the React wrapper JSDoc and
+  the element source header. See /docs/data.
+- New data inputs (property + observed JSON attribute, shared helpers in `registry/lib/lumesec/data.ts`):
+  `hf-area`, `hf-candles` (+ `push()`), `hf-leaderboard`, `px-uptime`, `sv-certs` (Renew only emits and
+  shows a pending state with your data), `ln-firewall`, `ln-throughput` (+ `push()`), `ln-speedtest`
+  (`measure` runs your own test; without it `run()` is a labelled simulation). With data nothing is simulated.
+- Demo data no longer names real places (Tyrol, Austria); the demo site is "Main site".
+
+Lint
+- The registry passes the ESLint config of a stock create-next-app project with no warnings; `pnpm verify`
+  checks it (`scripts/lib/eslint.registry.mjs`). The `/* global … */` comment in `pixel.ts` that ESLint read
+  as a directive is reworded.
+
+Accessibility and behaviour
+- `sv-certs`, `sv-containers`, `sv-upstream`, `sv-exposure` and the other Service Map lists keep focus on the
+  control after a re-render (`Base.keepFocus` in `service.ts`). `sv-certs` no longer re-enables Renew when it
+  re-renders during a renewal.
+- `hf-gantt` task bars are labelled from the start (task, dates, progress) and described by the drag hint.
+- `px-search` options all carry `aria-selected`.
+- `ui-dial` rounds its tick coordinates, so server and browser markup match (no hydration warning).
+- Pixel engine elements resume their animation when a hidden tab becomes visible again (`hf-wheel` catches up).
+- Registry items are served with an ETag and `no-cache` instead of a 60 s cache.
+
 ## Fixed in the readability and bug sweep (2026-10-02)
 
 - Text is never drawn as pixels any more. Numerals, labels, digits, initials and headlines in `hf-stat`,
@@ -76,6 +104,13 @@ Custom elements
 
 ## Open
 
+Data
+- Most components classified `demo` have no data input yet (see /docs/data for the list). Candidates in order:
+  `hf-status`, `ln-ping`, `px-signal`, `sv-health`, `hf-matrix`, `ln-device-list`, `ln-client-list`, `ln-events`,
+  `sv-overview`, `px-gauge`. The Network and Service Map elements share one demo inventory each (`NET`, `INFRA`);
+  an inventory input on the engine would serve most of them at once.
+
+
 Custom elements, API
 - Most `ln-*`, `sv-*` and Pixel Lab attributes are read once on connect; changing the prop later has no
   effect (the docs say "read once" where this applies).
@@ -95,7 +130,6 @@ Accessibility
 - `px-fader` and `px-jog` focus on pointer down, so a focus ring can show after mouse use.
 - Live regions refresh every 1–1.4 s: topology inspector, `ln-segments`, `ln-top-apps`, `ln-threats`,
   `ln-sites`, `ln-rack`.
-- `sv-exposure` and `sv-upstream` rebuild their rows on click, so the clicked control loses focus.
 
 Behaviour
 - `hf-countdown` `done` depends on the render loop, which pauses off screen. `px-toaster` timers live in its
@@ -104,9 +138,8 @@ Behaviour
 - Spark layers in `sparks.tsx`, `effort-slider` and `px-tags` draw past the component; apps without
   `overflow-x: clip` on the page can scroll sideways on phones while sparks fly.
 - `hf-terminal`: after a typed command, focus does not return to the prompt in current Chrome.
-- `sv-changes` `apply()` has no busy guard when called from code; `sv-certs` re-enables Renew if it
-  re-renders during a renewal; `sv-trace` leaves the replay cursor visible when the trace changes
-  mid-replay; `sv-routes` has no `pointercancel` handler.
+- `sv-changes` `apply()` has no busy guard when called from code; `sv-trace` leaves the replay cursor
+  visible when the trace changes mid-replay; `sv-routes` has no `pointercancel` handler.
 - With reduced motion, `hf-swipe` `confirm()` can leave the handle at the start when the first frame's
   delta is 0.
 - Copy that disagrees with the code: `hf-scatter` (300 vs 270 runs), `ln-device-card` (60 s vs 48

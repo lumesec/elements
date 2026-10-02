@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-deps.tsx.
+ *
+ * Demo data: Services and links are the demo inventory and the live rates are simulated; only `svc` (a demo
+ * service id) chooses the centred service. It cannot show your own data yet; use it as a template and replace
+ * the invented data before it shows anything real.
  */
 import {
   Base,
@@ -80,7 +84,7 @@ const MENU_OPTIONS = INFRA.svcs
 
 const TEMPLATE = `<div class="card"><div class="hd"><div><span class="eb">Dependencies</span><div class="ti">Who talks to whom</div></div><select aria-label="Service">${MENU_OPTIONS}</select></div>
         <div class="heads" aria-hidden="true"><span>Consumed by</span><span></span><span>Service</span><span></span><span>Consumes</span></div>
-        <div class="map"><canvas class="fx" aria-hidden="true"></canvas><div class="side a"></div><span></span><div class="me"></div><span></span><div class="side b"></div></div></div>`;
+        <div class="map"><canvas class="fx" aria-hidden="true"></canvas><div class="side a"></div><span></span><div class="me" role="group" tabindex="-1"></div><span></span><div class="side b"></div></div></div>`;
 
 /**
  * One demo service in the centre with its consumers on the left and dependencies on the right. Moving pixels show
@@ -124,10 +128,13 @@ class SvDeps extends Base {
     this.$(".map").addEventListener("click", (e) => {
       const node = e.target instanceof Element ? e.target.closest<HTMLButtonElement>(".n") : null;
       if (!node) return;
+      const hadFocus = this.root.activeElement === node;
       menu.value = node.dataset.s ?? "";
       if (menu.selectedIndex < 0) menu.selectedIndex = 0;
       this.serviceId = menu.value;
       this.paint();
+      // the clicked node is now the centre card; the side columns were rebuilt under the focus
+      if (hadFocus) this.$(".me").focus();
       this.emit<SvDepsSelectDetail>("select", { service: this.serviceId });
     });
     this.paint();
@@ -169,6 +176,7 @@ class SvDeps extends Base {
       ? outs.map((e) => node(e, e[1])).join("")
       : '<div class="empty">Consumes nothing</div>';
     const ports = s.ports.length ? ` · :${s.ports.map((p) => p.p).join(" :")}` : "";
+    this.$(".me").setAttribute("aria-label", `Centred: ${s.name} on ${hostName(s.host)}${ports}`);
     this.$(".me").innerHTML =
       `<b><span class="ic">${icon(s.type)}</span><span class="t">${esc(s.name)}</span></b>` +
       `<span class="sub">${esc(hostName(s.host))}${ports}</span>`;

@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./hf-gantt.tsx.
+ *
+ * Demo data: The six tasks, their dates and progress and the today line are invented; only `label` can be set.
+ * It cannot show your own data yet; use it as a template and replace the invented data before it shows
+ * anything real.
  */
 import {
   HF,
@@ -100,7 +104,7 @@ class HGantt extends HF {
       .bar:active { cursor: grabbing; }
       .ft { font-size: 11.5px; color: var(--_muted); margin-top: 8px; }
       `,
-      `<div class="hd"><b class="ti"></b><span class="rollslot st" aria-live="polite"></span></div><div class="g"><div class="wk"></div><div class="nm"></div><div class="box"><canvas class="px" aria-hidden="true"></canvas></div></div><div class="ft">Drag a bar to move it, drag its right end to resize. Arrow keys move, Shift+arrows resize.</div>`,
+      `<div class="hd"><b class="ti"></b><span class="rollslot st" aria-live="polite"></span></div><div class="g"><div class="wk"></div><div class="nm"></div><div class="box"><canvas class="px" aria-hidden="true"></canvas></div></div><div class="ft" id="hint">Drag a bar to move it, drag its right end to resize. Arrow keys move, Shift+arrows resize.</div>`,
       2,
       0.74,
     );
@@ -165,6 +169,7 @@ class HGantt extends HF {
       el.type = "button";
       el.className = `bar${task.a === task.b ? " ms" : ""}`;
       el.dataset.k = String(k);
+      if (task.a !== task.b) el.setAttribute("aria-describedby", "hint");
       el.style.background = "none";
       el.style.border = "0";
       el.addEventListener("focus", () => {
@@ -194,6 +199,7 @@ class HGantt extends HF {
       });
       box.append(el);
       task.el = el;
+      this.label(k);
     });
     rollText(this.$(".st"), `Today · ${this.date(this.today)}`, 1, false);
     this.t0 = now();
@@ -201,6 +207,17 @@ class HGantt extends HF {
 
   protected override layout(): void {
     this.tasks.forEach((_, k) => this.place(k));
+  }
+
+  /** Name task `k`'s bar button with the task, its dates and progress. Set on init, before the first layout. */
+  private label(k: number): void {
+    const task = this.tasks[k];
+    task.el?.setAttribute(
+      "aria-label",
+      task.a === task.b
+        ? `${task.n}: ${this.date(task.a)}`
+        : `${task.n}: ${this.date(task.a)} to ${this.date(task.b)}, ${Math.round(task.p * 100)}% done`,
+    );
   }
 
   /** Position task `k`'s bar button over its drawn bar and label it. */
@@ -213,12 +230,7 @@ class HGantt extends HF {
     el.style.top = `${k * ROW_H + ROW_H / 2}px`;
     el.style.left = `${milestone ? (task.a + 0.5) * dw : task.a * dw}px`;
     if (!milestone) el.style.width = `${(task.b - task.a + 1) * dw}px`;
-    el.setAttribute(
-      "aria-label",
-      milestone
-        ? `${task.n}: ${this.date(task.a)}`
-        : `${task.n}: ${this.date(task.a)} to ${this.date(task.b)}, ${Math.round(task.p * 100)}% done`,
-    );
+    this.label(k);
   }
 
   /** Place task `k` and roll its dates into the status. */

@@ -7,7 +7,7 @@ export const HOME_FAQ = [
   },
   {
     q: "Do I need React or Tailwind CSS?",
-    a: "For Interaction and Pixel UI, yes: they are native React 19 components styled with Tailwind CSS v4, like shadcn/ui. Pixel Lab, Pixel HD, Network and Service Map are typed custom elements that style themselves inside a shadow root, so they also run in plain HTML, Vue, Svelte or Angular, and ship with a typed React wrapper.",
+    a: "For Interaction and Pixel UI, yes: they are native React 19 components styled with Tailwind CSS v4, like shadcn/ui. Pixel Lab and Pixel HD are typed custom elements that style themselves inside a shadow root, so they also run in plain HTML, Vue, Svelte or Angular, and ship with a typed React wrapper.",
   },
   {
     q: "How do I install a component?",

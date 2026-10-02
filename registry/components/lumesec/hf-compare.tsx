@@ -15,13 +15,15 @@ export interface HfCompareProps extends Omit<LumesecElementProps<HfCompareElemen
 /**
  * Before and after · `<hf-compare>` · LumeSec Elements, Pixel HD.
  * Before-and-after slider over a mock document: personal data is highlighted on the left and blacked out on the right.
+ *
+ * Demo data: The document and its personal data are invented; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-hd/compare
  */
 export function HfCompare({ onInput, ...props }: HfCompareProps) {
   return useLumesecElement(
     "hf-compare",
     props,
-    {  },
+    {},
     { "input": onInput },
   );
 }

@@ -48,5 +48,9 @@
     "The percentage and label are plain text; there is no live region."
   ],
   "motion": "With reduced motion the fill jumps to the value without the wobbling front and the bar is drawn once per change, so the bubbles, indeterminate blob and done flash stand still; the label swaps without rolling.",
-  "slots": []
+  "slots": [],
+  "data": {
+    "kind": "input",
+    "note": "Set `value` from 0 to 100, or omit it for an indeterminate bar. The bubbles are decoration, not data."
+  }
 }

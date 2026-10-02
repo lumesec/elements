@@ -41,5 +41,9 @@
     "Actions depend on the state: Reserve for free addresses; Make static or Release lease for leases; Remove reservation; Release for static addresses; Clear conflict.",
     "Search by address uses only the last octet.",
     "Uses a container query: below 520px the map and the side panel stack."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The three address pools, their leases and the live lease renewals are invented; nothing can be set."
+  }
 }

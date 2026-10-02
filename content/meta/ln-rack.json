@@ -21,5 +21,9 @@
   "notes": [
     "Shows a built-in 16U rack (Rack A1) filled from the shared demo devices plus a patch panel and a UPS. No attribute selects other equipment; traffic, power and temperature are simulated every 1.3 s while the element is on screen.",
     "Uses a container query: below 480px the detail panel moves under the rack."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The rack contents come from the shared demo network, and traffic, power and temperature are simulated; nothing can be set."
+  }
 }

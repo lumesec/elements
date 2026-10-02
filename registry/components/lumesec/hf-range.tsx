@@ -39,6 +39,8 @@ export interface HfRangeProps extends Omit<LumesecElementProps<HfRangeElement>, 
 /**
  * Range filter · `<hf-range>` · LumeSec Elements, Pixel HD.
  * Dual-thumb range filter over a dithered histogram; bars inside the range light up and a result count follows as you drag or type.
+ *
+ * Data: Pass your histogram as `data` and the count factor as `scale`. Without `data` the histogram is a generated demo distribution.
  * @see https://elements.lumesec.ai/components/pixel-hd/range
  */
 export function HfRange({ min, max, step, low, high, prefix, data, scale, label, unitLabel, name, onInput, onChange, ...props }: HfRangeProps) {

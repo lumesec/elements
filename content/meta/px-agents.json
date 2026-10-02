@@ -20,5 +20,9 @@
   "notes": [
     "The workflow is fixed demo content: one planner, four agents (`explore`, `edit`, `test`, `docs`) and a verifier. Each agent takes a random 1.6 to 3.1 seconds per run.",
     "The canvas is 212px tall and takes the full width of the host; node positions are recomputed on resize."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The planner, the four agents and their run times are invented; nothing can be set."
+  }
 }

@@ -64,7 +64,11 @@ export function UiThinking({ done: doneProp, defaultDone = false, onDoneChange, 
   const startedAt = React.useRef(0);
   const reportedDone = React.useRef(done);
 
-  const loop = useAnimationLoop(rootRef, (time) => {
+  const loop = useAnimationLoop(rootRef, step);
+  const canvas = useCanvas(canvasRef);
+  const colors = usePalette(rootRef, WAVE_COLORS, () => loop.kick());
+
+  function step(time: number) {
     if (done) return false; // the wave fades out on its last frame
     const surface = canvas.current;
     const palette = colors.current;
@@ -76,9 +80,7 @@ export function UiThinking({ done: doneProp, defaultDone = false, onDoneChange, 
     if (reduced) label?.style.removeProperty("--thinking-shimmer");
     else label?.style.setProperty("--thinking-shimmer", `${100 - ((time / 1.9) % 1) * 100}%`);
     return true;
-  });
-  const canvas = useCanvas(canvasRef);
-  const colors = usePalette(rootRef, WAVE_COLORS, () => loop.kick());
+  }
 
   React.useEffect(() => {
     startedAt.current = performance.now();

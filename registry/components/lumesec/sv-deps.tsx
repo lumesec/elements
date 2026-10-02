@@ -17,6 +17,8 @@ export interface SvDepsProps extends Omit<LumesecElementProps<SvDepsElement>, "s
 /**
  * Dependencies · `<sv-deps>` · LumeSec Elements, Service Map.
  * One demo service in the centre with its consumers on the left and dependencies on the right. Moving pixels show live requests.
+ *
+ * Demo data: Services and links are the demo inventory and the live rates are simulated; only `svc` (a demo service id) chooses the centred service. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/service-map/deps
  */
 export function SvDeps({ svc, onSelect, ...props }: SvDepsProps) {

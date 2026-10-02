@@ -32,5 +32,9 @@
     "Lists the built-in demo devices of the network engine without the two internet uplinks (11 devices). No attribute selects other data; throughput is simulated and refreshes every 1.5 s while the element is on screen.",
     "Search matches name, IP address and model. Sorting by Uptime or Throughput starts descending; other columns start ascending, and a second click reverses the order.",
     "Uses a container query: below 640px the MAC and Uptime columns hide, below 470px the IP column and the sparklines hide."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The devices come from the shared demo network and their throughput is simulated; nothing can be set."
+  }
 }

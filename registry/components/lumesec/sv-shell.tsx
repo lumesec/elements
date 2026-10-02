@@ -23,6 +23,8 @@ export interface SvShellProps extends Omit<LumesecElementProps<SvShellElement>, 
 /**
  * Application shell · `<sv-shell>` · LumeSec Elements, Service Map.
  * Application shell with navigation, environment switch, search and a queue that collects planned changes from the components inside it.
+ *
+ * Demo data: The navigation counts, the site name and the agent-sync clock are fixed demo values; the pending-changes queue lists the real `change` events of its children. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/service-map/shell
  */
 export function SvShell({ height, onNavigate, onEnvironment, onSearch, onApply, ...props }: SvShellProps) {

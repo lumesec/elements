@@ -15,6 +15,8 @@ export interface PxGaugeProps extends Omit<LumesecElementProps<PxGaugeElement>, 
 /**
  * Throughput gauge · `<px-gauge>` · LumeSec Elements, Pixel Lab.
  * Half-circle pixel gauge for tokens per second with amber and red zones, a spring needle that overshoots and a peak marker.
+ *
+ * Demo data: The tokens-per-second reading is simulated; only `max` can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-lab/gauge
  */
 export function PxGauge({ max, ...props }: PxGaugeProps) {
@@ -22,6 +24,6 @@ export function PxGauge({ max, ...props }: PxGaugeProps) {
     "px-gauge",
     props,
     { "max": max },
-    {  },
+    {},
   );
 }

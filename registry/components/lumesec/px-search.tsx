@@ -330,6 +330,7 @@ export function PxSearch({
           <li
             key={`${results.run}:none`}
             role="option"
+            aria-selected="false"
             aria-disabled="true"
             className="relative flex h-9 cursor-pointer items-center rounded-lg px-3 py-2.5 text-[13px] text-muted-foreground"
           >

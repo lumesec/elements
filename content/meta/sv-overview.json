@@ -13,7 +13,11 @@
   "motion": "The headline jumps to each new value instead of counting toward it.",
   "slots": [],
   "notes": [
-    "Demo data: the rate is simulated around 1,820 req/s. The title and the Services, Open ports, Routes and Certificates tiles are fixed text for Innsbruck HQ · Production; the Hosts tile counts the demo hosts in `INFRA` (9: 3 physical, 6 virtual). No attribute selects a record.",
+    "Demo data: the rate is simulated around 1,820 req/s. The title and the Services, Open ports, Routes and Certificates tiles are fixed text for Main site · Production; the Hosts tile counts the demo hosts in `INFRA` (9: 3 physical, 6 virtual). No attribute selects a record.",
     "Container query: the tiles wrap to two columns under 520 px. The headline scales between 32 and 52 px with the element width and takes the left 42 % of the chart row (half of it below 430 px)."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The request rate is simulated and the tile figures are fixed demo values (Hosts counts the demo hosts); nothing can be set."
+  }
 }

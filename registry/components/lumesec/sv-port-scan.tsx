@@ -17,13 +17,15 @@ export interface SvPortScanProps extends Omit<LumesecElementProps<SvPortScanElem
 /**
  * Listening ports scan · `<sv-port-scan>` · LumeSec Elements, Service Map.
  * Scans a demo host and compares its listening ports with the inventory; unexpected ports can be registered or closed.
+ *
+ * Demo data: The scan results are invented (inventory ports plus hard-coded unexpected and missing ports); nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/service-map/port-scan
  */
 export function SvPortScan({ onScan, onChange, ...props }: SvPortScanProps) {
   return useLumesecElement(
     "sv-port-scan",
     props,
-    {  },
+    {},
     { "scan": onScan, "change": onChange },
   );
 }

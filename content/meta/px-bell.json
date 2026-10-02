@@ -22,5 +22,9 @@
   "slots": [],
   "notes": [
     "The badge count is drawn in the monospace font and shows `9+` above nine. The bell canvas is a fixed 180 by 116px."
-  ]
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass the unread count as `count` and call `notify()` or `clearAll()`. Without it the bell starts at 2 unread."
+  }
 }

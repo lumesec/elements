@@ -17,6 +17,8 @@ export interface PxVoiceProps extends Omit<LumesecElementProps<PxVoiceElement>, 
 /**
  * Voice input · `<px-voice>` · LumeSec Elements, Pixel Lab.
  * Simulated dictation control with a mirrored pixel spectrum and words that fade into focus; stopping collapses the bars to a point.
+ *
+ * Demo data: No microphone is used and the audio levels are generated; only the transcript can be set with `text`. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-lab/voice
  */
 export function PxVoice({ text, onTranscript, ...props }: PxVoiceProps) {

@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./px-radar.tsx.
+ *
+ * Demo data: The six service nodes and their latencies are invented; nothing can be set. It cannot show your
+ * own data yet; use it as a template and replace the invented data before it shows anything real.
  */
 import { PxBase, TAU, define, mix, now, reduced, rollText, type Point, type RGB } from "@/lib/lumesec/pixel";
 

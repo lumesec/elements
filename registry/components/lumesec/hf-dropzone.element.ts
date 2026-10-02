@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./hf-dropzone.tsx.
+ *
+ * Demo data: Upload progress is simulated on a timer; only the file names and sizes come from the files the
+ * user drops. It cannot show your own data yet; use it as a template and replace the invented data before it
+ * shows anything real.
  */
 import { HF, clamp, define, mix, reduced, rrSdf } from "@/lib/lumesec/pixel";
 

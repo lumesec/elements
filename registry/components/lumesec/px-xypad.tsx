@@ -23,7 +23,7 @@ export function PxXypad({ onInput, onChange, ...props }: PxXypadProps) {
   return useLumesecElement(
     "px-xypad",
     props,
-    {  },
+    {},
     { "input": onInput, "change": onChange },
   );
 }

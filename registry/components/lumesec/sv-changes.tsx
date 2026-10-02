@@ -15,13 +15,15 @@ export interface SvChangesProps extends Omit<LumesecElementProps<SvChangesElemen
 /**
  * Planned changes · `<sv-changes>` · LumeSec Elements, Service Map.
  * Planned changes as a diff. Apply runs them one at a time with progress, and each one can be discarded before the run.
+ *
+ * Demo data: The four planned changes are hard-coded and Apply only simulates the run; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/service-map/changes
  */
 export function SvChanges({ onApply, ...props }: SvChangesProps) {
   return useLumesecElement(
     "sv-changes",
     props,
-    {  },
+    {},
     { "apply": onApply },
   );
 }

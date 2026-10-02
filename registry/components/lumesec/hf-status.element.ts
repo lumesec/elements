@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./hf-status.tsx.
+ *
+ * Demo data: Daily status and uptime are generated from a hash of `name`; only `incidents` and `state`
+ * override them. It cannot show your own data yet; use it as a template and replace the invented data before
+ * it shows anything real.
  */
 import { HF, bayer, clamp, define, ease3, hash, mix, now, reduced, strHash, type RGB } from "@/lib/lumesec/pixel";
 

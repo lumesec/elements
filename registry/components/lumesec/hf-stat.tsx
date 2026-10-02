@@ -27,6 +27,8 @@ export interface HfStatProps extends Omit<LumesecElementProps<HfStatElement>, "v
 /**
  * Stat tile · `<hf-stat>` · LumeSec Elements, Pixel HD.
  * Stat tile whose number counts up over a shimmer of dots; hovering the sparkline shows the value under the pointer.
+ *
+ * Data: Set `value`, `delta` and the sparkline `data`. Without them the tile shows a demo number, a demo delta and a generated sparkline.
  * @see https://elements.lumesec.ai/components/pixel-hd/stat
  */
 export function HfStat({ value, decimals, prefix, suffix, label, delta, data, ...props }: HfStatProps) {
@@ -34,6 +36,6 @@ export function HfStat({ value, decimals, prefix, suffix, label, delta, data, ..
     "hf-stat",
     props,
     { "value": value, "decimals": decimals, "prefix": prefix, "suffix": suffix, "label": label, "delta": delta, "data": data },
-    {  },
+    {},
   );
 }

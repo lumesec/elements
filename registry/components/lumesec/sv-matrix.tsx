@@ -15,13 +15,15 @@ export interface SvMatrixProps extends Omit<LumesecElementProps<SvMatrixElement>
 /**
  * Consumer × provider · `<sv-matrix>` · LumeSec Elements, Service Map.
  * Consumer-by-provider grid of every direct demo connection, shaded by request rate, with arrow-key movement between cells.
+ *
+ * Demo data: Consumers, providers and request rates are the demo inventory with simulated live rates; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/service-map/matrix
  */
 export function SvMatrix({ onSelect, ...props }: SvMatrixProps) {
   return useLumesecElement(
     "sv-matrix",
     props,
-    {  },
+    {},
     { "select": onSelect },
   );
 }

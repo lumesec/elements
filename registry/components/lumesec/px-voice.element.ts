@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./px-voice.tsx.
+ *
+ * Demo data: No microphone is used and the audio levels are generated; only the transcript can be set with
+ * `text`. It cannot show your own data yet; use it as a template and replace the invented data before it shows
+ * anything real.
  */
 import { PxBase, clamp, define, hash, mix, rand, rollText } from "@/lib/lumesec/pixel";
 

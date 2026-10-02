@@ -17,6 +17,8 @@ export interface HfScatterProps extends Omit<LumesecElementProps<HfScatterElemen
 /**
  * Scatter with brush · `<hf-scatter>` · LumeSec Elements, Pixel HD.
  * Scatter plot of 270 runs with a drag-to-select brush; the summary rolls to the selection's medians and the legend toggles groups.
+ *
+ * Demo data: The 270 runs in three model groups are seeded random points; only `label` can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-hd/scatter
  */
 export function HfScatter({ label, onSelect, ...props }: HfScatterProps) {

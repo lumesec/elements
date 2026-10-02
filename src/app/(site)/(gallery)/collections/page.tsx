@@ -6,11 +6,11 @@ import { ArrowRightIcon, CollectionGlyph } from "@/components/icons";
 import { ComponentPreview } from "@/components/preview/component-preview";
 import { collections, getElement } from "@/lib/catalog";
 import { itemListJsonLd, JsonLd, ogImage } from "@/lib/seo";
-import { pad2 } from "@/lib/utils";
+import { countWord, pad2 } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Collections",
-  description: "Six collections of interactive components: Interaction, Pixel Lab, Pixel UI, Pixel HD, Network and Service Map.",
+  description: `${countWord(collections.length, true)} collections of interactive components: ${collections.map((c) => c.title).join(", ")}.`,
   alternates: { canonical: "/collections" },
   openGraph: { title: "Collections", url: "/collections", images: ogImage("/collections", "Collections") },
   twitter: { card: "summary_large_image", images: ogImage("/collections", "Collections") },
@@ -22,8 +22,6 @@ const SIGNATURE: Record<string, string> = {
   "pixel-lab": "px-orb",
   "pixel-ui": "px-otp",
   "pixel-hd": "hf-gauge",
-  network: "ln-egress",
-  "service-map": "sv-trace",
 };
 
 export default function CollectionsPage() {
@@ -40,12 +38,12 @@ export default function CollectionsPage() {
               <span className="tabular">{collections.length} families</span>
             </p>
             <h1 className="mt-6 text-[clamp(40px,7vw,88px)] leading-[0.95] font-medium tracking-[-0.05em] page-enter">
-              Six collections.
+              {countWord(collections.length, true)} collections.
               <br />
               <span className="text-muted-foreground">One way of moving.</span>
             </h1>
             <p className="mt-6 max-w-[56ch] text-[17px] leading-[1.65] text-muted-foreground page-enter">
-              Each collection came out of one design question, from a single slider state to a whole network. They share an engine per family, a theming contract and the same rules for motion.
+              Each collection came out of one design question, from a single slider state to a whole dashboard. They share an engine per family, a theming contract and the same rules for motion.
             </p>
           </div>
         </section>

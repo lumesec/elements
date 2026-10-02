@@ -53,5 +53,9 @@
     "`done` is emitted from the render loop, which pauses off-screen; if the element is not visible at zero, `done` fires when it scrolls back into view.",
     "Between digit changes the loop sleeps until the next whole second instead of drawing every frame; during the last ten seconds it animates continuously.",
     "Attributes are not observed; call `restart()` after changing `seconds`."
-  ]
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Set the duration in `seconds` or call `restart(seconds)`. Without it a demo countdown of 2 h 14 min 9 s runs."
+  }
 }

@@ -3356,7 +3356,7 @@
     "stage": "<ln-topology></ln-topology>",
     "stageClass": "stage",
     "layout": "wide",
-    "markup": "<ln-topology label=\"Innsbruck HQ\" height=\"560\"></ln-topology>",
+    "markup": "<ln-topology label=\"Main site\" height=\"560\"></ln-topology>",
     "shared": null,
     "actions": [],
     "added": "2026-10-01",
@@ -3593,7 +3593,7 @@
     "description": [
       "Site-to-site tunnels with protocol, rates, latency and uptime. Switching a tunnel off drains its traffic."
     ],
-    "tryText": "**Try:** switch off the Vienna tunnel.",
+    "tryText": "**Try:** switch off the Munich tunnel.",
     "group": "Internet",
     "stage": "<ln-vpn></ln-vpn>",
     "stageClass": "stage",

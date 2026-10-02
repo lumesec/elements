@@ -20,7 +20,8 @@
   "accessibility": [
     "The port field has a visible label and is described by the status line (`aria-describedby`), which is a polite live region.",
     "A taken or out-of-range port sets `aria-invalid=\"true\"` on the field; the element's validity is anchored to it.",
-    "The neighbouring ports are a `role=\"group\"` labelled Neighbouring ports; each button's `aria-label` says whether the port is free or which service uses it."
+    "The neighbouring ports are a `role=\"group\"` labelled Neighbouring ports; each button's `aria-label` says whether the port is free or which service uses it.",
+    "Focus stays on a ruler port after it is clicked, although the ruler is redrawn around it. A free-port suggestion moves focus to the port field."
   ],
   "motion": "No animation; reduced motion has no effect on this element.",
   "form": "Form-associated through `ElementInternals`. Submits `name` with the value `<host>:<port>`, for example `app-01:8080`, or an empty value when the port is outside 1 to 65535. Validity: `rangeOverflow` (Port out of range) for values outside 1 to 65535 or not a number, `customError` (Port N is in use) for a taken port, valid otherwise.",
@@ -29,5 +30,9 @@
     "Port occupancy comes from the shared demo infrastructure `INFRA`; `host=\"app-01\"` selects the record.",
     "The inner field's native `input` event stays inside the shadow root, so `input` listeners on the element receive only the element's own event, with `host`, `port` and `free` in `detail`.",
     "The ruler shows nine ports centred on the value, seven under 360 px. For a taken port, up to three free ports above it are suggested."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The hosts and the ports in use are the demo inventory; only the preselected `host` and the initial `value` can be set."
+  }
 }

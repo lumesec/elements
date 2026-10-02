@@ -20,5 +20,9 @@
   "notes": [
     "The steps are built-in demo content: Account, Workspace, Connect, Invite and Launch, each with a fixed subtitle.",
     "The canvas is 104px tall and animates continuously while on screen. On narrow layouts the step names shrink (down to 7px) so neighbours do not overlap."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The five onboarding steps and their subtitles are fixed demo content; nothing can be set."
+  }
 }

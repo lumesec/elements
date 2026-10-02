@@ -22,5 +22,9 @@
     "Shows three built-in attack sources (a port scan, an SSH brute force and a VPN exploit attempt). No attribute selects other data; detections are simulated every 1.1 s while the element is on screen.",
     "Block high is the default: it blocks the two high-severity sources and logs the port scan.",
     "Uses a container query: below 480px the time and address columns hide."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The attack sources and detections are invented and simulated; nothing can be set."
+  }
 }

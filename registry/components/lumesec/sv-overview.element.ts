@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-overview.tsx.
+ *
+ * Demo data: The request rate is simulated and the tile figures are fixed demo values (Hosts counts the demo
+ * hosts); nothing can be set. It cannot show your own data yet; use it as a template and replace the invented
+ * data before it shows anything real.
  */
 import {
   Base,
@@ -75,7 +79,7 @@ const TILES_HTML = TILES.map(
   (t) => `<div class="t${t.warn ? " w" : ""}"><small>${t.label}</small><b>${t.value}</b><span>${t.note}</span></div>`,
 ).join("");
 
-const TEMPLATE = `<div class="card"><div class="hd"><div><span class="eb">Overview</span><div class="ti">Innsbruck HQ · Production</div></div><span class="sub">Requests per second coming in · last 60 s</span></div>
+const TEMPLATE = `<div class="card"><div class="hd"><div><span class="eb">Overview</span><div class="ti">Main site · Production</div></div><span class="sub">Requests per second coming in · last 60 s</span></div>
         <div class="stage"><canvas class="fx" aria-hidden="true"></canvas><div class="hl"><b class="v"></b><small>req/s</small></div></div>
         <div class="tiles">${TILES_HTML}</div></div>`;
 

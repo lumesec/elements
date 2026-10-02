@@ -17,13 +17,15 @@ export interface PxPlayerProps extends Omit<LumesecElementProps<PxPlayerElement>
 /**
  * Waveform player · `<px-player>` · LumeSec Elements, Pixel Lab.
  * Pixel waveform player that fills as it plays, previews ahead of the playhead on hover and ripples from wherever you click.
+ *
+ * Demo data: The track, its length and its waveform are invented and no audio plays; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-lab/player
  */
 export function PxPlayer({ onPlay, onPause, ...props }: PxPlayerProps) {
   return useLumesecElement(
     "px-player",
     props,
-    {  },
+    {},
     { "play": onPlay, "pause": onPause },
   );
 }

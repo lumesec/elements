@@ -7,6 +7,12 @@ updated: "2026-10-01"
 
 <ComponentPreview tag="sv-host-card" />
 
+<Callout title="Demo data" type="warning">
+
+The host, its services, CPU, memory and request rates come from the demo inventory and are simulated; only `host` (a demo host id) chooses which demo host is shown. It cannot show your own data yet, so use it as a template: replace the invented data in its source before it shows anything real. See [Your data](/docs/data).
+
+</Callout>
+
 ## Playground
 
 Change a prop and the component updates. Props marked live animate to the new value; the others rebuild the element.
@@ -53,7 +59,7 @@ Call them on the element, for example through a React ref.
 
 - Services are a `role="list"` of `role="listitem"` rows.
 - A polite live region announces the restart and when the host is back.
-- The Restart host button is disabled while the restart runs.
+- The Restart host button is `aria-disabled` while the restart runs, so it keeps the focus; presses are ignored.
 - Reduced motion: the restart finishes after 50 ms instead of 2.4 s, and the meter bars change without a width transition.
 
 ## Theming

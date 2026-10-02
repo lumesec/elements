@@ -13,7 +13,8 @@
   "accessibility": [
     "Rows are focusable (`tabindex=\"0\"`) and carry `aria-selected`.",
     "The Host and CPU headers contain sort buttons; the active column has `aria-sort` (`ascending` for Host, `descending` for CPU).",
-    "The search field is labelled Filter hosts. The kind filter is a `role=\"group\"` labelled Kind with `aria-pressed` buttons."
+    "The search field is labelled Filter hosts. The kind filter is a `role=\"group\"` labelled Kind with `aria-pressed` buttons.",
+    "Focus stays on the selected row when the table is redrawn after Enter, Space or a click."
   ],
   "motion": "No animation of its own; with reduced motion the CPU bar width transition is switched off. Values still update every 1.5 s.",
   "slots": [],
@@ -22,5 +23,9 @@
     "Search matches host names and addresses by substring and ports by prefix, so `91` finds hosts with port 9100. Up to three ports are shown per row, then a +N chip.",
     "CPU values are simulated.",
     "The table is at least 560 px wide and scrolls horizontally in narrower containers."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "Hosts, addresses and ports are the demo inventory and CPU is simulated; nothing can be set."
+  }
 }

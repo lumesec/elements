@@ -65,5 +65,9 @@
     "The `−20%` badge on Yearly is fixed text and is not computed from `monthly` and `yearly`.",
     "The call to action is a nested `<hf-button>` labelled `Start free trial` with no handler; its clicks bubble out of the host. `hf-pricing` imports `hf-button` itself.",
     "Attributes are read on first connect and are not observed; `monthly`, `yearly` and `currency` are re-read when the period changes."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The `−20%` badge on Yearly is fixed text, not computed; plan, prices, currency and features can be set."
+  }
 }

@@ -22,5 +22,9 @@
   "notes": [
     "Bands are 60, 150, 400, 1k, 2.4k, 6k and 15k, each from -12 to +12 dB. Dragging snaps to 0.5 dB; double-clicking a band sets it to 0.",
     "The spectrum is simulated and no audio is processed. The canvas is 196px tall."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The spectrum behind the bands is simulated; only the bands are a real control."
+  }
 }

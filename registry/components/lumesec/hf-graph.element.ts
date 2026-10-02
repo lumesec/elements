@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./hf-graph.tsx.
+ *
+ * Demo data: The agent graph, its labels and the run timings (partly random) are invented; only `label` and
+ * `autoplay` can be set. It cannot show your own data yet; use it as a template and replace the invented data
+ * before it shows anything real.
  */
 import { HF, TAU, define, inRR, lerp, mix, now, reduced, rollText, type Point, type RGB } from "@/lib/lumesec/pixel";
 

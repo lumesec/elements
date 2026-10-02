@@ -23,5 +23,9 @@
   "notes": [
     "The graph, labels and timings are built-in demo data; step durations include some randomness.",
     "Below 520px of host width the layout switches to vertical and the stage grows from 196px to 262px tall."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The agent graph, its labels and the run timings (partly random) are invented; only `label` and `autoplay` can be set."
+  }
 }

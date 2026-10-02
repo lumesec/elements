@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./hf-matrix.tsx.
+ *
+ * Demo data: The weekday-by-hour message and token counts are synthetic; only `label` can be set. It cannot
+ * show your own data yet; use it as a template and replace the invented data before it shows anything real.
  */
 import {
   HF,

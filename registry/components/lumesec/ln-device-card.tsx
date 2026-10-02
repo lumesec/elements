@@ -23,6 +23,8 @@ export interface LnDeviceCardProps extends Omit<LumesecElementProps<LnDeviceCard
 /**
  * Device card · `<ln-device-card>` · LumeSec Elements, Network.
  * Card for one network device with live rates on its uplink, a rate sparkline, CPU and memory, and a Restart that shows its progress.
+ *
+ * Demo data: The device comes from the shared demo network and its rates, CPU and memory are simulated; only `device` picks which demo record is shown. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/network/device-card
  */
 export function LnDeviceCard({ device, onLocate, onOpen, onRestart, onRestarted, ...props }: LnDeviceCardProps) {

@@ -63,7 +63,7 @@ To use your own brand colour, change `--lumesec` in both blocks. Errors use your
 
 **React components** (Interaction, Pixel UI) are styled with Tailwind classes on these tokens, like any shadcn component: `bg-card`, `text-muted-foreground`, `border-border`, `bg-lumesec`. Edit the classes in the file to restyle one. Canvas layers resolve the same variables at runtime.
 
-**Custom elements** (Pixel Lab, Pixel HD, Network, Service Map) draw inside a shadow root, so your stylesheet cannot reach into them. Custom properties inherit through the shadow boundary, so they read the same tokens from the page.
+**Custom elements** (Pixel Lab, Pixel HD) draw inside a shadow root, so your stylesheet cannot reach into them. Custom properties inherit through the shadow boundary, so they read the same tokens from the page.
 
 Both resolve any CSS colour format, including the `oklch()` values shadcn generates, `color-mix()` and `var()` chains. Canvas layers re-read their palette when the `class`, `data-theme` or `style` attribute of `<html>` changes, so a theme switch applies on the next frame.
 

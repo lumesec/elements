@@ -7,6 +7,12 @@ updated: "2026-10-01"
 
 <ComponentPreview tag="sv-containers" />
 
+<Callout title="Demo data" type="warning">
+
+The four containers, their images and port mappings are hard-coded and CPU use is simulated; nothing can be set. It cannot show your own data yet, so use it as a template: replace the invented data in its source before it shows anything real. See [Your data](/docs/data).
+
+</Callout>
+
 ## Installation
 
 <Install tag="sv-containers" />
@@ -33,6 +39,7 @@ Events bubble and cross the shadow boundary unless the description says otherwis
 
 - Containers are a `role="list"`. Each start/stop control is a `role="switch"` with `aria-checked` and a label such as Stop redis.
 - Every form field has a visible label. On a validation error the field gets `aria-invalid="true"` and focus, and the message is in an assertive live region.
+- Use \<port\> in a host-port error fills in the field and moves focus to it.
 - Reduced motion: no animation of its own; with reduced motion the switch transition is off. CPU values still update every 1.5 s.
 
 ## Theming

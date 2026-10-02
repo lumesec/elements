@@ -19,5 +19,9 @@
     "Built-in choices from `INFRA`: PgBouncer (default), Redis, Identity, AIOP API on app-01, Inference, Directory and Object store. No attribute selects a record.",
     "The cascade walks the demo edges from provider to consumer, proxy routes included, monitoring scrapes and Internet clients excluded. An AIOP API instance counts as degraded while its twin is still up; a route that keeps one upstream is marked one upstream left.",
     "Choosing another service clears the previous result."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The services in the menu and the dependencies and routes the cascade follows are the demo inventory; nothing can be set."
+  }
 }

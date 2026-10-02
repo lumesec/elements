@@ -10,7 +10,7 @@ Yes. Every component on this site is free under the MIT license, including for c
 
 ## Do I need React?
 
-For Interaction and Pixel UI, yes: they are native React 19 components. Pixel Lab, Pixel HD, Network and Service Map are custom elements that run in plain HTML through the CDN modules, or in Vue, Svelte or Angular, and ship with a typed React wrapper for React projects. See [Plain HTML](/docs/html).
+For Interaction and Pixel UI, yes: they are native React 19 components. Pixel Lab and Pixel HD are custom elements that run in plain HTML through the CDN modules, or in Vue, Svelte or Angular, and ship with a typed React wrapper for React projects. See [Plain HTML](/docs/html).
 
 ## Do I need Tailwind CSS?
 
@@ -34,7 +34,7 @@ Current versions of Chrome, Edge, Firefox and Safari. The components use canvas 
 
 ## Some components show data I didn't provide.
 
-Components such as the network topology or the service map ship with a demo data set for one site so that they run on their own. Their pages list which attributes select a record. To connect real data, edit the typed data in the engine file or set the records from your code; the source is yours.
+Every component runs on its own, so components that display records ship with demo data. Components marked **Your data** take your records through a `data` property or attribute and show the demo data only until you pass it. Components marked **demo data** cannot show your own data yet: treat them as templates and replace the generated data in their source before they show anything real. See [Your data](/docs/data) for the full list.
 
 ## How do I change the colours?
 
@@ -42,7 +42,7 @@ Change your shadcn theme, or the `--lumesec` accent tokens. To restyle only the 
 
 ## What will Elements Pro be?
 
-Templates and composite blocks built from these components, such as a network operations console or an AI workspace. Pro items will need a licence key; the free components will stay free. Create an account to hear when it opens.
+Templates and composite blocks built from these components, such as an operations dashboard or an AI workspace. Pro items will need a licence key; the free components will stay free. Create an account to hear when it opens.
 
 ## Who makes this?
 

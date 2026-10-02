@@ -20,5 +20,9 @@
   "notes": [
     "Data is synthetic and built in: 7 × 24 values for messages (up to 420 per cell) and tokens (up to 48,000 per cell).",
     "The heatmap is 154px tall and fills the width. Without reduced motion it redraws every frame while visible."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The weekday-by-hour message and token counts are synthetic; only `label` can be set."
+  }
 }

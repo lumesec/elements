@@ -21,7 +21,7 @@ export function PxRating({ onChange, ...props }: PxRatingProps) {
   return useLumesecElement(
     "px-rating",
     props,
-    {  },
+    {},
     { "change": onChange },
   );
 }

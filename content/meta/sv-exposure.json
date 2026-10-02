@@ -16,5 +16,9 @@
   "notes": [
     "Built-in demo data: edge-01:443, edge-01:80, cache-01:6379, app-01:5005 and edge-01:22. No attribute selects a record.",
     "edge-01:443 cannot be blocked; clicks on it are ignored. Any open port other than 443 and 80 counts as directly exposed."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The five endpoints, their reasons and their traffic are hard-coded; nothing can be set."
+  }
 }

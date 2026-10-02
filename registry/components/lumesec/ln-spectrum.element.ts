@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./ln-spectrum.tsx.
+ *
+ * Demo data: The channel scan of neighbouring networks is invented; nothing can be set. It cannot show your
+ * own data yet; use it as a template and replace the invented data before it shows anything real.
  */
 import { LnBase, define, ease, esc, hash, icon, lerp, reduced } from "@/lib/lumesec/network";
 

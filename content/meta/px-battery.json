@@ -21,5 +21,9 @@
   "notes": [
     "The level is demo state starting at 64%, and the \"Resets Monday 09:00\" text is fixed.",
     "The host carries `data-zone=\"low\"` at 20% or less, `\"mid\"` at 45% or less, otherwise `\"ok\"`. The canvas is 92px tall."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The usage level starting at 64% and the Monday 09:00 reset time are invented; nothing can be set."
+  }
 }

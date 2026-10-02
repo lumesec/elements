@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./ln-client-list.tsx.
+ *
+ * Demo data: The eight clients and their simulated rates are invented; nothing can be set. It cannot show your
+ * own data yet; use it as a template and replace the invented data before it shows anything real.
  */
 import { LnBase, define, esc, fmtRate, icon, signalSvg, walk, type IconName } from "@/lib/lumesec/network";
 

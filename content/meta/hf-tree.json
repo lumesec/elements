@@ -29,5 +29,9 @@
     "Folders that contain changes start expanded, and the first changed file is selected without firing `select`.",
     "Changed only hides unchanged files and folders without changes. The header shows the number of changed files.",
     "Siblings sort folders first, then by name."
-  ]
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass your changed files as `paths` (`path:M`, `:A` or `:D`). Without it a demo path list is shown."
+  }
 }

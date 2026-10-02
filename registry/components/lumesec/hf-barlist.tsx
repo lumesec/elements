@@ -19,6 +19,8 @@ export interface HfBarlistProps extends Omit<LumesecElementProps<HfBarlistElemen
 /**
  * Bar list · `<hf-barlist>` · LumeSec Elements, Pixel HD.
  * Ranked bar list with dithered bars behind the labels that grow in one after another; hover or focus runs a sheen along a bar.
+ *
+ * Data: Pass your `label:value` rows as `data` (or the `items` property). Without it the list shows demo file names with invented edit counts.
  * @see https://elements.lumesec.ai/components/pixel-hd/barlist
  */
 export function HfBarlist({ data, label, unit, ...props }: HfBarlistProps) {
@@ -26,6 +28,6 @@ export function HfBarlist({ data, label, unit, ...props }: HfBarlistProps) {
     "hf-barlist",
     props,
     { "data": data, "label": label, "unit": unit },
-    {  },
+    {},
   );
 }

@@ -30,5 +30,9 @@
     "Stages should be in descending order: the drop-out rate between two stages comes from their ratio.",
     "Each stage row is 44px tall, so the height follows the number of stages.",
     "`data` is not observed; the text rows are built once on connect."
-  ]
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass your `Label:count` stages as `data`. Without it the funnel shows invented visitor counts."
+  }
 }

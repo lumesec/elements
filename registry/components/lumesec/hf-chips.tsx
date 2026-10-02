@@ -23,6 +23,8 @@ export interface HfChipsProps extends Omit<LumesecElementProps<HfChipsElement>, 
 /**
  * Filter chips · `<hf-chips>` · LumeSec Elements, Pixel HD.
  * Multi-select filter chips: selecting floods a chip with dots from the click point and draws a check. Submits one value per chip.
+ *
+ * Data: Pass your chips and counts as `options` (`Label:count`). Without it the chips show demo languages with invented counts.
  * @see https://elements.lumesec.ai/components/pixel-hd/chips
  */
 export function HfChips({ options, value, label, name, onChange, ...props }: HfChipsProps) {

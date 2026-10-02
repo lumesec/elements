@@ -19,6 +19,8 @@ export interface HfRedactProps extends Omit<LumesecElementProps<HfRedactElement>
 /**
  * PII redaction · `<hf-redact>` · LumeSec Elements, Pixel HD.
  * Shows text next to what a model would see, with names, emails, IBANs and phone numbers swapped for placeholders like EMAIL_1.
+ *
+ * Data: Pass your text as the element's text content and the names to redact as `names`. Without them a built-in sample is redacted.
  * @see https://elements.lumesec.ai/components/pixel-hd/redact
  */
 export function HfRedact({ names, label, onChange, ...props }: HfRedactProps) {

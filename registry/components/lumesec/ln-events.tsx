@@ -15,13 +15,15 @@ export interface LnEventsProps extends Omit<LumesecElementProps<LnEventsElement>
 /**
  * Events · `<ln-events>` · LumeSec Elements, Network.
  * Live network event log with severity filters; Pause holds the list, and selecting an event shows its ID, device and time.
+ *
+ * Demo data: Events are picked at random from a built-in pool of demo messages; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/network/events
  */
 export function LnEvents({ onEvent, ...props }: LnEventsProps) {
   return useLumesecElement(
     "ln-events",
     props,
-    {  },
+    {},
     { "event": onEvent },
   );
 }

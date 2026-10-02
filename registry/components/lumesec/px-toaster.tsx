@@ -3,7 +3,7 @@
 import * as React from "react";
 
 import { prefersReducedMotion } from "@/lib/lumesec/motion";
-import { usePixelCanvas } from "@/lib/lumesec/pixel-canvas";
+import { usePixelCanvas, type PixelFrame } from "@/lib/lumesec/pixel-canvas";
 import { STATUS_COLORS, STATUS_ICONS, type StatusTone } from "@/lib/lumesec/pixel-font";
 import { cn } from "@/lib/utils";
 
@@ -105,7 +105,31 @@ export function PxToaster({ ref, position, max = 4, onShow, onDismiss, className
     setToasts(next);
   }, []);
 
-  const { ref: canvasRef, redraw } = usePixelCanvas(({ palette, delta, clear, dot }) => {
+  const { ref: canvasRef, redraw } = usePixelCanvas(draw);
+
+  const dismiss = React.useCallback(
+    (id: number) => {
+      const toast = list.current.find((item) => item.id === id);
+      if (!toast || toast.leaving) return;
+      commit(list.current.map((item) => (item.id === id ? { ...item, leaving: true } : item)));
+      const removal = window.setTimeout(
+        () => {
+          removals.current.delete(removal);
+          timers.current.delete(id);
+          commit(list.current.filter((item) => item.id !== id));
+          redraw();
+        },
+        prefersReducedMotion() ? 0 : 320,
+      );
+      removals.current.add(removal);
+      settings.current.onDismiss?.(id);
+      redraw();
+    },
+    [commit, redraw],
+  );
+
+  // icons and draining timer bars; a timer that runs out dismisses its toast
+  function draw({ palette, delta, clear, dot }: PixelFrame) {
     clear();
     for (const toast of list.current) {
       if (toast.leaving) continue;
@@ -132,28 +156,7 @@ export function PxToaster({ ref, position, max = 4, onShow, onDismiss, className
       }
     }
     return list.current.length > 0;
-  });
-
-  const dismiss = React.useCallback(
-    (id: number) => {
-      const toast = list.current.find((item) => item.id === id);
-      if (!toast || toast.leaving) return;
-      commit(list.current.map((item) => (item.id === id ? { ...item, leaving: true } : item)));
-      const removal = window.setTimeout(
-        () => {
-          removals.current.delete(removal);
-          timers.current.delete(id);
-          commit(list.current.filter((item) => item.id !== id));
-          redraw();
-        },
-        prefersReducedMotion() ? 0 : 320,
-      );
-      removals.current.add(removal);
-      settings.current.onDismiss?.(id);
-      redraw();
-    },
-    [commit, redraw],
-  );
+  }
 
   const show = React.useCallback(
     (options: PxToastOptions = {}) => {

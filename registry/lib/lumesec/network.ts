@@ -338,9 +338,9 @@ export interface NetworkData {
   devices: NetDevice[];
 }
 
-/** One demo site (Innsbruck HQ) so every Network element tells the same story. */
+/** One demo site ("Main site") so every Network element tells the same story. */
 export const NET: NetworkData = {
-  site: "Innsbruck HQ",
+  site: "Main site",
   devices: [
     {
       id: "wan1",
@@ -633,7 +633,8 @@ function readPalette(el: Element): Palette {
  * The class the elements extend: `HTMLElement` in the browser. On the server a bare class stands in, so this
  * module and the element classes can be imported during SSR; no element is constructed there.
  */
-export const HTMLElementBase: new () => object = typeof HTMLElement === "undefined" ? class {} : HTMLElement;
+export const HTMLElementBase: typeof HTMLElement =
+  typeof HTMLElement === "undefined" ? (class {} as typeof HTMLElement) : HTMLElement;
 
 /** Elements that are connected; the theme watcher repaints them. */
 export const LIVE = new Set<LnBase>();
@@ -655,9 +656,6 @@ export interface FxCanvas extends HTMLCanvasElement {
   /** 2D context pre-scaled to CSS pixels. */
   _g?: CanvasRenderingContext2D;
 }
-
-/** Elements are only constructed in the browser, where `HTMLElementBase` is `HTMLElement`. */
-export interface LnBase extends HTMLElement {}
 
 /**
  * Base class of the Network elements: an open shadow root with the shared tokens, the theme palette,

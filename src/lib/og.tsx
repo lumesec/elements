@@ -4,6 +4,8 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
+import { totalComponents } from "@/lib/catalog";
+
 const W = 1200;
 const H = 630;
 const RAIL = 64;
@@ -137,7 +139,7 @@ export async function renderOg(input: OgInput) {
 
         {/* footer */}
         <div style={{ position: "absolute", left: RAIL + 40, right: RAIL + 40, bottom: 0, height: 84, display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: "Geist Mono", fontSize: 17, color: C.muted }}>
-          <span>211 components · shadcn registry · MIT</span>
+          <span>{totalComponents} components · shadcn registry · MIT</span>
           {footer && <span style={{ color: C.fg }}>{footer}</span>}
         </div>
       </div>

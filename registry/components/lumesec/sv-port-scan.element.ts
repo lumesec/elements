@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-port-scan.tsx.
+ *
+ * Demo data: The scan results are invented (inventory ports plus hard-coded unexpected and missing ports);
+ * nothing can be set. It cannot show your own data yet; use it as a template and replace the invented data
+ * before it shows anything real.
  */
 import {
   Base,
@@ -126,13 +130,14 @@ const STYLE = `
       .r .acts { display: flex; gap: 4px; } .r .acts .btn { height: 26px; padding: 0 8px; font-size: 11.5px; }
       .r.gone { opacity: .4; }
       .sum { font-size: 12px; color: var(--_muted); } .sum b { color: var(--_fg); font-weight: 600; }
+      .tools .btn[aria-disabled="true"] { opacity: .5; cursor: default; } .tools .btn[aria-disabled="true"]:active { transform: none; }
       @container (max-width: 440px) { .r { grid-template-columns: 54px minmax(0, 1fr) auto; } .r .acts { grid-column: 2 / -1; } }
       `;
 
 const HOST_OPTIONS = SCAN_HOSTS.map((h) => `<option>${h}</option>`).join("");
 
 const TEMPLATE = `<div class="card"><div class="hd"><div><span class="eb">Ports</span><div class="ti">Listening ports scan</div></div><div class="tools"><select aria-label="Host">${HOST_OPTIONS}</select><button class="btn pri" type="button">${icon("search")}Scan</button></div></div>
-        <canvas class="fx" aria-hidden="true"></canvas><div class="sum" aria-live="polite">Compares the ports in the inventory with what the host is actually listening on.</div><div class="lst" role="list"></div></div>`;
+        <canvas class="fx" aria-hidden="true"></canvas><div class="sum" aria-live="polite">Compares the ports in the inventory with what the host is actually listening on.</div><div class="lst" role="list" tabindex="-1"></div></div>`;
 
 /**
  * Scans a demo host and compares its listening ports with the inventory; unexpected ports can be registered or
@@ -145,6 +150,8 @@ class SvPortScan extends Base {
   private found: number[] = [];
   /** Results of the last scan in port order; null before a scan and after choosing another host. */
   private rows: ScanRow[] | null = null;
+  /** A scan is running; Scan is `aria-disabled` (not `disabled`, so it keeps the focus) and ignores presses. */
+  private scanning = false;
 
   constructor() {
     super(STYLE, TEMPLATE);
@@ -162,8 +169,11 @@ class SvPortScan extends Base {
       const row = this.rows?.[Number(button.dataset.k)];
       if (!row) return;
       const resolution: ScanResolution = button.dataset.x === "reg" ? "reg" : "close";
+      const k = Number(button.dataset.k);
+      const hadFocus = this.root.activeElement === button;
       row.done = resolution;
       this.paint();
+      if (hadFocus) this.focusAfterResolve(k);
       this.emit<SvPortScanChangeDetail>("change", {
         action: resolution === "reg" ? "register-port" : "close-port",
         host: this.$<HTMLSelectElement>("select").value,
@@ -172,8 +182,16 @@ class SvPortScan extends Base {
     });
   }
 
-  /** Scans the host selected in the menu, as the Scan button does. */
+  /** The resolved row lost its buttons: focus the next Register, else the previous one, else the list. */
+  private focusAfterResolve(k: number): void {
+    const open = this.$$<HTMLButtonElement>('[data-x="reg"]');
+    const next = open.find((b) => Number(b.dataset.k) > k) ?? open.at(-1);
+    (next ?? this.$<HTMLElement>(".lst")).focus();
+  }
+
+  /** Scans the host selected in the menu, as the Scan button does. Does nothing while a scan runs. */
   run(): void {
+    if (this.scanning) return;
     const host = this.$<HTMLSelectElement>("select").value;
     const missing = SCAN_MISSING[host] ?? [];
     const expected = [...usedPorts(host)].map(
@@ -184,7 +202,9 @@ class SvPortScan extends Base {
       .map(({ port, name, match }) => ({ port, name, match }));
     this.found = [];
     this.scanStart = performance.now() / 1000;
-    this.$<HTMLButtonElement>(".btn").disabled = true;
+    this.scanning = true;
+    this.$(".btn").setAttribute("aria-disabled", "true");
+    if (this.$(".lst").contains(this.root.activeElement)) this.$(".lst").focus();
     this.$(".lst").innerHTML = "";
     this.$(".sum").textContent = `Scanning ${host}…`;
     this.kick();
@@ -249,14 +269,15 @@ class SvPortScan extends Base {
       for (const r of rows) {
         if (cellOf(r.port) < u * n && !this.found.includes(r.port)) this.found.push(r.port);
       }
-      if (this.found.length !== before) this.paint();
+      // rows appear as the sweep passes them; a focused Register or Close keeps the focus
+      if (this.found.length !== before) this.keepFocus(() => this.paint());
       return true;
     }
-    const scanButton = this.$<HTMLButtonElement>(".btn");
-    if (this.scanStart > 0 && u >= 1 && scanButton.disabled) {
+    if (this.scanStart > 0 && u >= 1 && this.scanning) {
       this.found = rows.map((r) => r.port);
-      scanButton.disabled = false;
-      this.paint();
+      this.scanning = false;
+      this.$(".btn").removeAttribute("aria-disabled");
+      this.keepFocus(() => this.paint());
       this.emit<SvPortScanDetail>("scan", {
         host: this.$<HTMLSelectElement>("select").value,
         unexpected: rows.filter((r) => r.match === "unexpected").map((r) => r.port),

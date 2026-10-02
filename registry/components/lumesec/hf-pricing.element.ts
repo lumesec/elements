@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./hf-pricing.tsx.
+ *
+ * Demo data: The `−20%` badge on Yearly is fixed text, not computed; plan, prices, currency and features can
+ * be set. It cannot show your own data yet; use it as a template and replace the invented data before it shows
+ * anything real.
  */
 import { HF, bayer, define, escapeHtml, h2, mix, now, reduced, rollText } from "@/lib/lumesec/pixel";
 

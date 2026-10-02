@@ -4,7 +4,11 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./hf-area.tsx.
+ *
+ * Data: set `data` (property, or JSON in the attribute) to your daily values. Without it the chart shows
+ * invented sample data seeded from `label`.
  */
+import { finite, isRecord, readJson, rows, toDate } from "@/lib/lumesec/data";
 import {
   HF,
   bayer,
@@ -27,14 +31,44 @@ const fmtShort = (v: number): string =>
 
 const WHITE: RGB = [255, 255, 255];
 
+/** One day of the series, oldest first: a value, or a value with its date. */
+export type HfAreaDatum = number | { value: number; date?: string | number | Date };
+
+/** A parsed day: value and, when given, its date. */
+interface Day {
+  v: number;
+  d: Date | null;
+}
+
+/** Normalises `data`: numbers or `{ value, date }` records; anything else is dropped. Not an array gives null. */
+const parseDays = (value: unknown): Day[] | null =>
+  rows(value, (entry) => {
+    if (isRecord(entry)) {
+      const v = finite(entry.value, NaN);
+      return Number.isFinite(v) ? { v, d: toDate(entry.date) } : null;
+    }
+    const v = finite(entry, NaN);
+    return Number.isFinite(v) ? { v, d: null } : null;
+  });
+
+/** `Sep 3`, or `Today` for the current day. */
+const dayLabel = (d: Date): string =>
+  d.toDateString() === new Date().toDateString() ? "Today" : d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+
 /** Space above the highest value in canvas pixels. */
 const TOP = 10;
 
 /** Area chart with a bright line over a dithered fill; ranges morph into each other and hover adds a crosshair. */
 class HArea extends HF {
+  static observedAttributes = ["data"];
+
   /** Number of days in the range. */
   private n = 30;
   private vals: number[] = [];
+  /** Dates of `vals`, when the data has them. */
+  private dates: (Date | null)[] = [];
+  /** Your series from `data`; null shows the sample data. */
+  private input: Day[] | null = null;
   /** The previous curve, sampled at 64 points, while a range change morphs from it; null on first show. */
   private from: number[] | null = null;
   /** Start time of the morph. */
@@ -85,6 +119,27 @@ class HArea extends HF {
     });
   }
 
+  attributeChangedCallback(name: string): void {
+    if (name !== "data") return;
+    this.input = parseDays(readJson(this));
+    this.reload();
+  }
+
+  /** Your daily values, oldest first; `null` while the chart shows sample data. Setting it redraws the chart. */
+  get data(): readonly HfAreaDatum[] | null {
+    return this.input && this.input.map((p) => (p.d ? { value: p.v, date: p.d.toISOString() } : p.v));
+  }
+
+  set data(value: readonly HfAreaDatum[] | null) {
+    this.input = parseDays(value);
+    this.reload();
+  }
+
+  /** Re-reads the series for the current range after the data changed. */
+  private reload(): void {
+    if (this._inited) this.setRange(this.n, false, true);
+  }
+
   private get labelText(): string {
     return this.getAttribute("label") || "Tokens per day";
   }
@@ -104,22 +159,48 @@ class HArea extends HF {
     this.setRange(this.num("days", 30), true);
   }
 
-  /** Show the last `n` days; after the first show the old curve morphs into the new one. */
-  private setRange(n: number, first = false): void {
-    if (n === this.n && !first) return;
-    this.from = first ? null : this.curve(64);
+  /**
+   * Show the last `n` days; after the first show the old curve morphs into the new one. With your data the
+   * range holds at most as many days as the data has; a single day is drawn as a flat line.
+   */
+  private setRange(n: number, first = false, force = false): void {
+    if (n === this.n && !first && !force) return;
+    this.from = first || !this.vals.length ? null : this.curve(64);
     this.mT = first ? -9 : now();
     this.n = n;
-    this.vals = this.gen(n);
     this.$$(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.n) === n)));
-    this.$(".a0").textContent = `${n} days ago`;
-    const a = this.vals[0];
-    const z = this.vals[n - 1];
-    const d = ((z - a) / a) * 100;
+    const days = this.input?.slice(-n);
+    this.vals = days ? days.map((p) => p.v) : this.gen(n);
+    this.dates = days ? days.map((p) => p.d) : [];
+    if (this.vals.length === 1) {
+      this.vals.push(this.vals[0]);
+      this.dates.push(this.dates[0]);
+    }
+    const m = this.vals.length;
     const delta = this.$(".dl");
+    if (!m) {
+      this.$(".a0").textContent = "";
+      this.$(".ax span:last-child").textContent = "";
+      delta.textContent = "No data";
+      delta.style.setProperty("--c", "var(--_muted)");
+      rollText(this.$(".n"), "–", 1, false);
+      this.shown = "";
+      this.shownV = null;
+      this.cv?.setAttribute("aria-label", `${this.labelText}: no data`);
+      this.$(".tip").classList.remove("on");
+      this.kick();
+      return;
+    }
+    const d0 = this.dates[0];
+    const d1 = this.dates[m - 1];
+    this.$(".a0").textContent = d0 ? dayLabel(d0) : `${m} days ago`;
+    this.$(".ax span:last-child").textContent = d1 ? dayLabel(d1) : "Today";
+    const a = this.vals[0];
+    const z = this.vals[m - 1];
+    const d = a ? ((z - a) / Math.abs(a)) * 100 : 0;
     delta.textContent = `${d >= 0 ? "▲" : "▼"} ${Math.abs(d).toFixed(1)}%`;
     delta.style.setProperty("--c", `var(--_${d >= 0 ? "ok" : "danger"})`);
-    this.cv?.setAttribute("aria-label", `${this.labelText}, last ${n} days, ${fmtShort(a)} to ${fmtShort(z)}`);
+    this.cv?.setAttribute("aria-label", `${this.labelText}, last ${m} days, ${fmtShort(a)} to ${fmtShort(z)}`);
     this.hover();
     this.kick();
   }
@@ -139,7 +220,8 @@ class HArea extends HF {
 
   /** Update the header value and the date tip for the hovered day (or the latest day). */
   private hover(): void {
-    const n = this.n;
+    const n = this.vals.length;
+    if (!n) return;
     const tip = this.$(".tip");
     const k = this.hx < 0 ? n - 1 : Math.round(this.hx * (n - 1));
     const v = this.vals[k];
@@ -154,7 +236,7 @@ class HArea extends HF {
       this.kick();
       return;
     }
-    const date = new Date(Date.now() - (n - 1 - k) * 864e5);
+    const date = this.dates[k] ?? new Date(Date.now() - (n - 1 - k) * 864e5);
     tip.textContent = date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
     tip.style.left = `${clamp((k / (n - 1)) * this.w, 30, this.w - 30)}px`;
     tip.classList.add("on");
@@ -171,7 +253,12 @@ class HArea extends HF {
     const morph = reducedMotion ? 1 : ease3((t - this.mT) / 0.6);
     const reveal = reducedMotion ? 2 : (t - this.t0) * 1.4;
     this.hf += ((this.hx >= 0 ? 1 : 0) - this.hf) * Math.min(1, dt * 10);
-    const mx = Math.max(...this.vals) * 1.12;
+    if (!this.vals.length) {
+      F.clear();
+      this.flush(0.8, 4);
+      return false;
+    }
+    const mx = Math.max(...this.vals) * 1.12 || 1;
     const from = this.from;
     // the value at u, blended from the previous range's curve while morphing
     const cur = (u: number): number => {
@@ -186,7 +273,8 @@ class HArea extends HF {
     };
     const yOf = (u: number): number => TOP + (1 - cur(u) / mx) * (H - TOP - 2);
     // hovered day snapped to the series, as a 0–1 fraction; -1 without hover
-    const hxk = this.hx >= 0 ? Math.round(this.hx * (this.n - 1)) / (this.n - 1) : -1;
+    const last = this.vals.length - 1;
+    const hxk = this.hx >= 0 ? Math.round(this.hx * last) / last : -1;
     F.clear();
     let prevY: number | null = null;
     for (let i = 0; i < C; i++) {

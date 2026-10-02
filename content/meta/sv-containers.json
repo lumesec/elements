@@ -9,7 +9,8 @@
   "keyboard": [],
   "accessibility": [
     "Containers are a `role=\"list\"`. Each start/stop control is a `role=\"switch\"` with `aria-checked` and a label such as Stop redis.",
-    "Every form field has a visible label. On a validation error the field gets `aria-invalid=\"true\"` and focus, and the message is in an assertive live region."
+    "Every form field has a visible label. On a validation error the field gets `aria-invalid=\"true\"` and focus, and the message is in an assertive live region.",
+    "Use <port> in a host-port error fills in the field and moves focus to it."
   ],
   "motion": "No animation of its own; with reduced motion the switch transition is off. CPU values still update every 1.5 s.",
   "slots": [],
@@ -18,5 +19,9 @@
     "The host port must be 1 to 65535 and not mapped by another container in the list; the error offers the next free port. The container port must be 1 to 65535.",
     "Mappings and switches change only the element's own copy of the data. CPU is simulated.",
     "Container query: compact rows and a two-column form under 470 px."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The four containers, their images and port mappings are hard-coded and CPU use is simulated; nothing can be set."
+  }
 }

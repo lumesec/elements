@@ -48,7 +48,7 @@ export function PxConfirm({
 }: PxConfirmProps) {
   const [state, setState] = React.useState<PxConfirmState>("idle");
   const buttonRef = React.useRef<HTMLButtonElement>(null);
-  const sparks = useBurst();
+  const { ref: sparksRef, fire: fireSparks } = useBurst();
   const armedAt = React.useRef(0);
   const doneTimer = React.useRef(0);
   React.useEffect(() => () => window.clearTimeout(doneTimer.current), []);
@@ -71,7 +71,7 @@ export function PxConfirm({
   const confirm = () => {
     setState("done");
     if (buttonRef.current) {
-      sparks.fire(buttonRef.current, {
+      fireSparks(buttonRef.current, {
         count: 36,
         colors: ["--destructive", "--lumesec-shine"],
         speed: [70, 230],
@@ -135,7 +135,7 @@ export function PxConfirm({
           className="pointer-events-none absolute bottom-0 left-0 block h-1 w-full [image-rendering:pixelated]"
         />
       </button>
-      <BurstLayer ref={sparks.ref} />
+      <BurstLayer ref={sparksRef} />
     </span>
   );
 }

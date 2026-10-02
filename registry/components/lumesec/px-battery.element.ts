@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./px-battery.tsx.
+ *
+ * Demo data: The usage level starting at 64% and the Monday 09:00 reset time are invented; nothing can be set.
+ * It cannot show your own data yet; use it as a template and replace the invented data before it shows
+ * anything real.
  */
 import { PxBase, Sparks, bitmap, clamp, define, lerp, mix, now, rand, reduced, rollText } from "@/lib/lumesec/pixel";
 

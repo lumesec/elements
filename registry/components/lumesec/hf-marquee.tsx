@@ -15,6 +15,8 @@ export interface HfMarqueeProps extends Omit<LumesecElementProps<HfMarqueeElemen
 /**
  * Logo marquee · `<hf-marquee>` · LumeSec Elements, Pixel HD.
  * Two rows of placeholder wordmarks drifting in opposite directions between dotted rules; the row under the pointer slows down.
+ *
+ * Demo data: The ten wordmarks are fictional placeholder logos; only `label` can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-hd/marquee
  */
 export function HfMarquee({ label, ...props }: HfMarqueeProps) {
@@ -22,6 +24,6 @@ export function HfMarquee({ label, ...props }: HfMarqueeProps) {
     "hf-marquee",
     props,
     { "label": label },
-    {  },
+    {},
   );
 }
