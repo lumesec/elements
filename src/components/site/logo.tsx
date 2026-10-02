@@ -24,7 +24,7 @@ export function ElementsLogo({ className, compact = false }: { className?: strin
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
       <LumeSecMark className="h-[24px] w-auto shrink-0" />
-      <span className={cn("flex-col items-start", compact ? "hidden" : "hidden sm:flex")}>
+      <span className={cn("flex-col items-start", compact ? "hidden" : "flex")}>
         <LumeSecWordmark className="w-[86px]" />
         <span className="mt-[5px] text-[12px] leading-none font-medium tracking-[0.01em] text-muted-foreground">Elements</span>
       </span>

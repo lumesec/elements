@@ -4,9 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as React from "react";
 
-import { ArrowRightIcon, BookIcon, CloseIcon, CollectionGlyph, GitHubIcon, GridIcon, LayersIcon, MenuIcon, SearchIcon } from "@/components/icons";
+import { ArrowRightIcon, BookIcon, GitHubIcon, GridIcon, LayersIcon, MenuIcon, SearchIcon } from "@/components/icons";
 import { AccountButton } from "@/components/site/account-button";
 import { BrandMenu } from "@/components/site/brand-menu";
+import { MobileSheet } from "@/components/site/mobile-sheet";
 import { useSearch } from "@/components/site/search-context";
 import { ThemeToggle } from "@/components/site/theme";
 import { site } from "@/config/site";
@@ -113,55 +114,19 @@ function SearchButton() {
   );
 }
 
-function MobileMenu({ collections, total }: { collections: NavCollection[]; total: number }) {
-  const [open, setOpen] = React.useState(false);
-  const pathname = usePathname();
-  React.useEffect(() => setOpen(false), [pathname]);
-  React.useEffect(() => {
-    document.documentElement.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.documentElement.style.overflow = "";
-    };
-  }, [open]);
+/** Opens the bottom sheet that holds the whole menu on small screens. */
+function MenuButton({ open, onOpen }: { open: boolean; onOpen: () => void }) {
   return (
-    <div className="lg:hidden">
-      <button
-        type="button"
-        aria-label={open ? "Close menu" : "Open menu"}
-        aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
-        className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted/60 hover:text-foreground"
-      >
-        {open ? <CloseIcon /> : <MenuIcon />}
-      </button>
-      {open && (
-        <div className="fixed inset-x-0 top-[var(--header-height)] bottom-0 z-50 overflow-y-auto border-t border-border bg-background px-4 pt-4 pb-10 page-enter">
-          <nav aria-label="Mobile" className="grid gap-1">
-            {[
-              { href: "/components", label: "Components", meta: String(total) },
-              { href: "/docs", label: "Docs", meta: "" },
-              { href: "/docs/installation", label: "Installation", meta: "" },
-              { href: "/docs/changelog", label: "Changelog", meta: "" },
-            ].map((l) => (
-              <Link key={l.href} href={l.href} className="flex items-center justify-between rounded-lg px-3 py-3 text-[17px] font-medium hover:bg-muted/60">
-                {l.label}
-                <span className="font-mono text-[12px] text-muted-foreground">{l.meta}</span>
-              </Link>
-            ))}
-          </nav>
-          <p className="mt-6 px-3 font-mono text-[12px] text-muted-foreground">Collections</p>
-          <div className="mt-2 grid gap-1">
-            {collections.map((c) => (
-              <Link key={c.slug} href={`/components/${c.slug}`} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] hover:bg-muted/60">
-                <CollectionGlyph slug={c.slug} className="text-muted-foreground" />
-                <span className="flex-1">{c.title}</span>
-                <span className="tabular font-mono text-[12px] text-muted-foreground">{c.count}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
+    <button
+      type="button"
+      aria-label="Open menu"
+      aria-haspopup="dialog"
+      aria-expanded={open}
+      onClick={onOpen}
+      className="inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted/60 hover:text-foreground lg:hidden"
+    >
+      <MenuIcon />
+    </button>
   );
 }
 
@@ -187,10 +152,12 @@ export function Header({ total, collections }: HeaderProps) {
     { href: "/collections", label: "Collections", count: collections.length, Icon: LayersIcon },
     { href: "/docs", label: "Docs", Icon: BookIcon },
   ];
+  const [sheet, setSheet] = React.useState(false);
   return (
+    <>
     <header className="sticky top-0 z-40 bg-background/80 px-2 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70">
       <div className="relative mx-auto grid h-[var(--header-height)] max-w-[calc(var(--container)-16px)] grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-4 border-x border-border pr-2 pl-4 before:pointer-events-none before:absolute before:-left-[100vw] before:top-0 before:h-px before:w-[200vw] before:bg-border after:pointer-events-none after:absolute after:-left-[100vw] after:bottom-0 after:h-px after:w-[200vw] after:bg-border in-data-[layout=full]:max-w-none">
-        <BrandMenu />
+        <BrandMenu onCompactOpen={() => setSheet(true)} />
         <PillNav items={items} />
         <div className="flex items-center justify-end gap-1">
           <SearchButton />
@@ -203,12 +170,14 @@ export function Header({ total, collections }: HeaderProps) {
           >
             <GitHubIcon />
           </a>
-          <ThemeToggle />
+          <ThemeToggle className="hidden sm:inline-flex" />
           <span className="mx-1.5 hidden h-4 w-px bg-border sm:block" aria-hidden />
           <AccountButton />
-          <MobileMenu collections={collections} total={total} />
+          <MenuButton open={sheet} onOpen={() => setSheet(true)} />
         </div>
       </div>
     </header>
+    <MobileSheet open={sheet} onClose={() => setSheet(false)} collections={collections} total={total} />
+    </>
   );
 }

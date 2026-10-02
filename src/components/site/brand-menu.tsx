@@ -74,7 +74,7 @@ function CopyLogo({ source }: { source: React.RefObject<SVGSVGElement | null> })
  * The logo opens the LumeSec menu: the products with their marks, the main pages of lumesec.ai and the
  * brand resources. Disclosure pattern: Escape or a click outside closes it and focus returns to the logo.
  */
-export function BrandMenu() {
+export function BrandMenu({ onCompactOpen }: { onCompactOpen?: () => void }) {
   const [open, setOpen] = React.useState(false);
   // small screens pin the panel under the header, measured when it opens
   const [top, setTop] = React.useState(0);
@@ -124,11 +124,16 @@ export function BrandMenu() {
         aria-controls={panelId}
         aria-label={`${site.name} menu`}
         onClick={() => {
+          // small screens use the bottom sheet for the whole menu
+          if (onCompactOpen && window.matchMedia("(max-width: 1023px)").matches) {
+            onCompactOpen();
+            return;
+          }
           setTop((buttonRef.current?.getBoundingClientRect().bottom ?? 0) + 10);
           setOpen((value) => !value);
         }}
         onKeyDown={(event) => {
-          if (event.key === "ArrowDown" && !open) {
+          if (event.key === "ArrowDown" && !open && !(onCompactOpen && window.matchMedia("(max-width: 1023px)").matches)) {
             event.preventDefault();
             setTop((buttonRef.current?.getBoundingClientRect().bottom ?? 0) + 10);
             setOpen(true);
