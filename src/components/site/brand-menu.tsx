@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as React from "react";
 
-import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, ChevronDownIcon, CopyIcon } from "@/components/icons";
+import { ArrowRightIcon, ArrowUpRightIcon, ChevronDownIcon } from "@/components/icons";
 import { ElementsLogo } from "@/components/site/logo";
 import { LumeSecLockup } from "@/components/site/lumesec-logo";
 import { ProductMark, type ProductId } from "@/components/site/product-mark";
@@ -40,36 +40,6 @@ function MenuLink({ href, className, children, onNavigate }: { href: string; cla
   );
 }
 
-/** Copies the LumeSec lockup as an SVG file's markup, for people who need the logo. */
-function CopyLogo({ source }: { source: React.RefObject<SVGSVGElement | null> }) {
-  const [copied, setCopied] = React.useState(false);
-  React.useEffect(() => {
-    if (!copied) return;
-    const id = window.setTimeout(() => setCopied(false), 1600);
-    return () => window.clearTimeout(id);
-  }, [copied]);
-  return (
-    <button
-      type="button"
-      onClick={async () => {
-        const svg = source.current;
-        if (!svg) return;
-        const markup = svg.outerHTML.replace(/ class="[^"]*"/, "").replace(/currentColor/g, "#171717");
-        try {
-          await navigator.clipboard.writeText(markup);
-          setCopied(true);
-        } catch {
-          setCopied(false);
-        }
-      }}
-      className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-    >
-      {copied ? <CheckIcon size={13} className="text-success" /> : <CopyIcon size={13} />}
-      {copied ? "Copied" : "Copy logo as SVG"}
-    </button>
-  );
-}
-
 /**
  * The logo opens the LumeSec menu: the products with their marks, the main pages of lumesec.ai and the
  * brand resources. Disclosure pattern: Escape or a click outside closes it and focus returns to the logo.
@@ -82,7 +52,6 @@ export function BrandMenu({ onCompactOpen }: { onCompactOpen?: () => void }) {
   const rootRef = React.useRef<HTMLDivElement>(null);
   const buttonRef = React.useRef<HTMLButtonElement>(null);
   const panelRef = React.useRef<HTMLDivElement>(null);
-  const logoRef = React.useRef<SVGSVGElement>(null);
   const panelId = React.useId();
 
   const close = React.useCallback((refocus = false) => {
@@ -242,7 +211,6 @@ export function BrandMenu({ onCompactOpen }: { onCompactOpen?: () => void }) {
                 <MenuLink href={lumesecPages.brand.href} onNavigate={() => close()} className="inline-flex h-8 items-center rounded-lg px-2.5 text-[12.5px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
                   {lumesecPages.brand.label}
                 </MenuLink>
-                <CopyLogo source={logoRef} />
               </div>
             </div>
           </nav>
@@ -260,25 +228,8 @@ export function BrandMenu({ onCompactOpen }: { onCompactOpen?: () => void }) {
             </span>
             <span className="font-mono text-[11px] text-muted-foreground">© {new Date().getFullYear()} {site.company.name}</span>
           </div>
-          {/* source for "Copy logo as SVG" */}
-          <span className="hidden" aria-hidden>
-            <LumeSecLockupWithRef svgRef={logoRef} />
-          </span>
         </div>
       )}
     </div>
-  );
-}
-
-/** The lockup with a ref, so its markup can be copied. */
-function LumeSecLockupWithRef({ svgRef }: { svgRef: React.RefObject<SVGSVGElement | null> }) {
-  const holder = React.useRef<HTMLSpanElement>(null);
-  React.useEffect(() => {
-    svgRef.current = holder.current?.querySelector("svg") ?? null;
-  });
-  return (
-    <span ref={holder}>
-      <LumeSecLockup />
-    </span>
   );
 }
