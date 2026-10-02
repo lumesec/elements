@@ -11,48 +11,132 @@ export type EmailContent = {
   /** Sentence case, no trailing full stop. */
   subject: string;
   /** Preview line that inbox lists show next to the subject. */
-  preheader: string;
+  preview: string;
+  /** Mono context on the right of the header, such as "Sign-in". */
+  eyebrow: string;
   heading: string;
-  /** Body paragraphs above the button. */
-  paragraphs: string[];
+  /** One paragraph under the heading. */
+  body: string;
   /** The one button. */
   action: { label: string; url: string };
-  /** Small print below the button. */
-  note: string;
-  /** Site origin, used for the logo image. */
-  origin: string;
+  /** Shown under the button as "Valid N minutes // single use". */
+  expiresMinutes?: number;
+  /** Small print after the fallback link; defaults to {@link IGNORE}. */
+  note?: string;
 };
 
-const FONT_STACK = "Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
-const INK = "#09090b";
-const MUTED = "#71717b";
-const BORDER = "#e4e4e7";
-const PAGE = "#f4f4f5";
-const ELECTRIC = "#6219f3";
-const COMPANY = "LumeSec Technologies GmbH";
+/**
+ * Screen Line, email-safe, as in the SecureGrid emails: white ground, zinc ink, 1px hairlines that
+ * run the full width of the email (the "screen lines"), a bordered 560px column, Geist for words and
+ * Geist Mono for facts with `//` asides. Electric appears exactly once: the button. Tokens are
+ * inlined; email clients read neither CSS variables nor gradients.
+ */
+const sl = {
+  background: "#ffffff",
+  foreground: "#09090b",
+  muted: "#71717b",
+  // Translucent zinc hairlines stay quiet on a client-darkened ground, where an opaque light grey
+  // would turn into a white line; border colours are the one thing dark-mode transforms leave alone.
+  border: "rgba(113,113,123,0.2)",
+  line: "rgba(113,113,123,0.12)",
+  // Solid equivalents for the Word engine (classic Outlook for Windows), which drops rgba().
+  borderSolid: "#e4e4e7",
+  lineSolid: "#eeeef0",
+  surface: "#fafafa",
+  electric: "#6219f3",
+  onElectric: "#fafafa",
+};
+const sans = "Geist, 'Geist Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+const mono = "'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace";
+
+const PRODUCT_LINE = "Elements is a product of LumeSec Technologies GmbH";
+const LINK_FALLBACK = "Button not working? Copy this link into your browser:";
+export const IGNORE = "Didn't request this? Ignore this email. Nothing will happen.";
+const expires = (minutes: number) => `Valid ${minutes} minutes // single use`;
+
+/** Twelve pixels in zinc steps, the system's pixel motif: [opacity, Word fallback]. */
+const PIXELS: [number, string][] = [
+  [0.2, "#e4e4e7"],
+  [0.75, "#71717b"],
+  [0.35, "#d4d4d8"],
+  [1, "#3f3f46"],
+  [0.55, "#9f9fa9"],
+  [0.2, "#e4e4e7"],
+  [0.9, "#52525c"],
+  [0.35, "#d4d4d8"],
+  [0.75, "#71717b"],
+  [1, "#3f3f46"],
+  [0.2, "#e4e4e7"],
+  [0.55, "#9f9fa9"],
+];
 
 function escapeHtml(value: string) {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
-function row(content: string, padding: string) {
-  return `<tr><td style="padding:${padding};font-family:${FONT_STACK};">${content}</td></tr>`;
+/** `1px solid <fallback>` first, then the translucent colour for every client that reads rgba(). */
+function hairline(side: "top" | "left" | "right", strong: boolean) {
+  return `border-${side}:1px solid ${strong ? sl.borderSolid : sl.lineSolid};border-${side}-color:${strong ? sl.border : sl.line};`;
 }
 
+const table = (style: string, inner: string, attrs = 'width="100%"') =>
+  `<table role="presentation" ${attrs} cellpadding="0" cellspacing="0" border="0" style="${style}"><tbody><tr><td>${inner}</td></tr></tbody></table>`;
+
+/** A column row inside a full-width band: the band's top border is the screen line. */
+function band(inner: string, { first = false, padding = "24px 28px", tone = sl.background } = {}) {
+  const column = table(`max-width:560px;${hairline("left", true)}${hairline("right", true)}background-color:${tone};`, `<div style="padding:${padding};">${inner}</div>`, 'align="center" width="100%"');
+  return table(`width:100%;${hairline("top", first)}`, column, 'align="center" width="100%"');
+}
+
+const text = (style: string, inner: string) => `<p style="margin:0;${style}">${inner}</p>`;
+
 /**
- * Renders the branded layout: a white card with the LumeSec mark, a heading, body text, one
- * Electric button, a copyable link and a footer. Tables and inline styles only, because most
- * email clients ignore style sheets, flexbox and SVG.
+ * Renders the Screen Line layout: header with wordmark and eyebrow, heading and message, the one
+ * Electric button, the fallback link in a recessed well, a note, the pixel row and the footer.
+ * No images and no web fonts, so opening the email does not disclose the reader's address.
  */
 export function renderEmail(content: EmailContent): EmailMessage {
   const url = escapeHtml(content.action.url);
-  const paragraphs = content.paragraphs
-    .map((text) => row(`<p style="margin:0;font-size:15px;line-height:24px;color:${INK};">${escapeHtml(text)}</p>`, "12px 32px 0"))
-    .join("");
-  const button = `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="${ELECTRIC}" style="border-radius:8px;background-color:${ELECTRIC};"><a href="${url}" target="_blank" style="display:inline-block;padding:12px 20px;font-family:${FONT_STACK};font-size:15px;font-weight:600;line-height:20px;color:#ffffff;text-decoration:none;border-radius:8px;">${escapeHtml(content.action.label)}</a></td></tr></table>`;
-  const fallback = `<p style="margin:0;font-size:13px;line-height:20px;color:${MUTED};">If the button does not work, copy this address into your browser:<br /><a href="${url}" target="_blank" style="color:${INK};word-break:break-all;">${url}</a></p>`;
-  const note = `<p style="margin:0;padding-top:20px;border-top:1px solid ${BORDER};font-size:13px;line-height:20px;color:${MUTED};">${escapeHtml(content.note)}</p>`;
+  const note = content.note ?? IGNORE;
 
+  const header = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tbody><tr>
+<td style="font-family:${sans};font-size:16px;font-weight:600;letter-spacing:-0.2px;color:${sl.foreground};">LumeSec <span style="font-weight:500;color:${sl.muted};">Elements</span></td>
+<td align="right" style="font-family:${mono};font-size:12px;color:${sl.muted};">${escapeHtml(content.eyebrow)}</td>
+</tr></tbody></table>`;
+
+  const message =
+    text(`font-family:${sans};font-size:30px;line-height:34px;font-weight:500;letter-spacing:-0.9px;color:${sl.foreground};`, escapeHtml(content.heading)) +
+    text(`margin-top:14px;font-family:${sans};font-size:16px;line-height:24px;color:${sl.muted};`, escapeHtml(content.body));
+
+  // a bulletproof button: the cell carries the colour, so Outlook draws it without the link's padding
+  const button =
+    `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody><tr><td bgcolor="${sl.electric}" style="border-radius:8px;background-color:${sl.electric};">` +
+    `<a href="${url}" target="_blank" style="display:inline-block;padding:12px 20px;font-family:${sans};font-size:15px;font-weight:500;line-height:20px;color:${sl.onElectric};text-decoration:none;border-radius:8px;">${escapeHtml(content.action.label)}</a>` +
+    `</td></tr></tbody></table>` +
+    (content.expiresMinutes ? text(`margin-top:16px;font-family:${mono};font-size:12px;line-height:16px;color:${sl.muted};`, escapeHtml(expires(content.expiresMinutes))) : "");
+
+  const fallback =
+    text(`margin-bottom:6px;font-family:${mono};font-size:12px;line-height:16px;color:${sl.muted};`, LINK_FALLBACK) +
+    `<a href="${url}" target="_blank" style="font-family:${mono};font-size:12px;line-height:18px;color:${sl.foreground};text-decoration:underline;word-break:break-all;">${url}</a>`;
+
+  const pixels = `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tbody><tr>${PIXELS.map(
+    ([alpha, solid]) => `<td style="padding-right:3px;"><div style="width:0;height:0;border:3px solid ${solid};border-color:rgba(113,113,123,${alpha});font-size:0;line-height:0;"></div></td>`,
+  ).join("")}</tr></tbody></table>`;
+
+  const footer = text(
+    `font-family:${mono};font-size:12px;line-height:18px;color:${sl.muted};`,
+    `${PRODUCT_LINE} // <a href="https://lumesec.ai" target="_blank" style="color:${sl.muted};text-decoration:underline;">lumesec.ai</a>`,
+  );
+
+  // the open end: hairlines down the sides, nothing inside
+  const tail = table(
+    `width:100%;${hairline("top", true)}`,
+    table(`max-width:560px;${hairline("left", true)}${hairline("right", true)}height:24px;`, "", 'align="center" width="100%" height="24"'),
+    'align="center" width="100%"',
+  );
+
+  // No dark-mode stylesheet, on purpose: Outlook on the web matches prefers-color-scheme against the
+  // browser and then runs its own dark transform, so dark tokens end up inverted twice.
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -62,36 +146,36 @@ export function renderEmail(content: EmailContent): EmailMessage {
 <meta name="supported-color-schemes" content="light" />
 <title>${escapeHtml(content.subject)}</title>
 </head>
-<body style="margin:0;padding:0;background-color:${PAGE};">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(content.preheader)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:${PAGE};">
-<tr><td align="center" style="padding:40px 16px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;background-color:#ffffff;border:1px solid ${BORDER};border-radius:12px;">
-${row(`<img src="${escapeHtml(content.origin)}/email/lumesec-mark.png" width="24" height="25" alt="LumeSec" style="display:block;border:0;outline:none;" />`, "32px 32px 0")}
-${row(`<h1 style="margin:0;font-size:22px;line-height:28px;font-weight:600;letter-spacing:-0.02em;color:${INK};">${escapeHtml(content.heading)}</h1>`, "24px 32px 4px")}
-${paragraphs}
-${row(button, "24px 32px 0")}
-${row(fallback, "20px 32px 0")}
-${row(note, "24px 32px 32px")}
-</table>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;">
-${row(`<p style="margin:0;font-size:12px;line-height:18px;color:${MUTED};">${COMPANY}</p>`, "20px 32px 0")}
-</table>
-</td></tr>
-</table>
+<body style="margin:0;padding:0;">
+<div style="display:none;overflow:hidden;line-height:1px;opacity:0;max-height:0;max-width:0;">${escapeHtml(content.preview)}${"&#8199;&#65279;&#847;".repeat(40)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:${sl.background};"><tbody><tr>
+<td style="padding:40px 0 48px;font-family:${sans};color:${sl.foreground};">
+${band(header, { first: true, padding: "18px 28px" })}
+${band(message, { padding: "36px 28px 28px" })}
+${band(button, { padding: "28px 28px" })}
+${band(fallback, { padding: "20px 28px", tone: sl.surface })}
+${band(text(`font-family:${sans};font-size:14px;line-height:20px;color:${sl.muted};`, escapeHtml(note)), { padding: "20px 28px" })}
+${band(pixels, { padding: "16px 28px" })}
+${band(footer, { padding: "18px 28px" })}
+${tail}
+</td>
+</tr></tbody></table>
 </body>
 </html>
 `;
 
-  const text = [
+  const plain = [
     content.heading,
-    ...content.paragraphs,
+    content.body,
     `${content.action.label}: ${content.action.url}`,
-    content.note,
-    `--\n${COMPANY}`,
-  ].join("\n\n");
+    content.expiresMinutes ? expires(content.expiresMinutes) : null,
+    note,
+    `--\n${PRODUCT_LINE} // lumesec.ai`,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 
-  return { subject: content.subject, html, text: `${text}\n`, link: content.action.url };
+  return { subject: content.subject, html, text: `${plain}\n`, link: content.action.url };
 }
 
 async function sendWithResend(to: string, message: EmailMessage, apiKey: string, from: string) {
