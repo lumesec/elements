@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./ln-sites.tsx.
+ *
+ * Demo data: The sites, their link state, rates and latency are invented and simulated; nothing can be set. It
+ * cannot show your own data yet; use it as a template and replace the invented data before it shows anything
+ * real.
  */
 import {
   LnBase,
@@ -70,7 +74,7 @@ const SITES: readonly Site[] = [
     subnet: "10.8.0.0/16",
   },
   {
-    name: "Vienna Office",
+    name: "Munich Office",
     area: "b",
     devices: 11,
     clients: 42,
@@ -138,7 +142,7 @@ class LnSites extends LnBase {
       `,
       `<div class="card"><div class="hd"><div><span class="eb">Sites</span><div class="ti">All locations</div></div><span class="sub tot"></span></div>
         <div class="map"><canvas class="fx" aria-hidden="true"></canvas>${SITES.map((site, index) => `<button class="st" type="button" data-k="${index}" style="grid-area:${site.area}" aria-pressed="false"><span class="t"><span class="dot"></span><span>${esc(site.name)}</span></span><small>${site.devices} devices · ${site.clients} clients</small><span class="r"></span></button>`).join("")}
-        <div class="hq"><span class="ibx">${icon("site")}</span><b>Innsbruck HQ</b><small>13 devices · 64 clients</small></div></div>
+        <div class="hq"><span class="ibx">${icon("site")}</span><b>Main site</b><small>13 devices · 64 clients</small></div></div>
         <div class="det" aria-live="polite"></div></div>`,
     );
   }

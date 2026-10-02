@@ -24,5 +24,9 @@
   "notes": [
     "The component does not publish anything; use `liftoff` and `launched` to hook in real work.",
     "The host carries `data-state=\"gone\"` while the rocket is away. The canvas is 236px tall and animates continuously while on screen."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The countdown and the live state run on a timer, not on your release; only `version` can be set."
+  }
 }

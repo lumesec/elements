@@ -20,5 +20,9 @@
   "notes": [
     "The five chats are built-in demo data; there is no attribute for your own rows. Deleting only removes the row inside the component.",
     "The particle canvas overhangs the list by 24px on every side, so pixels can drift past its edges."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The five chats are invented; nothing can be set."
+  }
 }

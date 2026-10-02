@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-middleware.tsx.
+ *
+ * Demo data: The route, the six middleware steps and their settings are hard-coded; nothing can be set (the
+ * incoming rate comes from the slider). It cannot show your own data yet; use it as a template and replace the
+ * invented data before it shows anything real.
  */
 import {
   Base,

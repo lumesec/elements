@@ -15,13 +15,15 @@ export interface PxModelProps extends Omit<LumesecElementProps<PxModelElement>, 
 /**
  * Model morph · `<px-model>` · LumeSec Elements, Pixel Lab.
  * Model picker where one pixel swarm morphs between a diamond, a ring and a rotating star, with speed, depth and cost bars.
+ *
+ * Demo data: The three models and their speed, depth and cost scores are invented; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-lab/model
  */
 export function PxModel({ onChange, ...props }: PxModelProps) {
   return useLumesecElement(
     "px-model",
     props,
-    {  },
+    {},
     { "change": onChange },
   );
 }

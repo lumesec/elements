@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./hf-radial.tsx.
+ *
+ * Demo data: The monthly values for 2025 and 2026 and the highlighted current month are invented; only `label`
+ * can be set. It cannot show your own data yet; use it as a template and replace the invented data before it
+ * shows anything real.
  */
 import {
   HF,

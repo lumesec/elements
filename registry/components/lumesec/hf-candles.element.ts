@@ -4,17 +4,54 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./hf-candles.tsx.
+ *
+ * Data: set `data` (property, or JSON in the attribute) to your OHLC candles, oldest first, and call
+ * `push()` to stream new ones. Without it the chart shows an invented random walk that ticks live; with it
+ * nothing is simulated.
  */
+import { finite, isRecord, readJson, rows, toDate } from "@/lib/lumesec/data";
 import { HF, bayer, clamp, define, mix, now, reduced, rollText, type RGB } from "@/lib/lumesec/pixel";
 
-/** One period: open, high, low, close and volume. */
+/** One candle of the series: open, high, low and close, with optional volume and date. */
+export type HfCandlesDatum = {
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+  /** Traded volume; the volume strip is left out when no candle has one. */
+  volume?: number;
+  /** Start of the period, as an ISO string, epoch ms or `Date`; labels the hover readout. */
+  date?: string | number | Date;
+};
+
+/** One period: open, high, low, close, volume and, for your data, the date. */
 interface Candle {
   o: number;
   h: number;
   l: number;
   c: number;
   v: number;
+  d: Date | null;
 }
+
+/** Normalises one candle; `open` and `close` are required, `high` and `low` are widened to include them. */
+function parseCandle(entry: unknown): Candle | null {
+  if (!isRecord(entry)) return null;
+  const o = finite(entry.open, NaN);
+  const c = finite(entry.close, NaN);
+  if (!Number.isFinite(o) || !Number.isFinite(c)) return null;
+  return {
+    o,
+    c,
+    h: Math.max(o, c, finite(entry.high, -Infinity)),
+    l: Math.min(o, c, finite(entry.low, Infinity)),
+    v: Math.max(0, finite(entry.volume, 0)),
+    d: toDate(entry.date),
+  };
+}
+
+/** Normalises `data`; invalid candles are dropped. Not an array gives null. */
+const parseCandles = (value: unknown): Candle[] | null => rows(value, parseCandle);
 
 /** Number of candles on the chart. */
 const COUNT = 56;
@@ -24,6 +61,16 @@ const TICK_MS = 700;
 const VOLUME_H = 34;
 
 const WHITE: RGB = [255, 255, 255];
+
+/** A price with three decimals below 10, two from 10 up. */
+const fmtPrice = (v: number): string => v.toFixed(Math.abs(v) < 10 ? 3 : 2);
+
+/** `Sep 3`, with the time when it is not midnight: `Sep 3, 14:00`. */
+const dateLabel = (d: Date): string => {
+  const day = d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  if (!d.getHours() && !d.getMinutes()) return day;
+  return `${day}, ${d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}`;
+};
 
 /** Park–Miller generator centred on 0: the same seed gives the same sequence in `(-0.5, 0.5)`. */
 function seededOffset(seed: number): () => number {
@@ -36,7 +83,14 @@ function seededOffset(seed: number): () => number {
 
 /** Live candlestick chart with dithered bodies, wicks, volume and a last-price line. */
 class HCandles extends HF {
-  private readonly candles: Candle[] = [];
+  static observedAttributes = ["data"];
+
+  /** The demo random walk. */
+  private readonly demo: Candle[] = [];
+  /** Your candles from `data` and `push()`; null shows the demo walk. */
+  private input: Candle[] | null = null;
+  /** True once `push()` fed your series; shows the Live badge. */
+  private streaming = false;
   /** Pointer x over the canvas, or -1 when the pointer is outside. */
   private hoverX = -1;
   /** Time the newest candle opened. */
@@ -59,12 +113,14 @@ class HCandles extends HF {
       .px2 { font-size: 24px; font-weight: 650; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
       .ch { font-size: 12px; font-weight: 600; color: var(--c); font-variant-numeric: tabular-nums; }
       .live { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--_muted); }
+      .live[hidden] { display: none; }
       .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--_ok); animation: lp 1.6s infinite; }
       @keyframes lp { 50% { opacity: .3; } }
       .ohlc { font-family: var(--_mono); font-size: 11px; color: var(--_muted); min-height: 1.5em; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
       .box { position: relative; }
       canvas.px { width: 100%; height: 200px; cursor: crosshair; }
       .tag { position: absolute; right: 0; transform: translateY(-50%); font-family: var(--_mono); font-size: 10.5px; font-weight: 600; padding: 1px 5px; border-radius: 4px; background: var(--c); color: var(--_on-accent); pointer-events: none; }
+      .tag:empty { display: none; }
       @media (prefers-reduced-motion: reduce) { .live i { animation: none; } }
       `,
       `<div class="hd"><span class="tk"></span><span class="rollslot px2"></span><span class="ch"></span><span class="live"><i></i>Live</span></div><div class="ohlc" aria-live="off"></div><div class="box"><canvas class="px" role="img"></canvas><span class="tag"></span></div>`,
@@ -85,6 +141,78 @@ class HCandles extends HF {
     });
   }
 
+  attributeChangedCallback(name: string): void {
+    if (name !== "data") return;
+    this.input = parseCandles(readJson(this));
+    this.streaming = false;
+    this.reload();
+  }
+
+  /** Your candles, oldest first; `null` while the chart shows demo data. Setting it redraws the chart. */
+  get data(): readonly HfCandlesDatum[] | null {
+    return (
+      this.input &&
+      this.input.map((c) => ({
+        open: c.o,
+        high: c.h,
+        low: c.l,
+        close: c.c,
+        volume: c.v,
+        ...(c.d ? { date: c.d.toISOString() } : {}),
+      }))
+    );
+  }
+
+  set data(value: readonly HfCandlesDatum[] | null) {
+    this.input = parseCandles(value);
+    this.streaming = false;
+    this.reload();
+  }
+
+  /**
+   * Appends a candle to your series, or replaces the last one when both have the same `date` (to update the
+   * forming candle). Once the series is longer than 56 candles, each append drops the oldest. Without `data`
+   * this starts your series and ends the demo. Invalid candles are ignored.
+   */
+  push(candle: HfCandlesDatum): void {
+    const c = parseCandle(candle);
+    if (!c) return;
+    const series = this.input ?? [];
+    const last = series[series.length - 1];
+    if (last && c.d && last.d && c.d.getTime() === last.d.getTime()) series[series.length - 1] = c;
+    else {
+      series.push(c);
+      if (series.length > COUNT) series.shift();
+      this.openedAt = now();
+    }
+    this.input = series;
+    this.streaming = true;
+    this.reload();
+  }
+
+  /** The candles on the chart: the last 56 of your data, or the demo walk. */
+  private get candles(): Candle[] {
+    return this.input ? this.input.slice(-COUNT) : this.demo;
+  }
+
+  /** Redraws after the data changed and starts or stops the demo updates. */
+  private reload(): void {
+    if (!this._inited) return;
+    this.sync();
+    this.readout();
+    this.kick();
+  }
+
+  /** Runs the demo updates only while connected and without your data. */
+  private sync(): void {
+    const want = this._inited && this.isConnected && !this.input;
+    if (want && !this.timer) this.timer = window.setInterval(() => this.tick(), TICK_MS);
+    else if (!want && this.timer) {
+      clearInterval(this.timer);
+      this.timer = 0;
+    }
+  }
+
   private get ticker(): string {
     return this.getAttribute("ticker") || "GPU·H";
   }
@@ -96,45 +224,45 @@ class HCandles extends HF {
     for (let k = 0; k < COUNT; k++) {
       const o = price;
       const c = Math.max(0.5, o * (1 + this.rnd() * 0.05 + 0.002));
-      this.candles.push({
+      this.demo.push({
         o,
         c,
         h: Math.max(o, c) * (1 + Math.abs(this.rnd()) * 0.025),
         l: Math.min(o, c) * (1 - Math.abs(this.rnd()) * 0.025),
         v: 0.3 + Math.abs(this.rnd()) * 1.4,
+        d: null,
       });
       price = c;
     }
     this.ticks = 0;
     this.readout();
     this.t0 = now();
-    this.canvas.setAttribute("aria-label", `${this.ticker} price, last ${this.candles.length} periods`);
-    this.timer = window.setInterval(() => this.tick(), TICK_MS);
+    this.sync();
   }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
-    clearInterval(this.timer);
-    this.timer = 0;
+    this.sync();
   }
 
   override connectedCallback(): void {
     super.connectedCallback();
     // re-inserted: restart the updates stopped on disconnect
-    if (this._inited && !this.timer) this.timer = window.setInterval(() => this.tick(), TICK_MS);
+    this.sync();
   }
 
-  /** Move the last close; every eighth update opens a new candle. Paused off screen. */
+  /** Move the last demo close; every eighth update opens a new candle. Paused off screen. */
   private tick(): void {
-    if (!this._vis) return;
-    const c = this.candles[this.candles.length - 1];
+    if (!this._vis || this.input) return;
+    const cs = this.demo;
+    const c = cs[cs.length - 1];
     c.c = Math.max(0.5, c.c * (1 + this.rnd() * 0.012));
     c.h = Math.max(c.h, c.c);
     c.l = Math.min(c.l, c.c);
     c.v += Math.abs(this.rnd()) * 0.1;
     if (++this.ticks % 8 === 0) {
-      this.candles.shift();
-      this.candles.push({ o: c.c, c: c.c, h: c.c, l: c.c, v: 0.2 });
+      cs.shift();
+      cs.push({ o: c.c, c: c.c, h: c.c, l: c.c, v: 0.2, d: null });
       this.openedAt = now();
     }
     this.readout();
@@ -145,23 +273,40 @@ class HCandles extends HF {
   private readout(): void {
     const cs = this.candles;
     const n = cs.length;
+    const mine = !!this.input;
+    this.$(".live").hidden = mine && !this.streaming;
+    this.canvas.setAttribute("aria-label", n ? `${this.ticker} price, last ${n} periods` : `${this.ticker} price: no data`);
+    const changeEl = this.$(".ch");
+    if (!n) {
+      rollText(this.$(".px2"), "–", 1, false);
+      this.lastPrice = "";
+      changeEl.textContent = "";
+      this.$(".ohlc").textContent = "No data";
+      this.$(".tag").textContent = "";
+      return;
+    }
     const last = cs[n - 1];
     const first = cs[0];
-    const change = ((last.c - first.o) / first.o) * 100;
-    const price = `$${last.c.toFixed(3)}`;
+    const change = first.o ? ((last.c - first.o) / Math.abs(first.o)) * 100 : 0;
+    const price = `$${fmtPrice(last.c)}`;
     if (price !== this.lastPrice) {
       rollText(this.$(".px2"), price, last.c >= this.lastValue ? 1 : -1, !!this.lastPrice);
       this.lastPrice = price;
       this.lastValue = last.c;
     }
-    const changeEl = this.$(".ch");
     changeEl.textContent = `${change >= 0 ? "+" : "−"}${Math.abs(change).toFixed(2)}%`;
     changeEl.style.setProperty("--c", `var(--_${change >= 0 ? "ok" : "danger"})`);
-    const k = this.hoverX >= 0 && this.w ? clamp(Math.floor((this.hoverX / this.w) * n), 0, n - 1) : n - 1;
+    const hovered = this.hoverX >= 0 && this.w > 0;
+    const k = hovered ? clamp(Math.floor((this.hoverX / this.w) * n), 0, n - 1) : n - 1;
     const c = cs[k];
-    const when = this.hoverX >= 0 ? `${n - 1 - k}h ago` : "Now";
+    const back = n - 1 - k;
+    // your candles: their date, or periods counted back; the demo walk is hourly
+    let when: string;
+    if (c.d) when = dateLabel(c.d);
+    else if (mine) when = back ? `${back} period${back === 1 ? "" : "s"} ago` : "Latest";
+    else when = hovered ? `${back}h ago` : "Now";
     this.$(".ohlc").textContent =
-      `${when} · O ${c.o.toFixed(3)} H ${c.h.toFixed(3)} L ${c.l.toFixed(3)} C ${c.c.toFixed(3)}`;
+      `${when} · O ${fmtPrice(c.o)} H ${fmtPrice(c.h)} L ${fmtPrice(c.l)} C ${fmtPrice(c.c)}`;
   }
 
   protected override render(t: number): boolean {
@@ -173,16 +318,22 @@ class HCandles extends HF {
     const H = this.h;
     const cs = this.candles;
     const n = cs.length;
-    const chartH = H - VOLUME_H - 6;
+    F.clear();
+    if (!n) {
+      this.flush(0.8, 4);
+      return false;
+    }
+    const vmax = Math.max(...cs.map((c) => c.v));
+    // without volumes the prices use the full height
+    const chartH = vmax > 0 ? H - VOLUME_H - 6 : H - 6;
     const hi = Math.max(...cs.map((c) => c.h));
     const lo = Math.min(...cs.map((c) => c.l));
-    const pad = (hi - lo) * 0.08;
+    // a flat series still gets a range around its price
+    const pad = (hi - lo) * 0.08 || Math.abs(hi) * 0.05 || 1;
     const yv = (v: number): number => ((hi + pad - v) / (hi - lo + 2 * pad)) * chartH;
-    const vmax = Math.max(...cs.map((c) => c.v));
     const bw = W / n;
     const intro = R0 ? 9 : (t - this.t0) * 1.6;
     const hk = this.hoverX >= 0 ? clamp(Math.floor((this.hoverX / W) * n), 0, n - 1) : -1;
-    F.clear();
     // four dotted grid lines
     for (let j = 0; j < F.rows; j++) {
       const [, y] = F.xy(0, j);
@@ -222,10 +373,12 @@ class HCandles extends HF {
         }
       }
       // volume
-      const vy = H - (c.v / vmax) * VOLUME_H;
-      for (let j = Math.floor(vy / pp); j < H / pp; j++) {
-        for (let i = Math.floor(x0 / pp); i < right; i++) {
-          if (bayer(i, j) < 0.5) F.put(i, j, col, 0.45 * dim);
+      if (vmax > 0) {
+        const vy = H - (c.v / vmax) * VOLUME_H;
+        for (let j = Math.floor(vy / pp); j < H / pp; j++) {
+          for (let i = Math.floor(x0 / pp); i < right; i++) {
+            if (bayer(i, j) < 0.5) F.put(i, j, col, 0.45 * dim);
+          }
         }
       }
     });
@@ -237,7 +390,7 @@ class HCandles extends HF {
       if (i % 2 === 0) F.put(i, Math.round(ly / pp - 0.5), lastUp ? P.ok : P.danger, 0.7, 0.3);
     }
     const tag = this.$(".tag");
-    tag.textContent = last.c.toFixed(3);
+    tag.textContent = fmtPrice(last.c);
     tag.style.top = `${ly}px`;
     tag.style.setProperty("--c", `var(--_${lastUp ? "ok" : "danger"})`);
     // hover cursor
@@ -247,8 +400,9 @@ class HCandles extends HF {
       }
     }
     this.flush(0.8, 4);
-    // live data: redraw every frame unless motion is reduced
-    return !R0;
+    if (R0) return false;
+    // the demo is live and redraws every frame; your data only while the intro or a new candle animates
+    return !this.input || intro <= 1 || t - this.openedAt < 0.6;
   }
 }
 

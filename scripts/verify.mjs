@@ -5,6 +5,7 @@
 //   3. every native React demo renders on the server (no window/document during render)
 //   4. the site type-checks (strict), registry included
 //   5. every React usage snippet shown in the docs type-checks
+//   6. the registry passes the ESLint config of a stock create-next-app project
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -121,6 +122,13 @@ await step("usage snippets type-check", async () => {
   execFileSync(tsc, ["-p", join(dir, "tsconfig.json")], { stdio: "pipe", shell: process.platform === "win32" });
   const missing = meta.length - snippets.length;
   return `${snippets.length} snippets${missing ? `, ${missing} components without a snippet` : ""}`;
+});
+
+await step("registry lint with the stock create-next-app config", async () => {
+  const eslint = join(ROOT, "node_modules/.bin", process.platform === "win32" ? "eslint.CMD" : "eslint");
+  const args = ["--config", "scripts/lib/eslint.registry.mjs", "--max-warnings", "0", "--no-warn-ignored", "registry/components/lumesec", "registry/lib/lumesec"];
+  execFileSync(eslint, args, { stdio: "pipe", shell: process.platform === "win32" });
+  return "clean";
 });
 
 if (failed) {

@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./ln-threats.tsx.
+ *
+ * Demo data: The attack sources and detections are invented and simulated; nothing can be set. It cannot show
+ * your own data yet; use it as a template and replace the invented data before it shows anything real.
  */
 import {
   LnBase,
@@ -136,7 +139,7 @@ class LnThreats extends LnBase {
       @container (max-width: 480px) { .map { grid-template-columns: minmax(0, 120px) minmax(24px, 1fr) auto 16px auto; } .hq small { display: none; } .t { grid-template-columns: minmax(0, 1fr) 66px 40px; } .t time, .t .ip { display: none; } }
       `,
       `<div class="card"><div class="hd"><div><span class="eb">Security</span><div class="ti">Intrusion prevention</div></div><div class="seg" role="group" aria-label="Mode">${Object.entries(THR_MODES).map(([mode, label]) => `<button type="button" data-m="${mode}" aria-pressed="${mode === "high"}">${label}</button>`).join("")}</div></div>
-        <div class="map"><canvas class="fx" aria-hidden="true"></canvas><div class="srcs">${THR_SRC.map((source, index) => `<div class="s" data-k="${index}"><b>${source.ip}</b><small>${source.country} · ${source.category}</small></div>`).join("")}</div><span></span><span class="sh" title="Edge Gateway inspection">${icon("shield")}</span><span></span><span class="hq">Innsbruck HQ<small>10.0.0.0/16</small></span></div>
+        <div class="map"><canvas class="fx" aria-hidden="true"></canvas><div class="srcs">${THR_SRC.map((source, index) => `<div class="s" data-k="${index}"><b>${source.ip}</b><small>${source.country} · ${source.category}</small></div>`).join("")}</div><span></span><span class="sh" title="Edge Gateway inspection">${icon("shield")}</span><span></span><span class="hq">Main site<small>10.0.0.0/16</small></span></div>
         <div class="stats"><div><small>Blocked · 24 h</small><b class="s0"></b></div><div><small>Logged · 24 h</small><b class="s1"></b></div><div><small>Signatures</small><b class="s2">48,210</b></div></div>
         <div class="tbl" aria-live="polite"></div></div>`,
     );

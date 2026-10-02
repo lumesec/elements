@@ -15,13 +15,15 @@ export interface SvExposureProps extends Omit<LumesecElementProps<SvExposureElem
 /**
  * Reachable from the Internet · `<sv-exposure>` · LumeSec Elements, Service Map.
  * What the edge firewall lets through from the Internet. Endpoints toggle open or blocked; open ports outside the reverse proxy are flagged.
+ *
+ * Demo data: The five endpoints, their reasons and their traffic are hard-coded; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/service-map/exposure
  */
 export function SvExposure({ onChange, ...props }: SvExposureProps) {
   return useLumesecElement(
     "sv-exposure",
     props,
-    {  },
+    {},
     { "change": onChange },
   );
 }

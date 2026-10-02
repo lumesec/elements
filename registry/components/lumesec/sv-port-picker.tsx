@@ -21,6 +21,8 @@ export interface SvPortPickerProps extends Omit<LumesecElementProps<SvPortPicker
 /**
  * Port picker · `<sv-port-picker>` · LumeSec Elements, Service Map.
  * Form-associated port field that knows the host: it shows neighbouring ports, rejects taken ones and suggests the nearest free ports.
+ *
+ * Demo data: The hosts and the ports in use are the demo inventory; only the preselected `host` and the initial `value` can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/service-map/port-picker
  */
 export function SvPortPicker({ name, host, value, onInput, ...props }: SvPortPickerProps) {

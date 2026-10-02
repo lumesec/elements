@@ -2,14 +2,14 @@ import { parse } from "node-html-parser";
 
 import { Playground } from "@/components/preview/playground";
 import { ReactPlayground } from "@/components/preview/react-playground";
-import { getElement } from "@/lib/catalog";
+import { findElement } from "@/lib/catalog";
 
 /**
  * Docs playground for a tag. Native React components render with their base props; custom elements are
  * seeded with the first instance in their lab demo.
  */
-export function PlaygroundBlock({ tag }: { tag: string }) {
-  const e = getElement(tag);
+export function PlaygroundBlock({ tag, staff }: { tag: string; staff?: boolean }) {
+  const e = findElement(tag, staff);
   if (!e?.controls?.length) return null;
   const layout = e.layout === "wide" ? "fill" : e.layout;
   if (e.kind === "react") {

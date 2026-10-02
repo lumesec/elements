@@ -21,7 +21,7 @@ export function PxSpinners({ onFinish, ...props }: PxSpinnersProps) {
   return useLumesecElement(
     "px-spinners",
     props,
-    {  },
+    {},
     { "finish": onFinish },
   );
 }

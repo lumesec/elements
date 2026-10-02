@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-service-form.tsx.
+ *
+ * Demo data: The hosts, ports in use, dependencies and existing routes it checks against are the demo
+ * inventory; nothing can be set. It cannot show your own data yet; use it as a template and replace the
+ * invented data before it shows anything real.
  */
 import {
   Base,
@@ -168,6 +172,8 @@ class SvServiceForm extends Base {
       if (!button) return;
       port.value = button.dataset.p ?? "";
       this.check();
+      // the button is gone with the error: focus the field it filled in
+      port.focus();
     });
     this.$<HTMLFormElement>("form").addEventListener("submit", (e) => {
       e.preventDefault();

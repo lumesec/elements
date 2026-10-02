@@ -18,5 +18,9 @@
     "Built-in demo data: AIOP API on app-01 and app-02 at weight 50 and a planned third backend on app-03 at weight 0, sharing 1,700 req/s. Raising the planned backend's weight enables it. No attribute selects a record.",
     "Traffic shares follow the weights of enabled backends; the balancing method changes only the explanation.",
     "A drained backend's open connections fall by about half each second."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The route, its backends and weights are hard-coded and open connections are simulated; nothing can be set."
+  }
 }

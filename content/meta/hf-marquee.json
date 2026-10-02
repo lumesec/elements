@@ -17,5 +17,9 @@
     "The ten wordmarks are fictional placeholders built into the source; there is no attribute to supply logos.",
     "Wordmarks are text in the page's sans, mono or a serif fallback stack, faded at both edges by a mask; the dotted rules and separators are on the canvas.",
     "The row under the pointer slows to 15% speed, and the wordmark under it turns the accent colour on a dotted plate. The marquee is 104px tall and fills the width."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The ten wordmarks are fictional placeholder logos; only `label` can be set."
+  }
 }

@@ -15,13 +15,15 @@ export interface HfDiffProps extends Omit<LumesecElementProps<HfDiffElement>, "o
 /**
  * Diff review · `<hf-diff>` · LumeSec Elements, Pixel HD.
  * Unified diff reviewer with dithered add and remove tints and a minimap; accepting or rejecting a hunk dissolves the dropped lines.
+ *
+ * Data: Pass your unified diff as the element's text content. Without it a built-in sample diff is shown.
  * @see https://elements.lumesec.ai/components/pixel-hd/diff
  */
 export function HfDiff({ onResolve, ...props }: HfDiffProps) {
   return useLumesecElement(
     "hf-diff",
     props,
-    {  },
+    {},
     { "resolve": onResolve },
   );
 }

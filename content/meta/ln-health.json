@@ -22,5 +22,9 @@
   "notes": [
     "Shows built-in demo data: five areas (Internet, Wi-Fi, Switching, Security, Sites) and three open issues. No attribute selects other data. The score is the rounded mean of the area scores.",
     "Uses a container query: below 470px the ring stacks above the area list."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The area scores, open issues and the simulated WAN rates are invented; nothing can be set."
+  }
 }

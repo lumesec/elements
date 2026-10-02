@@ -17,13 +17,15 @@ export interface LnPoeProps extends Omit<LumesecElementProps<LnPoeElement>, "onC
 /**
  * PoE budget · `<ln-poe>` · LumeSec Elements, Network.
  * PoE draw per port against the switch budget; when demand exceeds it, low-priority ports are shed first so critical devices keep power.
+ *
+ * Demo data: The ports, budget and the varying power draw are invented and simulated; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/network/poe
  */
 export function LnPoe({ onCycle, onShed, ...props }: LnPoeProps) {
   return useLumesecElement(
     "ln-poe",
     props,
-    {  },
+    {},
     { "cycle": onCycle, "shed": onShed },
   );
 }

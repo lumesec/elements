@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./px-storage.tsx.
+ *
+ * Demo data: The storage categories and their sizes are invented; nothing can be set. It cannot show your own
+ * data yet; use it as a template and replace the invented data before it shows anything real.
  */
 import { PxBase, TAU, define, hash, mix, reduced, rollText, smooth, type RGB, type Range } from "@/lib/lumesec/pixel";
 

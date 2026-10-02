@@ -15,13 +15,15 @@ export interface PxTunerProps extends Omit<LumesecElementProps<PxTunerElement>, 
 /**
  * Radio tuner · `<px-tuner>` · LumeSec Elements, Pixel Lab.
  * FM radio tuner where static thins out near a station, a waveform appears and the name resolves on lock; release nearby springs onto it.
+ *
+ * Demo data: The four radio stations are invented; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-lab/tuner
  */
 export function PxTuner({ onLock, ...props }: PxTunerProps) {
   return useLumesecElement(
     "px-tuner",
     props,
-    {  },
+    {},
     { "lock": onLock },
   );
 }

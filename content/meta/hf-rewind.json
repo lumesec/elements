@@ -24,5 +24,9 @@
   "notes": [
     "Built-in demo data: five checkpoints of one function (Start, Expiry, Rotate, Skew, Audit). It starts on the latest.",
     "The component does not restore anything; `restore` reports the chosen checkpoint."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The five checkpoints and their code are invented; only `label` can be set."
+  }
 }

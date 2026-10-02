@@ -4,8 +4,8 @@
 [![TypeScript: strict](https://img.shields.io/badge/TypeScript-strict-3178c6)](tsconfig.json)
 [![shadcn registry](https://img.shields.io/badge/shadcn-registry-18181b)](https://elements.lumesec.ai/docs/installation)
 
-211 interactive components from the LumeSec design lab, published as a shadcn registry: controls, meters,
-dot-matrix displays, and network and service maps. Every component is strict TypeScript, and the shadcn CLI
+151 interactive components from the LumeSec design lab, published as a shadcn registry: controls, meters,
+charts and dot-matrix displays. Every component is strict TypeScript, and the shadcn CLI
 copies its source into your project, so you can read and change every line. This repository contains the
 components, the scripts that build the registry, and the documentation site at elements.lumesec.ai, where
 every component has a live preview, a playground, an API reference and accessibility notes.
@@ -16,7 +16,7 @@ every component has a live preview, a playground, an API reference and accessibi
 ## Use the components
 
 You need React 19 and TypeScript. The React components (Interaction, Pixel UI) also need Tailwind CSS v4, as
-set up by `shadcn init`. The custom elements (Pixel Lab, Pixel HD, Network, Service Map) style themselves
+set up by `shadcn init`. The custom elements (Pixel Lab, Pixel HD) style themselves
 inside a shadow root and need no CSS framework.
 
 ```bash
@@ -40,8 +40,8 @@ Step 2 adds the registry to `components.json`:
 }
 ```
 
-Install a whole collection with one command, by its name (`interaction`, `pixel-ui`, `pixel-lab`, `pixel-hd`,
-`network`, `service-map`):
+Install a whole collection with one command, by its name (`interaction`, `pixel-ui`, `pixel-lab`,
+`pixel-hd`):
 
 ```bash
 npx shadcn@latest add @lumesec/pixel-ui
@@ -67,19 +67,19 @@ More in the documentation: [Installation](https://elements.lumesec.ai/docs/insta
 
 ## What's inside
 
-Two kinds of components in six collections:
+Two kinds of components in four collections:
 
 | Kind | Collections | What ships |
 | --- | --- | --- |
 | Native React | Interaction (11), Pixel UI (30) | `{tag}.tsx`: React 19 + Tailwind CSS v4 + `cn()`, plus shared `lib/lumesec` modules |
-| Typed custom elements | Pixel Lab (50), Pixel HD (60), Network (30), Service Map (30) | `{tag}.element.ts` + a typed React wrapper `{tag}.tsx`, plus the family engine |
+| Typed custom elements | Pixel Lab (50), Pixel HD (60) | `{tag}.element.ts` + a typed React wrapper `{tag}.tsx`, plus the family engine |
 
 ### Repository layout
 
 ```
 registry/components/lumesec/      the components: {tag}.tsx (React) or {tag}.element.ts + generated {tag}.tsx wrapper
 registry/lib/lumesec/             shared modules (math, color, motion, canvas, pixel-canvas, pixel-font, sparks,
-                                  roll-text, use-controllable-state, fuzzy), engines (pixel, network, service)
+                                  roll-text, use-controllable-state, fuzzy), the pixel engine
                                   and React bindings for custom elements (react.ts)
 registry/examples/{tag}-demo.tsx  the live demo of each React component
 content/catalog.json              curated entries: title, description, group, layout, lab demo markup

@@ -15,13 +15,15 @@ export interface LnSitesProps extends Omit<LumesecElementProps<LnSitesElement>, 
 /**
  * Sites · `<ln-sites>` · LumeSec Elements, Network.
  * Every site around headquarters; each link shows health as solid, dashed or red, and selecting a site shows its rates and state.
+ *
+ * Demo data: The sites, their link state, rates and latency are invented and simulated; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/network/sites
  */
 export function LnSites({ onOpen, ...props }: LnSitesProps) {
   return useLumesecElement(
     "ln-sites",
     props,
-    {  },
+    {},
     { "open": onOpen },
   );
 }

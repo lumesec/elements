@@ -9,8 +9,9 @@ import { InstallBlock } from "@/components/code/install-block";
 import { ApiTable } from "@/components/mdx/api-table";
 import { MdxPre } from "@/components/mdx/mdx-pre";
 import { PlaygroundBlock } from "@/components/mdx/playground-block";
+import { RelatedComponents } from "@/components/mdx/related";
 import { ComponentPreview } from "@/components/preview/component-preview";
-import { getElement } from "@/lib/catalog";
+import { collections, elementHref, elements, findElement } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
 function Heading({ as: Tag, id, children, ...props }: { as: "h2" | "h3" | "h4"; id?: string; children?: React.ReactNode }) {
@@ -46,8 +47,8 @@ function MdxLink({ href = "", children, ...props }: React.ComponentProps<"a">) {
 }
 
 /** Live preview by tag. Markup defaults to the lab demo. */
-function ElementPreview({ tag, html, minHeight }: { tag: string; html?: string; minHeight?: number }) {
-  const e = getElement(tag);
+function ElementPreview({ tag, html, minHeight, staff }: { tag: string; html?: string; minHeight?: number; staff?: boolean }) {
+  const e = findElement(tag, staff);
   if (!e) return null;
   return (
     <div className="not-prose my-6">
@@ -66,8 +67,8 @@ function ElementPreview({ tag, html, minHeight }: { tag: string; html?: string; 
   );
 }
 
-function Install({ tag }: { tag: string }) {
-  const e = getElement(tag);
+function Install({ tag, staff }: { tag: string; staff?: boolean }) {
+  const e = findElement(tag, staff);
   if (!e) return null;
   if (e.tier === "pro") return <LockedCode title={e.title} />;
   return (
@@ -78,8 +79,8 @@ function Install({ tag }: { tag: string }) {
 }
 
 /** Usage snippets: React for every component, plain HTML for custom elements. */
-async function Usage({ tag }: { tag: string }) {
-  const e = getElement(tag);
+async function Usage({ tag, staff }: { tag: string; staff?: boolean }) {
+  const e = findElement(tag, staff);
   if (!e?.usage?.react) return null;
   if (e.tier === "pro") return null;
   if (!e.usage.html) {
@@ -108,6 +109,37 @@ function Callout({ title, type = "note", children }: { title?: string; type?: "n
     <div className={cn("not-prose my-6 rounded-xl border border-border bg-surface/60 px-4 py-3.5 text-[14px] leading-relaxed", type === "warning" && "border-[color-mix(in_oklab,var(--mark-identifier)_45%,var(--border))]")}>
       <p className="mb-1 font-mono text-[11px] text-muted-foreground">{title ?? (type === "tip" ? "Tip" : type === "warning" ? "Warning" : "Note")}</p>
       <div className="text-foreground/85 [&_a]:underline [&_a]:underline-offset-2 [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_code]:font-mono [&_code]:text-[12.5px] [&_p+p]:mt-2">{children}</div>
+    </div>
+  );
+}
+
+/** Components by data kind, grouped by collection, with what each shows. */
+function DataList({ kind }: { kind: "input" | "demo" }) {
+  const groups = collections
+    .map((c) => ({ c, items: elements.filter((e) => e.collection === c.slug && e.data === kind) }))
+    .filter((g) => g.items.length);
+  if (!groups.length) return <p>None.</p>;
+  return (
+    <div className="not-prose my-6 grid gap-6">
+      {groups.map(({ c, items }) => (
+        <section key={c.slug}>
+          <h3 className="font-mono text-[11px] text-muted-foreground">
+            {c.title} · {items.length}
+          </h3>
+          <ul className="mt-2 divide-y divide-border rounded-xl border border-border">
+            {items.map((e) => (
+              <li key={e.tag} className="flex flex-col gap-0.5 px-4 py-2.5 sm:flex-row sm:items-baseline sm:gap-3">
+                <Link href={elementHref(e)} className="shrink-0 text-[14px] font-medium tracking-tight underline-offset-2 hover:underline sm:w-44">
+                  {e.title}
+                </Link>
+                <span className="text-[13px] leading-relaxed text-muted-foreground [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_code]:font-mono [&_code]:text-[12px]">
+                  {(e.dataNote ?? "").split(/(`[^`]*`)/g).map((part, k) => (k % 2 ? <code key={k}>{part.slice(1, -1)}</code> : part))}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }
@@ -153,7 +185,12 @@ function Table(props: React.ComponentProps<"table">) {
   );
 }
 
-export function getMDXComponents(extra?: MDXComponents): MDXComponents {
+/**
+ * The MDX components of the docs. `staff` lets the component blocks resolve tags of the hidden collections;
+ * only the admin-only `/staff` pages pass it.
+ */
+export function getMDXComponents(extra?: MDXComponents, { staff = false }: { staff?: boolean } = {}): MDXComponents {
+  const tagged = <P extends { tag: string }>(C: (p: P & { staff?: boolean }) => React.ReactNode) => (p: P) => <C {...p} staff={staff} />;
   return {
     h2: (p) => <Heading as="h2" {...p} />,
     h3: (p) => <Heading as="h3" {...p} />,
@@ -161,11 +198,13 @@ export function getMDXComponents(extra?: MDXComponents): MDXComponents {
     a: MdxLink,
     pre: MdxPre as MDXComponents["pre"],
     table: Table,
-    ComponentPreview: ElementPreview,
-    Playground: PlaygroundBlock,
-    Install,
-    Usage,
+    ComponentPreview: tagged(ElementPreview),
+    Playground: tagged(PlaygroundBlock),
+    Install: tagged(Install),
+    Usage: tagged(Usage),
+    RelatedComponents: tagged(RelatedComponents),
     Callout,
+    DataList,
     Steps,
     Step,
     Cards,

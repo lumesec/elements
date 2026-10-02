@@ -17,6 +17,8 @@ export interface SvServiceCardProps extends Omit<LumesecElementProps<SvServiceCa
 /**
  * Service card · `<sv-service-card>` · LumeSec Elements, Service Map.
  * Card for one demo service with ports, exposure, a 60-second request-rate sparkline, consumer and dependency counts, and a restart.
+ *
+ * Demo data: The service, ports and counts come from the demo inventory and the request rate and latency are simulated; only `svc` (a demo service id) chooses which demo service is shown. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/service-map/service-card
  */
 export function SvServiceCard({ svc, onRestart, ...props }: SvServiceCardProps) {

@@ -11,7 +11,8 @@
   "keyboard": [],
   "accessibility": [
     "The service menu is labelled Service. Consumers and dependencies are buttons that show their host and request rate as text.",
-    "The traffic canvas and the column headings are `aria-hidden`."
+    "The traffic canvas and the column headings are `aria-hidden`.",
+    "After a consumer or dependency is activated, focus moves to the centre card (a `role=\"group\"` labelled with the centred service), as that node is now in the centre."
   ],
   "motion": "No request particles are drawn and the connecting lines are static.",
   "slots": [],
@@ -19,5 +20,9 @@
     "Reads the shared demo infrastructure `INFRA`, without monitoring scrapes; `svc=\"pgb\"` selects the record.",
     "Rates are simulated around the demo values and update every second.",
     "Container query: under 480 px the icons and column headings are hidden."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "Services and links are the demo inventory and the live rates are simulated; only `svc` (a demo service id) chooses the centred service."
+  }
 }

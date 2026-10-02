@@ -89,9 +89,9 @@ export function UiContextMeter({
   const fill = React.useRef(used);
   const sweepStart = React.useRef(-1);
 
-  const surface = useCanvas(canvasRef, () => loop.kick());
-  const palette = usePalette(canvasRef, undefined, () => loop.kick());
   const loop = useAnimationLoop(canvasRef, step);
+  const surfaceRef = useCanvas(canvasRef, () => loop.kick());
+  const palette = usePalette(canvasRef, undefined, () => loop.kick());
 
   React.useEffect(() => {
     latest.current = value;
@@ -146,7 +146,7 @@ export function UiContextMeter({
   );
 
   function step(time: number, delta: number) {
-    const canvas = surface.current;
+    const canvas = surfaceRef.current;
     const colors = palette.current;
     if (!canvas || !colors) return false;
     const { context, width, height } = canvas;

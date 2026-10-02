@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./ln-vlans.tsx.
+ *
+ * Demo data: The six networks and their changing lease counts are invented; nothing can be set. It cannot show
+ * your own data yet; use it as a template and replace the invented data before it shows anything real.
  */
 import { LnBase, clamp, define, esc, fmtInt, icon, rand } from "@/lib/lumesec/network";
 

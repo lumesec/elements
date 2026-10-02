@@ -17,7 +17,7 @@ import { ComponentPreview } from "@/components/preview/component-preview";
 import { products, site } from "@/config/site";
 import { collections, elementHref, getElement, newest, totalComponents } from "@/lib/catalog";
 import { faqJsonLd, JsonLd } from "@/lib/seo";
-import { pad2 } from "@/lib/utils";
+import { countWord, pad2 } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: { absolute: site.title },
@@ -51,7 +51,7 @@ function SectionHead({ n, eyebrow, title, lede, action }: { n: number; eyebrow: 
 }
 
 const STRIP = [
-  { k: "components", v: totalComponents, label: "Components", note: "six collections // all live" },
+  { k: "components", v: totalComponents, label: "Components", note: `${countWord(collections.length)} collections // all live` },
   { k: "cli", v: null, label: "One command", note: "shadcn add // you own the source" },
   { k: "fw", v: null, label: "TypeScript", note: "React components // typed custom elements" },
   { k: "a11y", v: null, label: "Accessible", note: "keyboard // ARIA // reduced motion" },
@@ -68,10 +68,10 @@ export default async function HomePage() {
     principle("ui-send-button", "Bursts reach past the edge.", "When a reply completes, the ring closes and sparks fly past the button's bounds on their own layer. A small sparkle inside the box would not register."),
     principle("ui-odometer", "Numbers are mechanical.", "Counters roll digit by digit in tabular figures, in the direction of the change, so the width never jumps and the change is legible."),
     principle("hf-stat", "Legibility beats pixels.", "Numbers and words are set in a regular font. The dot field glows and reacts around the value instead of forming it, so every figure stays readable and available to assistive technology."),
-    principle("ln-egress", "Density follows the data.", "In system views the only pixels are traffic. Their density follows the measured rate, logarithmic and capped, so ten megabits and a gigabit both read."),
+    principle("hf-area", "The data leads.", "Charts move when the data changes, not for decoration: a new range morphs out of the old curve, and the header rolls to the value under the pointer."),
   ];
   const fresh = newest(8);
-  const signature: Record<string, string> = { interaction: "effort-slider", "pixel-lab": "px-orb", "pixel-ui": "px-otp", "pixel-hd": "hf-gauge", network: "ln-egress", "service-map": "sv-trace" };
+  const signature: Record<string, string> = { interaction: "effort-slider", "pixel-lab": "px-orb", "pixel-ui": "px-otp", "pixel-hd": "hf-gauge" };
   const gauge = getElement("hf-gauge")!;
 
   const frameworks = [
@@ -124,7 +124,7 @@ export default async function HomePage() {
           </h1>
           <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end">
             <p className="max-w-[46rem] text-[18px] leading-[1.75] text-muted-foreground sm:text-[20px] page-enter">
-              <span className="text-foreground">Interactive components</span> from the LumeSec design lab: controls, meters, dot-matrix displays, network and service maps. <span className="text-foreground">Install one</span> with the shadcn CLI, read every line of it, and theme it with <span className="text-foreground">your tokens</span>.
+              <span className="text-foreground">Interactive components</span> from the LumeSec design lab: controls, meters, charts and dot-matrix displays. <span className="text-foreground">Install one</span> with the shadcn CLI, read every line of it, and theme it with <span className="text-foreground">your tokens</span>.
             </p>
             <div className="grid gap-3 page-enter">
               <InstallChip item="effort-slider" />
@@ -188,7 +188,7 @@ export default async function HomePage() {
         <SectionHead
           n={3}
           eyebrow="Collections"
-          title={<span id="collections-title">Six collections. One way of moving.</span>}
+          title={<span id="collections-title">{countWord(collections.length, true)} collections. One way of moving.</span>}
           action={
             <Link href="/collections" className="group/l reveal flex items-center gap-1.5 text-[14px] font-medium whitespace-nowrap">
               All collections
@@ -310,7 +310,7 @@ export default async function HomePage() {
         />
         <div className="grid gap-px bg-border sm:grid-cols-2 xl:grid-cols-4">
           {fresh.map((e, i) => (
-            <ComponentCard key={e.tag} index={i} data={{ tag: e.tag, title: e.title, collection: e.collection, href: elementHref(e), stage: e.stage, stageClass: e.stageClass, layout: e.layout, isNew: true }} />
+            <ComponentCard key={e.tag} index={i} data={{ tag: e.tag, title: e.title, collection: e.collection, href: elementHref(e), stage: e.stage, stageClass: e.stageClass, layout: e.layout, isNew: true, demo: e.data === "demo" }} />
           ))}
         </div>
       </Reveal>

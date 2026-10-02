@@ -15,13 +15,15 @@ export interface PxRadarProps extends Omit<LumesecElementProps<PxRadarElement>, 
 /**
  * Service radar · `<px-radar>` · LumeSec Elements, Pixel Lab.
  * Sweeping pixel radar where each service node lights up as the beam passes; Ping sends out a ring that flashes every node it touches.
+ *
+ * Demo data: The six service nodes and their latencies are invented; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-lab/radar
  */
 export function PxRadar({ onPing, ...props }: PxRadarProps) {
   return useLumesecElement(
     "px-radar",
     props,
-    {  },
+    {},
     { "ping": onPing },
   );
 }

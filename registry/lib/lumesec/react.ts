@@ -15,9 +15,16 @@ export type LumesecElementProps<E extends HTMLElement> = Omit<React.HTMLAttribut
   children?: React.ReactNode;
 };
 
-type AttrValue = string | number | boolean | null | undefined;
+/** Arrays and plain objects (data such as rows or series) are written as JSON. */
+type AttrValue = string | number | boolean | null | undefined | readonly unknown[] | Readonly<Record<string, unknown>>;
 /** Any typed event handler: a handler for a specific `CustomEvent<T>` is assignable to this. */
 type Handler = ((event: CustomEvent<never>) => void) | undefined;
+
+/** Hands the element to a caller's ref; returns the cleanup of a callback ref. */
+function assignRef<E>(ref: React.Ref<E> | undefined, value: E | null): void | (() => void) {
+  if (typeof ref === "function") return ref(value);
+  if (ref) ref.current = value;
+}
 
 /**
  * Attributes are always written as attributes, never as properties. React 19 assigns a
@@ -56,8 +63,7 @@ export function useLumesecElement<E extends HTMLElement>(
   const setRef = React.useCallback(
     (value: E | null) => {
       node.current = value;
-      if (typeof ref === "function") return ref(value);
-      if (ref) (ref as React.RefObject<E | null>).current = value;
+      return assignRef(ref, value);
     },
     [ref],
   );
@@ -65,7 +71,7 @@ export function useLumesecElement<E extends HTMLElement>(
   const attrs: Record<string, string | boolean> = {};
   for (const [name, value] of Object.entries(attributes)) {
     if (value === undefined || value === null || value === false) continue;
-    attrs[name.toUpperCase()] = value === true ? true : String(value);
+    attrs[name.toUpperCase()] = value === true ? true : typeof value === "object" ? JSON.stringify(value) : String(value);
   }
 
   return React.createElement(tag, { ...rest, ...attrs, ref: setRef, suppressHydrationWarning: true });

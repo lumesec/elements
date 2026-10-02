@@ -87,5 +87,9 @@
   "slots": [],
   "notes": [
     "The visible `label` and `unit` text is set once on connect; the `aria-label` re-reads both on each `value` change."
-  ]
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Set `value` (with `min`, `max` and `zones`). Without it the gauge shows a demo value."
+  }
 }

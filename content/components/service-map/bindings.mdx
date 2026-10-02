@@ -7,6 +7,12 @@ updated: "2026-10-01"
 
 <ComponentPreview tag="sv-bindings" />
 
+<Callout title="Demo data" type="warning">
+
+The eight services, their hosts and listen addresses come from the demo inventory; nothing can be set. It cannot show your own data yet, so use it as a template: replace the invented data in its source before it shows anything real. See [Your data](/docs/data).
+
+</Callout>
+
 ## Installation
 
 <Install tag="sv-bindings" />
@@ -33,6 +39,7 @@ Events bubble and cross the shadow boundary unless the description says otherwis
 
 - Each row's choice is a `role="group"` labelled Listen address for the service, with `aria-pressed` buttons.
 - Rows are a `role="list"`. The summary counts are a polite live region.
+- Focus stays on the pressed listen-address button when the list is redrawn.
 - Reduced motion: no animation; with reduced motion only the shared button transitions are switched off.
 
 ## Theming

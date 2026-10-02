@@ -23,5 +23,9 @@
   "notes": [
     "The histogram is built-in demo data: 40 buckets of 100 ms with a fixed distribution. The initial range is 500 to 1,700 ms and the thumbs stay at least one bucket apart.",
     "Pressing the track moves the nearer thumb to that point."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The response-time histogram and its run counts are invented; only the selected range is a real control."
+  }
 }

@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./px-gauge.tsx.
+ *
+ * Demo data: The tokens-per-second reading is simulated; only `max` can be set. It cannot show your own data
+ * yet; use it as a template and replace the invented data before it shows anything real.
  */
 import { PxBase, clamp, css, define, mix, rand, reduced, type RGB } from "@/lib/lumesec/pixel";
 

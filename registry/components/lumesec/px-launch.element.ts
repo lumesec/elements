@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./px-launch.tsx.
+ *
+ * Demo data: The countdown and the live state run on a timer, not on your release; only `version` can be set.
+ * It cannot show your own data yet; use it as a template and replace the invented data before it shows
+ * anything real.
  */
 import { PxBase, bitmap, clamp, css, define, ease3, mix, now, rand, reduced, rollText } from "@/lib/lumesec/pixel";
 

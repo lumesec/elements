@@ -23,7 +23,7 @@ export function PxSketch({ onChange, onClear, ...props }: PxSketchProps) {
   return useLumesecElement(
     "px-sketch",
     props,
-    {  },
+    {},
     { "change": onChange, "clear": onClear },
   );
 }

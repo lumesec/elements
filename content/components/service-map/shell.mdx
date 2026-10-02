@@ -7,6 +7,12 @@ updated: "2026-10-01"
 
 <ComponentPreview tag="sv-shell" />
 
+<Callout title="Demo data" type="warning">
+
+The navigation counts, the site name and the agent-sync clock are fixed demo values; the pending-changes queue lists the real `change` events of its children. It cannot show your own data yet, so use it as a template: replace the invented data in its source before it shows anything real. See [Your data](/docs/data).
+
+</Callout>
+
 ## Playground
 
 Change a prop and the component updates. Props marked live animate to the new value; the others rebuild the element.
@@ -73,7 +79,7 @@ Call them on the element, for example through a React ref.
 - The sidebar is an `aside` labelled Main navigation; the current item has `aria-current="page"`.
 - The environment switch is a `role="group"` labelled Environment with `aria-pressed` buttons.
 - The search input has an `aria-label`. The drawer button is labelled Open navigation and does not expose `aria-expanded`.
-- Pending changes opens a `role="dialog"` popover and has `aria-haspopup="dialog"`. Apply is disabled while the queue is empty.
+- Pending changes opens a `role="dialog"` popover and has `aria-haspopup="dialog"`. Apply is disabled while the queue is empty and `aria-disabled` while it runs; when the queue empties with Apply focused, focus moves to Pending changes.
 - A polite live region announces how many changes were applied. The progress bar is `aria-hidden`.
 - Reduced motion: apply completes after 30 ms instead of about 1.5 s, without the progress animation or pixel burst; the counter changes without rolling and the drawer and sync pulse do not animate.
 

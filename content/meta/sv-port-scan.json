@@ -12,7 +12,7 @@
   "keyboard": [],
   "accessibility": [
     "The host menu is labelled Host. The summary line is a polite live region that reports the scan and then the counts.",
-    "Results are a `role=\"list\"`. The Scan button is disabled while a scan runs.",
+    "Results are a `role=\"list\"`. The Scan button is `aria-disabled` while a scan runs, so it keeps the focus; presses are ignored. After Register or Close, focus moves to the next Register button, else the previous one, else the list.",
     "The sweep canvas is `aria-hidden`."
   ],
   "motion": "The sweep finishes in 0.05 s instead of 2.2 s, so all results appear at once.",
@@ -21,5 +21,9 @@
     "Built-in demo results for app-01 (default), db-01, edge-01 and mon-01. Expected ports come from `INFRA`; app-01 also listens on 5005 and 8081, db-01 on 9187, edge-01 on 8080, and on mon-01 port 3100 is expected but not listening. No attribute selects the host.",
     "Register and Close only mark the row and fire `change`. Choosing another host clears the results.",
     "Results appear in port order as the sweep, on a logarithmic scale, passes them."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The scan results are invented (inventory ports plus hard-coded unexpected and missing ports); nothing can be set."
+  }
 }

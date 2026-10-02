@@ -19,6 +19,8 @@ export interface HfRewindProps extends Omit<LumesecElementProps<HfRewindElement>
 /**
  * Checkpoints · `<hf-rewind>` · LumeSec Elements, Pixel HD.
  * Checkpoint scrubber for a coding session: each jump runs a rewind glitch over the code, and changed lines get a green bar.
+ *
+ * Demo data: The five checkpoints and their code are invented; only `label` can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-hd/rewind
  */
 export function HfRewind({ label, onPreview, onRestore, ...props }: HfRewindProps) {

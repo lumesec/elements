@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./hf-flow.tsx.
+ *
+ * Demo data: The sources, models and 100k request split are invented; only `label` can be set. It cannot show
+ * your own data yet; use it as a template and replace the invented data before it shows anything real.
  */
 import { HF, bayer, clamp, define, ease3, lerp, mix, now, reduced, type RGB } from "@/lib/lumesec/pixel";
 

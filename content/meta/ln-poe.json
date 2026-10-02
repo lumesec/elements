@@ -28,5 +28,9 @@
     "Shows nine built-in ports on the Core Switch with a 150 W budget. No attribute selects other ports; draw is simulated and varies every 1.5 s while the element is on screen.",
     "Shedding order is Low, then Normal; High priority ports are never shed. Port 3 (AP Lab) has no link and cannot be power-cycled.",
     "Uses a container query: below 470px the class and priority columns hide."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The ports, budget and the varying power draw are invented and simulated; nothing can be set."
+  }
 }

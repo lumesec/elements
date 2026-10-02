@@ -20,5 +20,9 @@
     "The filmstrip is generated demo footage: two minutes at 24 fps (2,880 frames), 48 frames per wheel revolution, starting at frame 60. The wheel bounces softly off either end.",
     "The timecode reads `00:MM:SS:FF`. The component fires no events.",
     "The canvas is 268px tall."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The filmstrip footage and its length are generated; nothing can be set."
+  }
 }

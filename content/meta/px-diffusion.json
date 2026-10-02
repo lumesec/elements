@@ -18,5 +18,9 @@
   "notes": [
     "No model is involved. The three scenes are painted procedurally from a seed, and \"New variation\" or picking a prompt changes the seed.",
     "The image is a 60 by 40 grid of cells on a 160px tall canvas; a run takes about two seconds and starts automatically on first render."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The prompts and images are painted procedurally and no model is involved; nothing can be set."
+  }
 }

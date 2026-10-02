@@ -24,5 +24,9 @@
   "notes": [
     "The track is demo content: \"Night Drive\", 3:42 long, with a generated waveform and no audio. There is no attribute for a source. Playback starts at 32%.",
     "The waveform canvas is 64px tall."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The track, its length and its waveform are invented and no audio plays; nothing can be set."
+  }
 }

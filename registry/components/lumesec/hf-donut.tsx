@@ -19,6 +19,8 @@ export interface HfDonutProps extends Omit<LumesecElementProps<HfDonutElement>, 
 /**
  * Donut · `<hf-donut>` · LumeSec Elements, Pixel HD.
  * Donut chart that sweeps in clockwise; hovering or arrowing to a segment pops it outward and rolls its share into the centre.
+ *
+ * Data: Pass your `Label:value` segments as `data` (and `total` for the centre). Without it the chart shows invented usage shares.
  * @see https://elements.lumesec.ai/components/pixel-hd/donut
  */
 export function HfDonut({ data, label, total, ...props }: HfDonutProps) {
@@ -26,6 +28,6 @@ export function HfDonut({ data, label, total, ...props }: HfDonutProps) {
     "hf-donut",
     props,
     { "data": data, "label": label, "total": total },
-    {  },
+    {},
   );
 }

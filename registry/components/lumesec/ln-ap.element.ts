@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./ln-ap.tsx.
+ *
+ * Demo data: Both access points, their radios, clients and simulated airtime are invented; nothing can be set.
+ * It cannot show your own data yet; use it as a template and replace the invented data before it shows
+ * anything real.
  */
 import {
   LnBase,

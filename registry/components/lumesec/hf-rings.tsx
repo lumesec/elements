@@ -15,6 +15,8 @@ export interface HfRingsProps extends Omit<LumesecElementProps<HfRingsElement>, 
 /**
  * Goal rings · `<hf-rings>` · LumeSec Elements, Pixel HD.
  * Up to three concentric goal rings with glowing heads; progress past the goal laps the ring in a brighter tint and throws sparks.
+ *
+ * Data: Pass up to three `Name:current/goal` rings as `rings`. Without it the rings show invented usage figures.
  * @see https://elements.lumesec.ai/components/pixel-hd/rings
  */
 export function HfRings({ rings, ...props }: HfRingsProps) {
@@ -22,6 +24,6 @@ export function HfRings({ rings, ...props }: HfRingsProps) {
     "hf-rings",
     props,
     { "rings": rings },
-    {  },
+    {},
   );
 }

@@ -7,6 +7,12 @@ updated: "2026-10-01"
 
 <ComponentPreview tag="sv-host-list" />
 
+<Callout title="Demo data" type="warning">
+
+Hosts, addresses and ports are the demo inventory and CPU is simulated; nothing can be set. It cannot show your own data yet, so use it as a template: replace the invented data in its source before it shows anything real. See [Your data](/docs/data).
+
+</Callout>
+
 ## Installation
 
 <Install tag="sv-host-list" />
@@ -41,6 +47,7 @@ Events bubble and cross the shadow boundary unless the description says otherwis
 - Rows are focusable (`tabindex="0"`) and carry `aria-selected`.
 - The Host and CPU headers contain sort buttons; the active column has `aria-sort` (`ascending` for Host, `descending` for CPU).
 - The search field is labelled Filter hosts. The kind filter is a `role="group"` labelled Kind with `aria-pressed` buttons.
+- Focus stays on the selected row when the table is redrawn after Enter, Space or a click.
 - Reduced motion: no animation of its own; with reduced motion the CPU bar width transition is switched off. Values still update every 1.5 s.
 
 ## Theming

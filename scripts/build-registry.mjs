@@ -5,6 +5,10 @@
 //   public/cdn/{tag}.js        one ES module per custom element, engine inlined
 //   public/cdn/{collection}.js every custom element of a collection
 //
+// Hidden collections (scripts/lib/catalog.mjs) are left out of registry.json, the index and the CDN. Their
+// items are built to .registry/hidden from .registry/registry.hidden.json, and the /r route serves them
+// to signed-in admins only.
+//
 // Native React components ship as one .tsx file plus the shared lib files they import. Custom elements
 // ship as their typed module, a typed React wrapper and their engine.
 import { execFileSync } from "node:child_process";
@@ -12,7 +16,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import { join } from "node:path";
 import { build } from "esbuild";
 
-import { LIB_MODULES, libItemName } from "./lib/catalog.mjs";
+import { HIDDEN_COLLECTIONS, HIDDEN_ENGINES, LIB_MODULES, libItemName } from "./lib/catalog.mjs";
 
 const ROOT = process.cwd();
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://elements.lumesec.ai").replace(/\/$/, "");
@@ -140,12 +144,13 @@ for (const el of elements) {
     name: el.tag,
     type: "registry:component",
     title: el.title,
-    description: summary(el),
+    // `shadcn search` and `view` show the description: say up front when a component only shows demo data
+    description: el.data === "demo" ? `Demo data (a template: it cannot show your own data yet). ${summary(el)}` : summary(el),
     registryDependencies: [...new Set(deps)],
     files: files.map((f) => ({ path: `registry/components/lumesec/${f}`, type: "registry:component", target: `@components/lumesec/${f}` })),
     categories: [el.collection, (el.group ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-")].filter(Boolean),
     docs: `${el.title} docs: ${SITE}/components/${el.collection}/${el.slug}`,
-    meta: { tag: el.tag, collection: el.collection, tier: el.tier, react: el.component, kind: el.kind },
+    meta: { tag: el.tag, collection: el.collection, tier: el.tier, react: el.component, kind: el.kind, ...(el.data ? { data: el.data } : {}) },
   });
 }
 
@@ -164,22 +169,33 @@ for (const c of collections) {
   });
 }
 
-const manifest = {
-  $schema: "https://ui.shadcn.com/schema/registry.json",
-  name: "lumesec",
-  homepage: SITE,
-  items,
-};
-writeFileSync(join(ROOT, "registry.json"), JSON.stringify(manifest, null, 2) + "\n");
-console.log(`registry.json: ${items.length} items (${usedLibs.size} lib modules)`);
+/* hidden collections: their components, the engines only they use, and the collection items */
+const hiddenSlugs = new Set(HIDDEN_COLLECTIONS.map((c) => c.slug));
+const hiddenNames = new Set([
+  ...elements.filter((e) => hiddenSlugs.has(e.collection)).map((e) => e.tag),
+  ...HIDDEN_ENGINES.map((name) => libItemName(name)),
+  ...hiddenSlugs,
+]);
+const publicItems = items.filter((i) => !hiddenNames.has(i.name));
+const hiddenItems = items.filter((i) => hiddenNames.has(i.name));
+const leaks = publicItems.filter((i) => i.registryDependencies?.some((d) => hiddenNames.has(d.replace(`${SITE}/r/`, "").replace(/\.json$/, ""))));
+if (leaks.length) throw new Error(`public registry items depend on hidden ones: ${leaks.map((i) => i.name).join(", ")}`);
+
+const manifest = (list) => ({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "lumesec", homepage: SITE, items: list });
+writeFileSync(join(ROOT, "registry.json"), JSON.stringify(manifest(publicItems), null, 2) + "\n");
+mkdirSync(join(ROOT, ".registry"), { recursive: true });
+writeFileSync(join(ROOT, ".registry/registry.hidden.json"), JSON.stringify(manifest(hiddenItems), null, 2) + "\n");
+console.log(`registry.json: ${publicItems.length} public items, ${hiddenItems.length} hidden`);
 
 /* ---------------------------------------------------------------- shadcn build */
 
-const out = join(ROOT, ".registry/r");
-rmSync(out, { recursive: true, force: true });
-mkdirSync(out, { recursive: true });
 const bin = join(ROOT, "node_modules/.bin", process.platform === "win32" ? "shadcn.CMD" : "shadcn");
-execFileSync(bin, ["build", "registry.json", "--output", out], { stdio: "inherit", shell: process.platform === "win32" });
+for (const [source, dir] of [["registry.json", ".registry/r"], [".registry/registry.hidden.json", ".registry/hidden"]]) {
+  const out = join(ROOT, dir);
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(out, { recursive: true });
+  execFileSync(bin, ["build", source, "--output", out], { stdio: "inherit", shell: process.platform === "win32" });
+}
 
 /* ---------------------------------------------------------------- CDN modules (custom elements only) */
 
@@ -188,7 +204,7 @@ rmSync(cdn, { recursive: true, force: true });
 mkdirSync(cdn, { recursive: true });
 const alias = { "@/components/lumesec": COMPONENTS, "@/lib/lumesec": LIB };
 const banner = { js: `/* LumeSec Elements · ${SITE} · MIT */` };
-const customElements = elements.filter((e) => e.kind === "element");
+const customElements = elements.filter((e) => e.kind === "element" && !hiddenSlugs.has(e.collection));
 const entryFile = (tag) => ["ts", "js"].map((ext) => join(COMPONENTS, `${tag}.element.${ext}`)).find((f) => existsSync(f));
 
 await build({
@@ -208,7 +224,7 @@ await build({
 let bundles = 0;
 for (const c of collections) {
   const tags = customElements.filter((e) => e.collection === c.slug).map((e) => e.tag);
-  if (!tags.length) continue;
+  if (!tags.length || c.hidden) continue;
   bundles++;
   await build({
     stdin: { contents: tags.map((t) => `import "@/components/lumesec/${t}.element";`).join("\n"), resolveDir: ROOT, loader: "js" },

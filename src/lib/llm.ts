@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { site } from "@/config/site";
-import { collections, elementHref, elements, elementsIn, getCollection, getElement } from "@/lib/catalog";
+import { collections, elementHref, elements, elementsIn, getCollection, getElement, isHiddenCollection } from "@/lib/catalog";
 import { componentsSource, type ComponentPage, type DocPage, docsSource } from "@/lib/source";
 
 const fence = (lang: string, code: string) => "```" + lang + "\n" + code.trim() + "\n```";
@@ -25,6 +25,9 @@ function demoSource(tag: string) {
   return existsSync(file) ? readFileSync(file, "utf8") : null;
 }
 
+/** Marks components that only show demo data in the Markdown lists. */
+const demoMark = (e: { data: string | null }) => (e.data === "demo" ? " (demo data)" : "");
+
 /** Replace the MDX components on our pages with plain Markdown equivalents. */
 function expandJsx(md: string) {
   return md
@@ -42,6 +45,16 @@ function expandJsx(md: string) {
       const react = `React:\n\n${fence("tsx", e.usage.react)}`;
       return e.usage.html ? `${react}\n\nHTML:\n\n${fence("html", e.usage.html)}` : react;
     })
+    .replace(/<Callout\b([^>]*)>\s*([\s\S]*?)\s*<\/Callout>/g, (_, attrs: string, body: string) => {
+      const title = /title="([^"]*)"/.exec(attrs)?.[1] ?? "Note";
+      return `> **${title}:** ${body.replace(/\s*\n\s*/g, " ")}`;
+    })
+    .replace(/<DataList\s+kind="(input|demo)"\s*\/>/g, (_, kind: string) =>
+      elements
+        .filter((e) => e.data === kind)
+        .map((e) => `- [${e.title}](${site.url}${elementHref(e)}.md) \`<${e.tag}>\`: ${e.dataNote ?? ""}`)
+        .join("\n"),
+    )
     .replace(/<RelatedComponents\s+tag="([^"]+)"\s*\/>/g, "")
     .replace(/## Playground\n+[^\n]*\n+<Playground\s+tag="([^"]+)"\s*\/>/g, "")
     .replace(/<Playground\s+tag="([^"]+)"\s*\/>/g, "")
@@ -67,6 +80,8 @@ export async function componentMarkdown(page: ComponentPage) {
     e?.kind === "element" ? `- Element: \`<${tag}>\`` : "",
     e ? `- React: \`import { ${e.component} } from "@/components/lumesec/${tag}"\`` : "",
     col ? `- Collection: ${col.title} (${site.url}/components/${col.slug})` : "",
+    e?.data === "demo" ? "- Data: demo data; it cannot show your own data yet (a template)" : "",
+    e?.data === "input" ? "- Data: takes your data (`data`); shows demo data until you pass it" : "",
     `- Registry item: ${site.url}/r/${tag}.json`,
     `- Page: ${site.url}${page.url}`,
   ]
@@ -79,7 +94,7 @@ export function collectionMarkdown(slug: string) {
   const c = getCollection(slug);
   if (!c) return null;
   const list = elementsIn(slug)
-    .map((e) => `- [${e.title}](${site.url}${elementHref(e)}.md) \`<${e.tag}>\`: ${(e.description[0] ?? "").replace(/\s+/g, " ")}`)
+    .map((e) => `- [${e.title}](${site.url}${elementHref(e)}.md) \`<${e.tag}>\`${demoMark(e)}: ${(e.description[0] ?? "").replace(/\s+/g, " ")}`)
     .join("\n");
   return `# ${c.title}\n\n> ${c.description}\n\n${c.count} components.\n\n${list}\n`;
 }
@@ -101,7 +116,7 @@ export function indexMarkdown() {
     ...collections.flatMap((c) => [
       `## ${c.title}`,
       "",
-      ...elementsIn(c.slug).map((e) => `- [${e.title}](${site.url}${elementHref(e)}.md) \`<${e.tag}>\``),
+      ...elementsIn(c.slug).map((e) => `- [${e.title}](${site.url}${elementHref(e)}.md) \`<${e.tag}>\`${demoMark(e)}`),
       "",
     ]),
     "## Registry",
@@ -115,7 +130,8 @@ export function indexMarkdown() {
 
 export async function fullMarkdown() {
   const docs = await Promise.all(docsSource.getPages().map(docMarkdown));
-  const comps = await Promise.all(componentsSource.getPages().map(componentMarkdown));
+  const pages = componentsSource.getPages().filter((p) => !isHiddenCollection(p.slugs[0] ?? ""));
+  const comps = await Promise.all(pages.map(componentMarkdown));
   return [`# ${site.name}\n\n> ${site.description}\n`, ...docs, ...comps].join("\n\n---\n\n");
 }
 

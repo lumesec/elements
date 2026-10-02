@@ -9,7 +9,7 @@ updated: "2026-10-02"
 Every component is now real, strict TypeScript.
 
 - **Interaction and Pixel UI are native React components.** 41 components rewritten as React 19 function components styled with Tailwind CSS v4 and `cn()`, in the way of shadcn/ui: controlled and uncontrolled state (`value` / `defaultValue` / `onValueChange`, `checked` / `onCheckedChange`), typed callbacks instead of `CustomEvent`s, `ref` handles for imperative actions, `data-slot` and `data-state` attributes, full server rendering. Pixel UI inputs submit with native forms.
-- **Pixel Lab, Pixel HD, Network and Service Map are typed custom elements.** 170 elements and their three engines converted from JavaScript to strict TypeScript, with typed attributes, methods and event maps, and their tags registered in `HTMLElementTagNameMap`. The React wrappers are typed from the element classes.
+- **Pixel Lab and Pixel HD are typed custom elements.** 110 elements and their engine converted from JavaScript to strict TypeScript, with typed attributes, methods and event maps, and their tags registered in `HTMLElementTagNameMap`. The React wrappers are typed from the element classes.
 - **Your shadcn theme drives everything.** Components read `--background`, `--card`, `--foreground`, `--muted`, `--border` and the other shadcn tokens directly, in any colour format including `oklch()`. The new `lumesec-theme` item adds the `--lumesec` accent tokens and their Tailwind colours. The `--ui-*` properties remain as optional overrides for the custom elements.
 - **Shared React modules** in `lib/lumesec`: theme colour reading for canvas, motion hooks that pause off screen, sparks, rolling labels, the pixel font and controllable state. Each is its own registry item and installs once.
 - **No type escape hatches.** The registry contains no `any`, `@ts-ignore` or `@ts-nocheck`, and every usage snippet in the docs type-checks.
@@ -20,7 +20,7 @@ Every component is now real, strict TypeScript.
 
 The first public release of LumeSec Elements.
 
-- **211 components in six collections**: Interaction (11), Pixel Lab (50), Pixel UI (30), Pixel HD (60), Network (30) and Service Map (30).
+- **151 components in four collections**: Interaction (11), Pixel Lab (50), Pixel UI (30) and Pixel HD (60).
 - **shadcn registry** under `@lumesec`, with shared engines and React bindings as their own items so they install once.
 - **Typed React wrappers** for every component: props from attributes, `on` handlers from events, refs with methods.
 - **Plain HTML modules** on the CDN, one per component and one per collection.
@@ -33,7 +33,6 @@ The first public release of LumeSec Elements.
 
 | Date | Added |
 | --- | --- |
-| 2026-10-01 | Network, Service Map |
 | 2026-09-30 | Pixel HD, second set |
 | 2026-09-29 | Pixel HD |
 | 2026-09-28 | Pixel UI |

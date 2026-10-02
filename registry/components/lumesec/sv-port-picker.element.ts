@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-port-picker.tsx.
+ *
+ * Demo data: The hosts and the ports in use are the demo inventory; only the preselected `host` and the
+ * initial `value` can be set. It cannot show your own data yet; use it as a template and replace the invented
+ * data before it shows anything real.
  */
 import {
   Base,
@@ -160,7 +164,8 @@ class SvPortPicker extends Base {
       const button = e.target instanceof Element ? e.target.closest<HTMLButtonElement>("button") : null;
       if (button) {
         portInput.value = button.dataset.p ?? "";
-        this.check(true);
+        // the ruler is rebuilt around the chosen port; focus returns to that port's button
+        this.keepFocus(() => this.check(true));
       }
     });
     this.$(".sug").addEventListener("click", (e) => {

@@ -66,5 +66,9 @@
   "notes": [
     "Runs are simulated: each step lasts a random 0.6 to 1.7 s and the token count is generated. There is no API for reporting real progress.",
     "`elapsed` in `done`, the final header time and the token count are derived from the clock when the run ends, so they are correct even if the element was off screen during the run."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "Step durations are random and the token count is generated; only the step labels, `label` and the failing step can be set."
+  }
 }

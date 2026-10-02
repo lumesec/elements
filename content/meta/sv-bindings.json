@@ -9,7 +9,8 @@
   "keyboard": [],
   "accessibility": [
     "Each row's choice is a `role=\"group\"` labelled Listen address for the service, with `aria-pressed` buttons.",
-    "Rows are a `role=\"list\"`. The summary counts are a polite live region."
+    "Rows are a `role=\"list\"`. The summary counts are a polite live region.",
+    "Focus stays on the pressed listen-address button when the list is redrawn."
   ],
   "motion": "No animation; with reduced motion only the shared button transitions are switched off.",
   "slots": [],
@@ -17,5 +18,9 @@
     "Built-in demo data: eight services from `INFRA` (Reverse proxy, AIOP API on app-01, Admin UI, Job worker, Identity, PostgreSQL, Redis, Grafana). Redis starts on 0.0.0.0 to show the warning. No attribute selects a record.",
     "Public on any service other than the reverse proxy shows a warning that suggests binding to the host address and routing through the proxy.",
     "Only the first port of each service is shown. The event carries the service name, not its id."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The eight services, their hosts and listen addresses come from the demo inventory; nothing can be set."
+  }
 }

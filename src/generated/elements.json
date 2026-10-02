@@ -114,6 +114,8 @@
       "recommended": "medium"
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 975,
     "files": [
@@ -248,8 +250,10 @@
       "children": "Effort levels change how long the model reasons. Ultracode also lets the model plan multi-agent workflows on its own."
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
-    "lines": 218,
+    "lines": 220,
     "files": [
       {
         "target": "lib/lumesec/canvas.ts",
@@ -395,6 +399,8 @@
       "demoDuration": 3
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 270,
     "files": [
@@ -524,6 +530,8 @@
       "hint": "Think longer before answering"
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 127,
     "files": [
@@ -657,6 +665,8 @@
       "defaultValue": "Week"
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 217,
     "files": [
@@ -762,6 +772,8 @@
       "text": "npx shadcn@latest add @lumesec/ui-copy-button"
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 130,
     "files": [
@@ -883,6 +895,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 277,
     "files": [
@@ -1040,8 +1054,10 @@
       "step": 1024
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
-    "lines": 260,
+    "lines": 276,
     "files": [
       {
         "target": "lib/lumesec/math.ts",
@@ -1129,8 +1145,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
-    "lines": 311,
+    "lines": 305,
     "files": [
       {
         "target": "lib/lumesec/motion.ts",
@@ -1245,8 +1263,10 @@
       "step": 0.1
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
-    "lines": 300,
+    "lines": 306,
     "files": [
       {
         "target": "lib/lumesec/math.ts",
@@ -1396,6 +1416,8 @@
       "capacity": 200000
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 246,
     "files": [
@@ -1498,8 +1520,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The planner, the four agents and their run times are invented; nothing can be set.",
     "nested": [],
-    "lines": 413,
+    "lines": 416,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -1587,8 +1611,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The tokens-per-second reading is simulated; only `max` can be set.",
     "nested": [],
-    "lines": 208,
+    "lines": 211,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -1689,6 +1715,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Set `duration` to the seconds left until your limit resets; nothing else is shown.",
     "nested": [],
     "lines": 249,
     "files": [
@@ -1781,6 +1809,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass your messages in `messages` or call `show()`. Without them the board cycles demo messages.",
     "nested": [],
     "lines": 271,
     "files": [
@@ -1869,6 +1899,8 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 241,
     "files": [
@@ -1967,8 +1999,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "No microphone is used and the audio levels are generated; only the transcript can be set with `text`.",
     "nested": [],
-    "lines": 196,
+    "lines": 200,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -2064,6 +2098,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass your sentence as `text`. Without it a sample sentence streams.",
     "nested": [],
     "lines": 274,
     "files": [
@@ -2143,8 +2179,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The three models and their speed, depth and cost scores are invented; nothing can be set.",
     "nested": [],
-    "lines": 246,
+    "lines": 250,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -2232,6 +2270,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass your key as `value`. Without it the field shows a fake demo key.",
     "nested": [],
     "lines": 205,
     "files": [
@@ -2338,6 +2378,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Set the agent's state with `state`. Without it the orb starts at `thinking`.",
     "nested": [],
     "lines": 201,
     "files": [
@@ -2417,8 +2459,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The meter signal is simulated; only the fader position is a real control.",
     "nested": [],
-    "lines": 261,
+    "lines": 264,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -2497,8 +2541,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The response-time histogram and its run counts are invented; only the selected range is a real control.",
     "nested": [],
-    "lines": 216,
+    "lines": 220,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -2610,6 +2656,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 279,
     "files": [
@@ -2712,8 +2760,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The deploy run and the Live state are simulated on a timer, not on your deploy; only `version` can be set.",
     "nested": [],
-    "lines": 280,
+    "lines": 284,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -2783,8 +2833,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The daily activity counts are generated from each date; nothing can be set.",
     "nested": [],
-    "lines": 255,
+    "lines": 258,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -2867,8 +2919,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The storage categories and their sizes are invented; nothing can be set.",
     "nested": [],
-    "lines": 239,
+    "lines": 242,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -2945,6 +2999,8 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 192,
     "files": [
@@ -3020,8 +3076,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The latency samples, spikes and p50/p95 readout are simulated; nothing can be set.",
     "nested": [],
-    "lines": 192,
+    "lines": 195,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -3114,6 +3172,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass the starting reaction count as `count`. Without it the count starts at 128.",
     "nested": [],
     "lines": 444,
     "files": [
@@ -3221,8 +3281,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "Nothing is uploaded and the progress is simulated; the file name and size come from the chosen file and `limit-mb` can be set.",
     "nested": [],
-    "lines": 356,
+    "lines": 360,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -3302,6 +3364,8 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 267,
     "files": [
@@ -3403,6 +3467,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 302,
     "files": [
@@ -3496,6 +3562,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass your tasks in `items`. Without it the list shows demo tasks.",
     "nested": [],
     "lines": 253,
     "files": [
@@ -3595,8 +3663,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The starting XP of 196 is invented; only `level` can be set and `gain()` adds to it.",
     "nested": [],
-    "lines": 318,
+    "lines": 321,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -3674,8 +3744,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The five chats are invented; nothing can be set.",
     "nested": [],
-    "lines": 258,
+    "lines": 261,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -3776,8 +3848,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The countdown and the live state run on a timer, not on your release; only `version` can be set.",
     "nested": [],
-    "lines": 339,
+    "lines": 343,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -3868,6 +3942,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 238,
     "files": [
@@ -3952,6 +4028,8 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 162,
     "files": [
@@ -4050,6 +4128,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass the unread count as `count` and call `notify()` or `clearAll()`. Without it the bell starts at 2 unread.",
     "nested": [],
     "lines": 199,
     "files": [
@@ -4142,6 +4222,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 263,
     "files": [
@@ -4220,8 +4302,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The four radio stations are invented; nothing can be set.",
     "nested": [],
-    "lines": 250,
+    "lines": 253,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -4300,8 +4384,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The spectrum behind the bands is simulated; only the bands are a real control.",
     "nested": [],
-    "lines": 272,
+    "lines": 275,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -4369,8 +4455,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The filmstrip footage and its length are generated; nothing can be set.",
     "nested": [],
-    "lines": 230,
+    "lines": 233,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -4463,6 +4551,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 269,
     "files": [
@@ -4547,6 +4637,8 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 259,
     "files": [
@@ -4629,6 +4721,8 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 287,
     "files": [
@@ -4716,8 +4810,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The starting context usage per source is invented; `add()` and `compact()` change it but it cannot be set.",
     "nested": [],
-    "lines": 292,
+    "lines": 296,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -4785,8 +4881,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The ticker items (model, latency, errors, agents, uptime) are invented; nothing can be set.",
     "nested": [],
-    "lines": 153,
+    "lines": 157,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -4860,8 +4958,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The six service nodes and their latencies are invented; nothing can be set.",
     "nested": [],
-    "lines": 250,
+    "lines": 253,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -4920,18 +5020,41 @@
     "name": "px-uptime",
     "kind": "element",
     "props": [],
-    "attributes": [],
+    "attributes": [
+      {
+        "name": "data",
+        "prop": "data",
+        "type": "json"
+      }
+    ],
     "events": [],
     "methods": [],
-    "properties": [],
-    "collisions": [],
-    "observed": [],
+    "properties": [
+      {
+        "name": "data",
+        "writable": true
+      }
+    ],
+    "collisions": [
+      "data"
+    ],
+    "observed": [
+      "data"
+    ],
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass your daily uptime records per service as `data`. Without it the element shows demo services and statuses.",
     "nested": [],
-    "lines": 169,
+    "lines": 368,
     "files": [
+      {
+        "target": "lib/lumesec/data.ts",
+        "source": "registry/lib/lumesec/data.ts",
+        "title": "Data inputs",
+        "note": "Shared by several components. Copy it once."
+      },
       {
         "target": "lib/lumesec/pixel.ts",
         "source": "registry/lib/lumesec/pixel.ts",
@@ -4998,6 +5121,8 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 192,
     "files": [
@@ -5081,8 +5206,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The track, its length and its waveform are invented and no audio plays; nothing can be set.",
     "nested": [],
-    "lines": 214,
+    "lines": 218,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -5150,8 +5277,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The regions, the traffic between them, the latencies and the request counter are simulated; nothing can be set.",
     "nested": [],
-    "lines": 304,
+    "lines": 308,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -5222,8 +5351,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The code is generated sample JavaScript; only the search query can be set with `find()`.",
     "nested": [],
-    "lines": 274,
+    "lines": 278,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -5304,8 +5435,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The prompts and images are painted procedurally and no model is involved; nothing can be set.",
     "nested": [],
-    "lines": 267,
+    "lines": 271,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -5388,8 +5521,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The five onboarding steps and their subtitles are fixed demo content; nothing can be set.",
     "nested": [],
-    "lines": 293,
+    "lines": 297,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -5467,6 +5602,8 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 273,
     "files": [
@@ -5547,6 +5684,8 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 239,
     "files": [
@@ -5624,6 +5763,8 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 230,
     "files": [
@@ -5709,8 +5850,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The usage level starting at 64% and the Monday 09:00 reset time are invented; nothing can be set.",
     "nested": [],
-    "lines": 254,
+    "lines": 258,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -5919,6 +6062,8 @@
       "error": "Enter a valid email address"
     },
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 289,
     "files": [
@@ -6086,6 +6231,8 @@
       "minScore": 3
     },
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 266,
     "files": [
@@ -6245,6 +6392,8 @@
       "hint": "Demo code: 424242"
     },
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 332,
     "files": [
@@ -6422,8 +6571,10 @@
       "hotkey": true
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
-    "lines": 368,
+    "lines": 369,
     "files": [
       {
         "target": "lib/lumesec/fuzzy.tsx",
@@ -6620,6 +6771,8 @@
       ]
     },
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 304,
     "files": [
@@ -6823,6 +6976,8 @@
       "prefix": "€"
     },
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 254,
     "files": [
@@ -6973,6 +7128,8 @@
       "children": "Email"
     },
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 142,
     "files": [
@@ -7147,6 +7304,8 @@
       ]
     },
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 219,
     "files": [
@@ -7323,8 +7482,10 @@
       "max": 6
     },
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
-    "lines": 359,
+    "lines": 365,
     "files": [
       {
         "target": "lib/lumesec/math.ts",
@@ -7474,6 +7635,8 @@
       "defaultValue": "2026-10-20/2026-10-24"
     },
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 440,
     "files": [
@@ -7652,6 +7815,8 @@
       "placeholder": "A sentence or two about you"
     },
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 199,
     "files": [
@@ -7829,6 +7994,8 @@
       "children": "Save changes"
     },
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 236,
     "files": [
@@ -7981,6 +8148,8 @@
       "doneText": "Project deleted"
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 142,
     "files": [
@@ -8105,8 +8274,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
-    "lines": 301,
+    "lines": 304,
     "files": [
       {
         "target": "lib/lumesec/motion.ts",
@@ -8236,6 +8407,8 @@
       "doneLabel": "Upload complete"
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 125,
     "files": [
@@ -8366,6 +8539,8 @@
       "children": "Weekly usage"
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 150,
     "files": [
@@ -8497,6 +8672,8 @@
       "children": "Shared “Notes on the Analytical Engine” in Research. 3 comments, 12 reactions."
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 128,
     "files": [
@@ -8626,6 +8803,8 @@
       "kind": "search"
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 159,
     "files": [
@@ -8778,6 +8957,8 @@
       "children": "You’ve used most of this week’s limit."
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 177,
     "files": [
@@ -8938,8 +9119,10 @@
       "children": "Hover me"
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
-    "lines": 196,
+    "lines": 201,
     "files": [
       {
         "target": "lib/lumesec/math.ts",
@@ -9082,6 +9265,8 @@
       "size": 44
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 175,
     "files": [
@@ -9211,6 +9396,8 @@
       ]
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 199,
     "files": [
@@ -9335,6 +9522,8 @@
       "defaultPage": 5
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 149,
     "files": [
@@ -9491,6 +9680,8 @@
       ]
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 166,
     "files": [
@@ -9629,6 +9820,8 @@
       ]
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 141,
     "files": [
@@ -9793,8 +9986,10 @@
       ]
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
-    "lines": 317,
+    "lines": 315,
     "files": [
       {
         "target": "lib/lumesec/fuzzy.tsx",
@@ -9945,6 +10140,8 @@
       "controls": true
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 195,
     "files": [
@@ -10121,6 +10318,8 @@
       ]
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 131,
     "files": [
@@ -10250,6 +10449,8 @@
       "unit": "runs"
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 186,
     "files": [
@@ -10421,6 +10622,8 @@
       ]
     },
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 143,
     "files": [
@@ -10594,6 +10797,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 225,
     "files": [
@@ -10715,6 +10920,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 170,
     "files": [
@@ -10850,6 +11057,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 191,
     "files": [
@@ -11110,6 +11319,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 265,
     "files": [
@@ -11236,6 +11447,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 220,
     "files": [
@@ -11438,6 +11651,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 289,
     "files": [
@@ -11623,6 +11838,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 279,
     "files": [
@@ -11708,8 +11925,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "Upload progress is simulated on a timer; only the file names and sizes come from the files the user drops.",
     "nested": [],
-    "lines": 245,
+    "lines": 249,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -11862,10 +12081,12 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The `−20%` badge on Yearly is fixed text, not computed; plan, prices, currency and features can be set.",
     "nested": [
       "hf-button"
     ],
-    "lines": 148,
+    "lines": 152,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -11972,6 +12193,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 261,
     "files": [
@@ -12095,6 +12318,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Set `value` from 0 to 100, or omit it for an indeterminate bar. The bubbles are decoration, not data.",
     "nested": [],
     "lines": 192,
     "files": [
@@ -12187,8 +12412,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The 200k window and its four segment sizes are invented; only `addTo()` and `compact()` change them.",
     "nested": [],
-    "lines": 226,
+    "lines": 230,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -12363,6 +12590,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Set `value` (with `min`, `max` and `zones`). Without it the gauge shows a demo value.",
     "nested": [],
     "lines": 199,
     "files": [
@@ -12452,6 +12681,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass up to three `Name:current/goal` rings as `rings`. Without it the rings show invented usage figures.",
     "nested": [],
     "lines": 257,
     "files": [
@@ -12560,8 +12791,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "Daily status and uptime are generated from a hash of `name`; only `incidents` and `state` override them.",
     "nested": [],
-    "lines": 222,
+    "lines": 226,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -12654,8 +12887,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "Commands and their output are built-in demo content; `print()` adds your own lines.",
     "nested": [],
-    "lines": 382,
+    "lines": 385,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -12771,6 +13006,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Set the duration in `seconds` or call `restart(seconds)`. Without it a demo countdown of 2 h 14 min 9 s runs.",
     "nested": [],
     "lines": 246,
     "files": [
@@ -12881,6 +13118,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 219,
     "files": [
@@ -13033,6 +13272,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 412,
     "files": [
@@ -13147,6 +13388,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 306,
     "files": [
@@ -13290,8 +13533,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "Step durations are random and the token count is generated; only the step labels, `label` and the failing step can be set.",
     "nested": [],
-    "lines": 301,
+    "lines": 305,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -13411,8 +13656,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The streaming, its timing and the tokens-per-second figures are simulated; only the `text` can be set.",
     "nested": [],
-    "lines": 258,
+    "lines": 262,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -13481,13 +13728,27 @@
         "name": "days",
         "prop": "days",
         "type": "number"
+      },
+      {
+        "name": "data",
+        "prop": "data",
+        "type": "json"
       }
     ],
     "events": [],
     "methods": [],
-    "properties": [],
-    "collisions": [],
-    "observed": [],
+    "properties": [
+      {
+        "name": "data",
+        "writable": true
+      }
+    ],
+    "collisions": [
+      "data"
+    ],
+    "observed": [
+      "data"
+    ],
     "controls": [
       {
         "name": "label",
@@ -13504,9 +13765,17 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass your daily values as `data`. Without it the chart shows demo data seeded from `label`.",
     "nested": [],
-    "lines": 250,
+    "lines": 338,
     "files": [
+      {
+        "target": "lib/lumesec/data.ts",
+        "source": "registry/lib/lumesec/data.ts",
+        "title": "Data inputs",
+        "note": "Shared by several components. Copy it once."
+      },
       {
         "target": "lib/lumesec/pixel.ts",
         "source": "registry/lib/lumesec/pixel.ts",
@@ -13615,6 +13884,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass your `Label:value` segments as `data` (and `total` for the centre). Without it the chart shows invented usage shares.",
     "nested": [],
     "lines": 232,
     "files": [
@@ -13776,6 +14047,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Set `value`, `delta` and the sparkline `data`. Without them the tile shows a demo number, a demo delta and a generated sparkline.",
     "nested": [],
     "lines": 193,
     "files": [
@@ -13863,6 +14136,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass your `Label:count` stages as `data`. Without it the funnel shows invented visitor counts.",
     "nested": [],
     "lines": 228,
     "files": [
@@ -13972,6 +14247,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass your `label:value` rows as `data` (or the `items` property). Without it the list shows demo file names with invented edit counts.",
     "nested": [],
     "lines": 159,
     "files": [
@@ -14087,6 +14364,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 184,
     "files": [
@@ -14209,6 +14488,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [
       "hf-button"
     ],
@@ -14329,6 +14610,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass the value to hide as `secret`. Without it a demo API key is shown.",
     "nested": [],
     "lines": 195,
     "files": [
@@ -14474,6 +14757,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 369,
     "files": [
@@ -14712,6 +14997,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": true,
+    "data": "input",
+    "dataNote": "Pass your histogram as `data` and the count factor as `scale`. Without `data` the histogram is a generated demo distribution.",
     "nested": [],
     "lines": 346,
     "files": [
@@ -14857,6 +15144,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": true,
+    "data": "input",
+    "dataNote": "Pass your chips and counts as `options` (`Label:count`). Without it the chips show demo languages with invented counts.",
     "nested": [],
     "lines": 281,
     "files": [
@@ -15058,6 +15347,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": true,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 292,
     "files": [
@@ -15201,6 +15492,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 289,
     "files": [
@@ -15336,6 +15629,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 282,
     "files": [
@@ -15442,6 +15737,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 351,
     "files": [
@@ -15587,8 +15884,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": true,
+    "data": "demo",
+    "dataNote": "The six suggestions (files, people and an agent) are invented; only `label`, `placeholder` and `value` can be set.",
     "nested": [],
-    "lines": 396,
+    "lines": 400,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -15669,8 +15968,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "It starts on, and its Next request button cycles through, four built-in demo requests; `request()` shows your own.",
     "nested": [],
-    "lines": 352,
+    "lines": 356,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -15749,6 +16050,8 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass your unified diff as the element's text content. Without it a built-in sample diff is shown.",
     "nested": [],
     "lines": 314,
     "files": [
@@ -15845,6 +16148,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass your changed files as `paths` (`path:M`, `:A` or `:D`). Without it a demo path list is shown.",
     "nested": [],
     "lines": 393,
     "files": [
@@ -15946,8 +16251,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The agent graph, its labels and the run timings (partly random) are invented; only `label` and `autoplay` can be set.",
     "nested": [],
-    "lines": 317,
+    "lines": 321,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -16055,6 +16362,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass your text as the element's text content and the names to redact as `names`. Without them a built-in sample is redacted.",
     "nested": [],
     "lines": 273,
     "files": [
@@ -16154,8 +16463,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The five checkpoints and their code are invented; only `label` can be set.",
     "nested": [],
-    "lines": 361,
+    "lines": 364,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -16234,8 +16545,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The paragraph, citations and sources are invented; nothing can be set.",
     "nested": [],
-    "lines": 299,
+    "lines": 302,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -16316,8 +16629,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The weekday-by-hour message and token counts are synthetic; only `label` can be set.",
     "nested": [],
-    "lines": 232,
+    "lines": 235,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -16406,8 +16721,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The 270 runs in three model groups are seeded random points; only `label` can be set.",
     "nested": [],
-    "lines": 288,
+    "lines": 291,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -16471,13 +16788,29 @@
         "name": "ticker",
         "prop": "ticker",
         "type": "string"
+      },
+      {
+        "name": "data",
+        "prop": "data",
+        "type": "json"
       }
     ],
     "events": [],
-    "methods": [],
-    "properties": [],
-    "collisions": [],
-    "observed": [],
+    "methods": [
+      "push"
+    ],
+    "properties": [
+      {
+        "name": "data",
+        "writable": true
+      }
+    ],
+    "collisions": [
+      "data"
+    ],
+    "observed": [
+      "data"
+    ],
     "controls": [
       {
         "name": "ticker",
@@ -16488,9 +16821,17 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass your OHLC candles as `data` and stream new ones with `push()`. Without it the chart shows a demo random walk that ticks live.",
     "nested": [],
-    "lines": 264,
+    "lines": 418,
     "files": [
+      {
+        "target": "lib/lumesec/data.ts",
+        "source": "registry/lib/lumesec/data.ts",
+        "title": "Data inputs",
+        "note": "Shared by several components. Copy it once."
+      },
       {
         "target": "lib/lumesec/pixel.ts",
         "source": "registry/lib/lumesec/pixel.ts",
@@ -16570,8 +16911,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The sources, models and 100k request split are invented; only `label` can be set.",
     "nested": [],
-    "lines": 260,
+    "lines": 263,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -16662,8 +17005,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The six tasks, their dates and progress and the today line are invented; only `label` can be set.",
     "nested": [],
-    "lines": 324,
+    "lines": 336,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -16727,13 +17072,27 @@
         "name": "label",
         "prop": "label",
         "type": "string"
+      },
+      {
+        "name": "data",
+        "prop": "data",
+        "type": "json"
       }
     ],
     "events": [],
     "methods": [],
-    "properties": [],
-    "collisions": [],
-    "observed": [],
+    "properties": [
+      {
+        "name": "data",
+        "writable": true
+      }
+    ],
+    "collisions": [
+      "data"
+    ],
+    "observed": [
+      "data"
+    ],
     "controls": [
       {
         "name": "label",
@@ -16744,9 +17103,17 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass your rows as `data` (`{ name, value }`); they are ranked and re-ranked as you update them. Without it six demo teams receive random score increases.",
     "nested": [],
-    "lines": 257,
+    "lines": 386,
     "files": [
+      {
+        "target": "lib/lumesec/data.ts",
+        "source": "registry/lib/lumesec/data.ts",
+        "title": "Data inputs",
+        "note": "Shared by several components. Copy it once."
+      },
       {
         "target": "lib/lumesec/pixel.ts",
         "source": "registry/lib/lumesec/pixel.ts",
@@ -16826,8 +17193,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The monthly values for 2025 and 2026 and the highlighted current month are invented; only `label` can be set.",
     "nested": [],
-    "lines": 218,
+    "lines": 222,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -16908,8 +17277,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The ten wordmarks are fictional placeholder logos; only `label` can be set.",
     "nested": [],
-    "lines": 236,
+    "lines": 239,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -17030,6 +17401,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 222,
     "files": [
@@ -17109,8 +17482,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The three columns and six cards are invented; nothing can be set.",
     "nested": [],
-    "lines": 386,
+    "lines": 389,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -17201,8 +17576,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The four slides, generated scenes with built-in captions, cannot be replaced; nothing can be set.",
     "nested": [],
-    "lines": 243,
+    "lines": 247,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -17286,8 +17663,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The mock app and its four tour steps are built in; nothing can be set.",
     "nested": [],
-    "lines": 176,
+    "lines": 179,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -17388,6 +17767,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 195,
     "files": [
@@ -17483,6 +17864,8 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": null,
+    "dataNote": null,
     "nested": [],
     "lines": 229,
     "files": [
@@ -17560,8 +17943,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The document and its personal data are invented; nothing can be set.",
     "nested": [],
-    "lines": 215,
+    "lines": 218,
     "files": [
       {
         "target": "lib/lumesec/pixel.ts",
@@ -17612,7 +17997,7 @@
     "stage": "<ln-topology></ln-topology>",
     "stageClass": "stage",
     "layout": "wide",
-    "markup": "<ln-topology label=\"Innsbruck HQ\" height=\"560\"></ln-topology>",
+    "markup": "<ln-topology label=\"Main site\" height=\"560\"></ln-topology>",
     "shared": null,
     "actions": [],
     "added": "2026-10-01",
@@ -17684,7 +18069,7 @@
         "name": "label",
         "kind": "string",
         "options": null,
-        "default": "Innsbruck HQ"
+        "default": "Main site"
       },
       {
         "name": "height",
@@ -17695,8 +18080,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The devices come from the shared demo network and the link rates are simulated; only `label` and `height` can be set.",
     "nested": [],
-    "lines": 1502,
+    "lines": 1506,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -17724,8 +18111,8 @@
       }
     ],
     "usage": {
-      "react": "import { LnTopology } from \"@/components/lumesec/ln-topology\";\n\nexport function Example() {\n  return (\n    <LnTopology label=\"Innsbruck HQ\" height={560} />\n  );\n}\n",
-      "html": "<script type=\"module\" src=\"https://elements.lumesec.ai/cdn/ln-topology.js\"></script>\n\n<ln-topology label=\"Innsbruck HQ\" height=\"560\"></ln-topology>\n",
+      "react": "import { LnTopology } from \"@/components/lumesec/ln-topology\";\n\nexport function Example() {\n  return (\n    <LnTopology label=\"Main site\" height={560} />\n  );\n}\n",
+      "html": "<script type=\"module\" src=\"https://elements.lumesec.ai/cdn/ln-topology.js\"></script>\n\n<ln-topology label=\"Main site\" height=\"560\"></ln-topology>\n",
       "uses": [
         "ln-topology"
       ]
@@ -17808,8 +18195,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The device comes from the shared demo network and its rates, CPU and memory are simulated; only `device` picks which demo record is shown.",
     "nested": [],
-    "lines": 306,
+    "lines": 310,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -17885,8 +18274,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The devices come from the shared demo network and their throughput is simulated; nothing can be set.",
     "nested": [],
-    "lines": 233,
+    "lines": 237,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -17963,8 +18354,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The eight clients and their simulated rates are invented; nothing can be set.",
     "nested": [],
-    "lines": 164,
+    "lines": 167,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -18048,8 +18441,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The switch, its connected devices, speeds, PoE draw and activity LEDs are invented; nothing can be set.",
     "nested": [],
-    "lines": 238,
+    "lines": 242,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -18125,8 +18520,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The link, its rates and the cable test result are invented and simulated; nothing can be set.",
     "nested": [],
-    "lines": 154,
+    "lines": 158,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -18185,18 +18582,43 @@
     "name": "ln-throughput",
     "kind": "element",
     "props": [],
-    "attributes": [],
+    "attributes": [
+      {
+        "name": "data",
+        "prop": "data",
+        "type": "json"
+      }
+    ],
     "events": [],
-    "methods": [],
-    "properties": [],
-    "collisions": [],
-    "observed": [],
+    "methods": [
+      "push"
+    ],
+    "properties": [
+      {
+        "name": "data",
+        "writable": true
+      }
+    ],
+    "collisions": [
+      "data"
+    ],
+    "observed": [
+      "data"
+    ],
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass your samples as `data` and call `push()` for live updates; without it the chart shows invented demo traffic.",
     "nested": [],
-    "lines": 295,
+    "lines": 446,
     "files": [
+      {
+        "target": "lib/lumesec/data.ts",
+        "source": "registry/lib/lumesec/data.ts",
+        "title": "Data inputs",
+        "note": "Shared by several components. Copy it once."
+      },
       {
         "target": "lib/lumesec/network.ts",
         "source": "registry/lib/lumesec/network.ts",
@@ -18271,8 +18693,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The two uplinks, their rates, latency and the failover are invented and simulated; nothing can be set.",
     "nested": [],
-    "lines": 198,
+    "lines": 202,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -18331,7 +18755,23 @@
     "name": "ln-speedtest",
     "kind": "element",
     "props": [],
-    "attributes": [],
+    "attributes": [
+      {
+        "name": "label",
+        "prop": "label",
+        "type": "string"
+      },
+      {
+        "name": "site",
+        "prop": "site",
+        "type": "string"
+      },
+      {
+        "name": "data",
+        "prop": "data",
+        "type": "json"
+      }
+    ],
     "events": [
       {
         "name": "result",
@@ -18339,22 +18779,62 @@
         "detail": [
           "ping",
           "down",
-          "up"
+          "up",
+          "jitter",
+          "server",
+          "date",
+          "simulated"
         ]
       }
     ],
     "methods": [
       "run"
     ],
-    "properties": [],
-    "collisions": [],
-    "observed": [],
-    "controls": [],
+    "properties": [
+      {
+        "name": "measure",
+        "writable": true
+      },
+      {
+        "name": "data",
+        "writable": true
+      }
+    ],
+    "collisions": [
+      "data"
+    ],
+    "observed": [
+      "data",
+      "label",
+      "site"
+    ],
+    "controls": [
+      {
+        "name": "label",
+        "kind": "string",
+        "options": null,
+        "default": "WAN 1 · Fibre"
+      },
+      {
+        "name": "site",
+        "kind": "string",
+        "options": null,
+        "default": "Main site"
+      }
+    ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Set `measure` to run your own test, or pass finished results as `data`; without either the results are invented and Run test is a simulation.",
     "nested": [],
-    "lines": 182,
+    "lines": 473,
     "files": [
+      {
+        "target": "lib/lumesec/data.ts",
+        "source": "registry/lib/lumesec/data.ts",
+        "title": "Data inputs",
+        "note": "Shared by several components. Copy it once."
+      },
       {
         "target": "lib/lumesec/network.ts",
         "source": "registry/lib/lumesec/network.ts",
@@ -18421,8 +18901,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The targets and every probe result are simulated; nothing can be set.",
     "nested": [],
-    "lines": 200,
+    "lines": 203,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -18500,8 +18982,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The hops and their latencies are invented and the trace is simulated; nothing can be set.",
     "nested": [],
-    "lines": 177,
+    "lines": 181,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -18547,7 +19031,7 @@
     "description": [
       "Site-to-site tunnels with protocol, rates, latency and uptime. Switching a tunnel off drains its traffic."
     ],
-    "tryText": "**Try:** switch off the Vienna tunnel.",
+    "tryText": "**Try:** switch off the Munich tunnel.",
     "group": "Internet",
     "stage": "<ln-vpn></ln-vpn>",
     "stageClass": "stage",
@@ -18578,8 +19062,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The tunnels, their rates, latency and uptime are invented and simulated; nothing can be set.",
     "nested": [],
-    "lines": 239,
+    "lines": 243,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -18638,13 +19124,20 @@
     "name": "ln-firewall",
     "kind": "element",
     "props": [],
-    "attributes": [],
+    "attributes": [
+      {
+        "name": "data",
+        "prop": "data",
+        "type": "json"
+      }
+    ],
     "events": [
       {
         "name": "change",
         "prop": "onChange",
         "detail": [
           "rule",
+          "id",
           "enabled"
         ]
       },
@@ -18653,20 +19146,39 @@
         "prop": "onReorder",
         "detail": [
           "rule",
-          "position"
+          "id",
+          "position",
+          "from"
         ]
       }
     ],
     "methods": [],
-    "properties": [],
-    "collisions": [],
-    "observed": [],
+    "properties": [
+      {
+        "name": "data",
+        "writable": true
+      }
+    ],
+    "collisions": [
+      "data"
+    ],
+    "observed": [
+      "data"
+    ],
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass your rules as `data`; without it the list shows invented demo rules with simulated hit counters.",
     "nested": [],
-    "lines": 221,
+    "lines": 344,
     "files": [
+      {
+        "target": "lib/lumesec/data.ts",
+        "source": "registry/lib/lumesec/data.ts",
+        "title": "Data inputs",
+        "note": "Shared by several components. Copy it once."
+      },
       {
         "target": "lib/lumesec/network.ts",
         "source": "registry/lib/lumesec/network.ts",
@@ -18743,8 +19255,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The six networks, the default policy and the traffic between them are invented and simulated; nothing can be set.",
     "nested": [],
-    "lines": 345,
+    "lines": 349,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -18831,8 +19345,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The six networks and their changing lease counts are invented; nothing can be set.",
     "nested": [],
-    "lines": 311,
+    "lines": 314,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -18909,8 +19425,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The three address pools, their leases and the live lease renewals are invented; nothing can be set.",
     "nested": [],
-    "lines": 378,
+    "lines": 382,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -18986,8 +19504,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The applications, their sources and the changing rates are invented and simulated; nothing can be set.",
     "nested": [],
-    "lines": 308,
+    "lines": 312,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -19063,8 +19583,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The model endpoints, their rates and the blocked-request counters are invented and simulated; nothing can be set.",
     "nested": [],
-    "lines": 254,
+    "lines": 258,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -19150,8 +19672,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The floor plan, access points, clients and their rates are invented; nothing can be set.",
     "nested": [],
-    "lines": 482,
+    "lines": 486,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -19227,8 +19751,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "Both access points, their radios, clients and simulated airtime are invented; nothing can be set.",
     "nested": [],
-    "lines": 271,
+    "lines": 275,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -19305,8 +19831,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The channel scan of neighbouring networks is invented; nothing can be set.",
     "nested": [],
-    "lines": 308,
+    "lines": 311,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -19388,8 +19916,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "Events are picked at random from a built-in pool of demo messages; nothing can be set.",
     "nested": [],
-    "lines": 205,
+    "lines": 208,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -19465,8 +19995,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The attack sources and detections are invented and simulated; nothing can be set.",
     "nested": [],
-    "lines": 247,
+    "lines": 250,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -19542,8 +20074,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The sites, their link state, rates and latency are invented and simulated; nothing can be set.",
     "nested": [],
-    "lines": 242,
+    "lines": 246,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -19620,8 +20154,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The traffic classes and their demand are invented and simulated; nothing can be set.",
     "nested": [],
-    "lines": 244,
+    "lines": 247,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -19697,8 +20233,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The rack contents come from the shared demo network, and traffic, power and temperature are simulated; nothing can be set.",
     "nested": [],
-    "lines": 254,
+    "lines": 258,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -19781,8 +20319,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The ports, budget and the varying power draw are invented and simulated; nothing can be set.",
     "nested": [],
-    "lines": 233,
+    "lines": 237,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -19860,8 +20400,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The three discovered devices are invented and adoption is simulated; nothing can be set.",
     "nested": [],
-    "lines": 273,
+    "lines": 277,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -19940,8 +20482,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The six devices, versions and the rollout itself are simulated; nothing can be set.",
     "nested": [],
-    "lines": 236,
+    "lines": 239,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -20018,8 +20562,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The area scores, open issues and the simulated WAN rates are invented; nothing can be set.",
     "nested": [],
-    "lines": 276,
+    "lines": 280,
     "files": [
       {
         "target": "lib/lumesec/network.ts",
@@ -20160,7 +20706,7 @@
         "name": "label",
         "kind": "string",
         "options": null,
-        "default": "Innsbruck HQ · Production"
+        "default": "Main site · Production"
       },
       {
         "name": "height",
@@ -20177,8 +20723,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "Hosts, services, links and routes are the demo inventory and the request rates are simulated; only the title (`label`) can be set.",
     "nested": [],
-    "lines": 1368,
+    "lines": 1372,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -20296,8 +20844,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The navigation counts, the site name and the agent-sync clock are fixed demo values; the pending-changes queue lists the real `change` events of its children.",
     "nested": [],
-    "lines": 368,
+    "lines": 381,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -20391,8 +20941,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The host, its services, CPU, memory and request rates come from the demo inventory and are simulated; only `host` (a demo host id) chooses which demo host is shown.",
     "nested": [],
-    "lines": 202,
+    "lines": 210,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -20468,8 +21020,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "Hosts, addresses and ports are the demo inventory and CPU is simulated; nothing can be set.",
     "nested": [],
-    "lines": 219,
+    "lines": 223,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -20548,8 +21102,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The networks, hypervisors and the names and addresses it checks against are the demo inventory; nothing can be set.",
     "nested": [],
-    "lines": 209,
+    "lines": 213,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -20627,8 +21183,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The two hypervisors, their VMs and capacities are hard-coded and migration is simulated; nothing can be set.",
     "nested": [],
-    "lines": 267,
+    "lines": 278,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -20708,8 +21266,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The four containers, their images and port mappings are hard-coded and CPU use is simulated; nothing can be set.",
     "nested": [],
-    "lines": 207,
+    "lines": 213,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -20782,8 +21342,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The hosts and their occupied ports are the demo inventory (plus SSH on 22); nothing can be set.",
     "nested": [],
-    "lines": 256,
+    "lines": 260,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -20913,8 +21475,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": true,
+    "data": "demo",
+    "dataNote": "The hosts and the ports in use are the demo inventory; only the preselected `host` and the initial `value` can be set.",
     "nested": [],
-    "lines": 254,
+    "lines": 259,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -21002,8 +21566,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The scan results are invented (inventory ports plus hard-coded unexpected and missing ports); nothing can be set.",
     "nested": [],
-    "lines": 278,
+    "lines": 299,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -21082,8 +21648,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The eight services, their hosts and listen addresses come from the demo inventory; nothing can be set.",
     "nested": [],
-    "lines": 176,
+    "lines": 182,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -21165,8 +21733,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The four conflicts and their fixes are hard-coded; nothing can be set.",
     "nested": [],
-    "lines": 160,
+    "lines": 184,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -21259,8 +21829,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The service, ports and counts come from the demo inventory and the request rate and latency are simulated; only `svc` (a demo service id) chooses which demo service is shown.",
     "nested": [],
-    "lines": 176,
+    "lines": 183,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -21336,8 +21908,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The services, versions, hosts and ports are the demo inventory; nothing can be set.",
     "nested": [],
-    "lines": 155,
+    "lines": 158,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -21418,8 +21992,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The hosts, ports in use, dependencies and existing routes it checks against are the demo inventory; nothing can be set.",
     "nested": [],
-    "lines": 288,
+    "lines": 294,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -21495,8 +22071,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The seven checks, their results and latencies are simulated, including random failures; nothing can be set.",
     "nested": [],
-    "lines": 190,
+    "lines": 195,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -21576,8 +22154,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The services, hosts, ports and CPU estimates come from the demo inventory; nothing can be set.",
     "nested": [],
-    "lines": 309,
+    "lines": 315,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -21668,8 +22248,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "Services and links are the demo inventory and the live rates are simulated; only `svc` (a demo service id) chooses the centred service.",
     "nested": [],
-    "lines": 213,
+    "lines": 221,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -21746,8 +22328,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "Consumers, providers and request rates are the demo inventory with simulated live rates; nothing can be set.",
     "nested": [],
-    "lines": 186,
+    "lines": 190,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -21826,8 +22410,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The services in the menu and the dependencies and routes the cascade follows are the demo inventory; nothing can be set.",
     "nested": [],
-    "lines": 163,
+    "lines": 167,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -21930,8 +22516,10 @@
     ],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "Connections, protocol, authentication and the connection string come from the demo inventory, rate, pool use and latency are simulated and the secret is a placeholder; only `from` and `to` (demo service ids) choose which demo connection is shown.",
     "nested": [],
-    "lines": 340,
+    "lines": 345,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -22014,8 +22602,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The two traces and their spans are hard-coded; nothing can be set.",
     "nested": [],
-    "lines": 226,
+    "lines": 229,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -22100,8 +22690,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The routes and their upstreams are the demo inventory; nothing can be set.",
     "nested": [],
-    "lines": 259,
+    "lines": 262,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -22180,8 +22772,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "Routing follows the demo proxy routes and certificate and the upstream is picked at random; nothing can be set (the URL is typed in).",
     "nested": [],
-    "lines": 307,
+    "lines": 311,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -22263,8 +22857,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The route, its backends and weights are hard-coded and open connections are simulated; nothing can be set.",
     "nested": [],
-    "lines": 279,
+    "lines": 283,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -22341,8 +22937,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The route, the six middleware steps and their settings are hard-coded; nothing can be set (the incoming rate comes from the slider).",
     "nested": [],
-    "lines": 225,
+    "lines": 229,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -22401,7 +22999,13 @@
     "name": "sv-certs",
     "kind": "element",
     "props": [],
-    "attributes": [],
+    "attributes": [
+      {
+        "name": "data",
+        "prop": "data",
+        "type": "json"
+      }
+    ],
     "events": [
       {
         "name": "change",
@@ -22409,22 +23013,41 @@
         "detail": [
           "action",
           "cert",
+          "id",
           "on",
           "action",
-          "cert"
+          "cert",
+          "id"
         ]
       }
     ],
     "methods": [],
-    "properties": [],
-    "collisions": [],
-    "observed": [],
+    "properties": [
+      {
+        "name": "data",
+        "writable": true
+      }
+    ],
+    "collisions": [
+      "data"
+    ],
+    "observed": [
+      "data"
+    ],
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "input",
+    "dataNote": "Pass your certificates as `data` (name, expiry or days left, usage, auto-renew); without it the list shows demo certificates and a simulated renewal.",
     "nested": [],
-    "lines": 155,
+    "lines": 358,
     "files": [
+      {
+        "target": "lib/lumesec/data.ts",
+        "source": "registry/lib/lumesec/data.ts",
+        "title": "Data inputs",
+        "note": "Shared by several components. Copy it once."
+      },
       {
         "target": "lib/lumesec/service.ts",
         "source": "registry/lib/lumesec/service.ts",
@@ -22501,8 +23124,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The five endpoints, their reasons and their traffic are hard-coded; nothing can be set.",
     "nested": [],
-    "lines": 242,
+    "lines": 245,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -22580,8 +23205,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The four planned changes are hard-coded and Apply only simulates the run; nothing can be set.",
     "nested": [],
-    "lines": 187,
+    "lines": 215,
     "files": [
       {
         "target": "lib/lumesec/service.ts",
@@ -22649,8 +23276,10 @@
     "controls": [],
     "playgroundProps": {},
     "formAssociated": false,
+    "data": "demo",
+    "dataNote": "The request rate is simulated and the tile figures are fixed demo values (Hosts counts the demo hosts); nothing can be set.",
     "nested": [],
-    "lines": 175,
+    "lines": 179,
     "files": [
       {
         "target": "lib/lumesec/service.ts",

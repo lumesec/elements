@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./hf-compare.tsx.
+ *
+ * Demo data: The document and its personal data are invented; nothing can be set. It cannot show your own data
+ * yet; use it as a template and replace the invented data before it shows anything real.
  */
 import { HF, bayer, clamp, define, h2, mix, reduced, segDist, type RGB } from "@/lib/lumesec/pixel";
 

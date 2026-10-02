@@ -15,5 +15,9 @@
   "notes": [
     "The regions (San Francisco, New York, São Paulo, London, Frankfurt, Mumbai, Singapore, Tokyo, Sydney), the traffic, the latencies and the counter (starting at 128,403) are simulated demo data.",
     "The globe is a fixed 236 by 236px and animates continuously while on screen."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The regions, the traffic between them, the latencies and the request counter are simulated; nothing can be set."
+  }
 }

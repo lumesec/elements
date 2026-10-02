@@ -21,5 +21,9 @@
     "Chips do not open URLs; handle `open` to navigate.",
     "Favicons are the first letter of the domain, set as text on a dotted tile in a colour derived from the domain.",
     "Without reduced motion, the packets keep the canvas redrawing every frame while the element is visible."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The paragraph, citations and sources are invented; nothing can be set."
+  }
 }

@@ -1,11 +1,23 @@
 ---
 title: "Firewall rules"
-description: "Ordered firewall rules with live hit counters; the first match wins, and rows reorder by dragging or with Alt and the arrow keys."
+description: "Ordered firewall rules with hit counters; the first match wins, and rows reorder by dragging or with Alt and the arrow keys."
 tag: ln-firewall
 updated: "2026-10-01"
 ---
 
 <ComponentPreview tag="ln-firewall" />
+
+<Callout title="Your data">
+
+Pass your rules as `data`; without it the list shows invented demo rules with simulated hit counters. See [Your data](/docs/data).
+
+</Callout>
+
+## Playground
+
+Change a prop and the component updates. Props marked live animate to the new value; the others rebuild the element.
+
+<Playground tag="ln-firewall" />
 
 ## Installation
 
@@ -21,14 +33,26 @@ Ordered rules with live hit counters. The first matching rule wins; drag a row, 
 
 ## API reference
 
+### Attributes
+
+| Attribute | React prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `data` | `data` | `readonly LnFirewallDatum[] (JSON)` | — | Your rules in evaluation order: `{ id?, name, action, source?, destination?, ports?, enabled?, hits? }` records, `action` being `allow` or `block`. Entries without a name or a valid action are dropped. Observed: changing it redraws the list. Without it the list shows demo rules. |
+
 ### Events
 
 Events bubble and cross the shadow boundary unless the description says otherwise.
 
 | Event | React prop | Detail | Description |
 | --- | --- | --- | --- |
-| `change` | `onChange` | `{ rule: string, enabled: boolean }` | Fires when a rule's switch is toggled. `rule` is the rule name. |
-| `reorder` | `onReorder` | `{ rule: string, position: number }` | Fires after a rule moves, by drag or keyboard. `position` is its new 1-based position. |
+| `change` | `onChange` | `{ rule: string, id: string \| null, enabled: boolean }` | Fires when a rule's switch is toggled. `rule` is the rule name, `id` its `id` from `data` (`null` without one and for the demo rules). |
+| `reorder` | `onReorder` | `{ rule: string, id: string \| null, position: number, from: number }` | Fires after a rule moves, by drag or keyboard. `position` is its new 1-based position and `from` the previous one; `id` as for `change`. |
+
+### Properties
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `data` | `readonly LnFirewallDatum[] \| null` | The same rules as the `data` attribute, without JSON. Setting it redraws the list; `null` returns to the demo rules. Reading it returns your rules in their current order and switch state (moves and toggles included), or `null`. |
 
 ## Keyboard
 
@@ -40,8 +64,8 @@ Events bubble and cross the shadow boundary unless the description says otherwis
 
 - Each drag handle is a button labelled "Move rule N". Each enable control is a `role="switch"` with `aria-checked` and an `aria-label` such as "Enable Guest Wi-Fi to internal".
 - Moves are announced in a polite live region ("… moved to position N").
-- After the list re-renders, focus returns to the toggled switch or the moved handle.
-- Reduced motion: cSS transitions are removed, including the row shift while dragging; hit counters still update every 700 ms.
+- After the list re-renders, focus returns to the toggled switch or the moved handle; when `data` changes, a focused switch or handle keeps focus if its rule (matched by `id`, else name) is still listed.
+- Reduced motion: cSS transitions are removed, including the row shift while dragging; in the demo the hit counters still update every 700 ms.
 
 ## Theming
 
@@ -53,7 +77,9 @@ To restyle only LumeSec elements, set the matching `--ui-*` overrides: `--ui-acc
 
 ## Notes
 
-- Shows six built-in demo rules. No attribute selects other rules; hit counters are simulated and only count while a rule is enabled.
+- With `data`, the list shows exactly your rules: hit counters are your `hits` values (a rule without `hits` shows no counter) and nothing is simulated. An empty array shows "No rules".
+- Toggles and moves update the list at once and fire `change` or `reorder`; apply them in your backend and set `data` again if it changes. Setting `data` replaces the local order and switch states.
+- Without `data` the list shows six demo rules whose hit counters are simulated and only count while a rule is enabled.
 - Order and state are display only; the element does not evaluate traffic against the rules.
 - Uses a container query: below 470px the position numbers and hit counters hide.
 

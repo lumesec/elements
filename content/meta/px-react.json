@@ -26,5 +26,9 @@
   "notes": [
     "A press held for 430 ms opens the palette instead of toggling. Pressing anywhere else in the component closes it.",
     "The button is a fixed 76 by 76px; the palette opens above it."
-  ]
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass the starting reaction count as `count`. Without it the count starts at 128."
+  }
 }

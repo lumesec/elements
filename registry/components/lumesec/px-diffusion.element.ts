@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./px-diffusion.tsx.
+ *
+ * Demo data: The prompts and images are painted procedurally and no model is involved; nothing can be set. It
+ * cannot show your own data yet; use it as a template and replace the invented data before it shows anything
+ * real.
  */
 import { PxBase, define, hash, mix, now, reduced, rollText, type RGB } from "@/lib/lumesec/pixel";
 

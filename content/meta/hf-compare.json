@@ -21,5 +21,9 @@
     "The document is generated in code; its content and the Original and Redacted labels cannot be changed.",
     "`position` in the event runs from 0 to 1, while `aria-valuenow` runs from 0 to 100.",
     "The image is 236px tall and fills the width."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The document and its personal data are invented; nothing can be set."
+  }
 }

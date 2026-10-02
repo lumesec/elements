@@ -17,13 +17,15 @@ export interface PxAgentsProps extends Omit<LumesecElementProps<PxAgentsElement>
 /**
  * Agent workflow · `<px-agents>` · LumeSec Elements, Pixel Lab.
  * Animated multi-agent workflow on a pixel canvas: a planner fans work out to four agents and a verifier merges the results.
+ *
+ * Demo data: The planner, the four agents and their run times are invented; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-lab/agents
  */
 export function PxAgents({ onRun, onDone, ...props }: PxAgentsProps) {
   return useLumesecElement(
     "px-agents",
     props,
-    {  },
+    {},
     { "run": onRun, "done": onDone },
   );
 }

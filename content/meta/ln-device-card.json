@@ -44,5 +44,9 @@
     "Shows one record from the built-in demo network, selected with `device` (for example `device=\"aiop1\"`). Rates are simulated and update every second while the element is on screen.",
     "To show another device, render a new element (in React, change its `key`), because `device` is not observed.",
     "The internet uplink records (`wan1`, `wan2`) carry no MAC, firmware, CPU, memory or uptime values; the card shows a dash for each."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The device comes from the shared demo network and its rates, CPU and memory are simulated; only `device` picks which demo record is shown."
+  }
 }

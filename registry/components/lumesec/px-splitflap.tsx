@@ -15,6 +15,8 @@ export interface PxSplitflapProps extends Omit<LumesecElementProps<PxSplitflapEl
 /**
  * Split-flap board · `<px-splitflap>` · LumeSec Elements, Pixel Lab.
  * Split-flap departure board whose tiles flip through the alphabet and cascade left to right on each new message.
+ *
+ * Data: Pass your messages in `messages` or call `show()`. Without them the board cycles demo messages.
  * @see https://elements.lumesec.ai/components/pixel-lab/splitflap
  */
 export function PxSplitflap({ messages, ...props }: PxSplitflapProps) {
@@ -22,6 +24,6 @@ export function PxSplitflap({ messages, ...props }: PxSplitflapProps) {
     "px-splitflap",
     props,
     { "messages": messages },
-    {  },
+    {},
   );
 }

@@ -17,13 +17,15 @@ export interface PxWaffleProps extends Omit<LumesecElementProps<PxWaffleElement>
 /**
  * Context waffle · `<px-waffle>` · LumeSec Elements, Pixel Lab.
  * Context window as a 200-cell waffle, one cell per thousand tokens; attached files fly in and compacting crumbles the conversation.
+ *
+ * Demo data: The starting context usage per source is invented; `add()` and `compact()` change it but it cannot be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-lab/waffle
  */
 export function PxWaffle({ onChange, onCompact, ...props }: PxWaffleProps) {
   return useLumesecElement(
     "px-waffle",
     props,
-    {  },
+    {},
     { "change": onChange, "compact": onCompact },
   );
 }

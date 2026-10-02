@@ -6,6 +6,7 @@ import * as React from "react";
 
 import { CollectionGlyph, GridIcon, MenuIcon, WidthIcon } from "@/components/icons";
 import { site } from "@/config/site";
+import { useAdminNav } from "@/lib/use-admin-nav";
 import { cn } from "@/lib/utils";
 
 type Col = { slug: string; title: string; count: number };
@@ -26,8 +27,11 @@ function useFullWidth() {
 }
 
 /** Second header row: sections left, collection switcher centred, layout controls right. */
-export function SubNav({ collections, onMenu }: { collections: Col[]; onMenu?: () => void }) {
+export function SubNav({ collections: publicCollections, onMenu }: { collections: Col[]; onMenu?: () => void }) {
   const pathname = usePathname();
+  // a signed-in admin also sees the hidden collections
+  const hidden = useAdminNav();
+  const collections = hidden.length ? [...publicCollections, ...hidden.map((c) => ({ slug: c.slug, title: c.title, count: c.count }))] : publicCollections;
   const [full, toggleFull] = useFullWidth();
   const active = collections.find((c) => pathname.startsWith(`/components/${c.slug}`))?.slug ?? null;
   const section = pathname.startsWith("/docs") ? "guides" : "components";

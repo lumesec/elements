@@ -1,7 +1,7 @@
 {
   "summary": "Pan-and-zoom map of demo hosts and their services, linked by proxy routes and dependencies that carry live request traffic.",
   "attributes": [
-    { "name": "label", "type": "string", "default": "Innsbruck HQ · Production", "description": "Title shown in the toolbar. Read once on first connect." },
+    { "name": "label", "type": "string", "default": "Main site · Production", "description": "Title shown in the toolbar. Read once on first connect." },
     { "name": "height", "type": "number", "default": "600", "description": "Stage height in pixels. Without it the stage is 600 px tall in wide containers and sizes itself to the content under 640 px. Read once on first connect." },
     { "name": "fill", "type": "boolean", "default": "false", "description": "Presence attribute. The map fills the height of its parent, with a stage of at least 360 px. Use it for `<sv-map slot=\"main\" fill>` inside `sv-shell`." }
   ],
@@ -45,5 +45,9 @@
     "Pointer: drag the background to pan, drag a host card to move it, Ctrl or Cmd + wheel to zoom between 35% and 200%. In Edit mode, drag from a service handle onto another service to add a dependency.",
     "Container query: under 640 px the legend and totals are hidden and the scale is fixed at 60%.",
     "Attributes are not observed; set them before the element connects."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "Hosts, services, links and routes are the demo inventory and the request rates are simulated; only the title (`label`) can be set."
+  }
 }

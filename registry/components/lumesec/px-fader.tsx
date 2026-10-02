@@ -15,13 +15,15 @@ export interface PxFaderProps extends Omit<LumesecElementProps<PxFaderElement>, 
 /**
  * Fader & meter · `<px-fader>` · LumeSec Elements, Pixel Lab.
  * Mixing-desk fader beside a stereo pixel meter with falling peak-hold segments and a clip light above 0 dB.
+ *
+ * Demo data: The meter signal is simulated; only the fader position is a real control. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-lab/fader
  */
 export function PxFader({ onChange, ...props }: PxFaderProps) {
   return useLumesecElement(
     "px-fader",
     props,
-    {  },
+    {},
     { "change": onChange },
   );
 }

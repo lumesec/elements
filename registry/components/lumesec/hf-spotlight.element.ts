@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./hf-spotlight.tsx.
+ *
+ * Demo data: The mock app and its four tour steps are built in; nothing can be set. It cannot show your own
+ * data yet; use it as a template and replace the invented data before it shows anything real.
  */
 import { HF, TAU, bayer, clamp, define, inRR, mix, reduced, type RGB } from "@/lib/lumesec/pixel";
 

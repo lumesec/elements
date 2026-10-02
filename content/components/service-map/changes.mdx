@@ -7,6 +7,12 @@ updated: "2026-10-01"
 
 <ComponentPreview tag="sv-changes" />
 
+<Callout title="Demo data" type="warning">
+
+The four planned changes are hard-coded and Apply only simulates the run; nothing can be set. It cannot show your own data yet, so use it as a template: replace the invented data in its source before it shows anything real. See [Your data](/docs/data).
+
+</Callout>
+
 ## Installation
 
 <Install tag="sv-changes" />
@@ -41,7 +47,7 @@ Call them on the element, for example through a React ref.
 
 - Changes are a `role="list"`; each sign carries an `aria-label` (Add, Change or Remove).
 - A polite live region reports each step and the final result. The progress bar is `aria-hidden`.
-- Apply plan is disabled during a run and when nothing is pending; Discard links are replaced by Queued during a run.
+- Apply plan is `aria-disabled` during a run, so it keeps the focus (presses are ignored), and disabled when nothing is pending; when a run ends with Apply plan focused, focus moves to the list. Discard links are replaced by Queued during a run. After Discard, focus moves to the next Discard link, else the previous one, else the list.
 - Reduced motion: each step takes 20 ms instead of 850 ms, and the counter roll, progress bar transition and pixel burst are skipped.
 
 ## Theming

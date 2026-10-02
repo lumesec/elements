@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./px-globe.tsx.
+ *
+ * Demo data: The regions, the traffic between them, the latencies and the request counter are simulated;
+ * nothing can be set. It cannot show your own data yet; use it as a template and replace the invented data
+ * before it shows anything real.
  */
 import { PxBase, TAU, clamp, define, fmtInt, hash, mix, now, reduced, rollText, type Point } from "@/lib/lumesec/pixel";
 

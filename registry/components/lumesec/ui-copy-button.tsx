@@ -43,7 +43,7 @@ export function UiCopyButton({
   const [state, setState] = React.useState<CopyButtonState>("idle");
   const iconRef = React.useRef<HTMLSpanElement>(null);
   const checkRef = React.useRef<SVGSVGElement>(null);
-  const sparks = useBurst();
+  const { ref: sparksRef, fire: fireSparks } = useBurst();
   const resetTimer = React.useRef(0);
 
   React.useEffect(() => () => window.clearTimeout(resetTimer.current), []);
@@ -62,7 +62,7 @@ export function UiCopyButton({
         easing: "cubic-bezier(.2,.8,.2,1)",
       });
       if (iconRef.current) {
-        sparks.fire(iconRef.current, {
+        fireSparks(iconRef.current, {
           count: 16,
           colors: ["--lumesec-success", "--lumesec", "--lumesec-glint"],
           speed: [40, 150],
@@ -123,7 +123,7 @@ export function UiCopyButton({
         reserve={[label, doneLabel, FAIL_LABEL]}
         aria-live="polite"
       />
-      <BurstLayer ref={sparks.ref} />
+      <BurstLayer ref={sparksRef} />
     </button>
   );
 }

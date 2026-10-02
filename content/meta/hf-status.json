@@ -41,5 +41,9 @@
   "notes": [
     "History is generated demo data: each day's status and uptime come from a hash of `name`. Only `incidents` and `state` override it; there is no attribute for real data.",
     "The day count adapts to the width: one bar per 6px, between 20 and 90 days. Attributes are read when the element lays out (on connect and resize), not when they change."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "Daily status and uptime are generated from a hash of `name`; only `incidents` and `state` override them."
+  }
 }

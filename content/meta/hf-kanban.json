@@ -22,5 +22,9 @@
     "The columns (To do, In progress, Done) and six cards are built-in demo data.",
     "A pointer drag starts after 5px of movement. Cards in Done are struck through.",
     "Below 520px of viewport width the columns stack; this is a media query, not a container query."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The three columns and six cards are invented; nothing can be set."
+  }
 }

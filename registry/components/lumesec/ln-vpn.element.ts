@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./ln-vpn.tsx.
+ *
+ * Demo data: The tunnels, their rates, latency and uptime are invented and simulated; nothing can be set. It
+ * cannot show your own data yet; use it as a template and replace the invented data before it shows anything
+ * real.
  */
 import {
   LnBase,
@@ -77,7 +81,7 @@ interface Tunnel {
 
 const TUNNELS: readonly TunnelSpec[] = [
   { site: "Frankfurt DC", cipher: "IPsec · AES-256-GCM", down: 35, up: 48, ms: 12.4, on: true },
-  { site: "Vienna Office", cipher: "WireGuard", down: 18, up: 9, ms: 6.2, on: true },
+  { site: "Munich Office", cipher: "WireGuard", down: 18, up: 9, ms: 6.2, on: true },
   { site: "Zurich · Partner", cipher: "IPsec · AES-256-GCM", down: 4, up: 2, ms: 9.8, on: false },
 ];
 
@@ -107,7 +111,7 @@ class LnVpn extends LnBase {
     this.tunnels = TUNNELS.map((spec, k) => {
       const row = document.createElement("div");
       row.className = "r";
-      row.innerHTML = `<div class="e"><b>Innsbruck HQ</b><small>10.0.0.0/16</small></div><span class="ln"></span><div class="e rgt"><b>${esc(spec.site)}</b><small>10.${8 + k}.0.0/16</small></div><button class="sw" type="button" role="switch" aria-checked="${spec.on}" aria-label="Tunnel to ${esc(spec.site)}"></button><div class="meta"></div>`;
+      row.innerHTML = `<div class="e"><b>Main site</b><small>10.0.0.0/16</small></div><span class="ln"></span><div class="e rgt"><b>${esc(spec.site)}</b><small>10.${8 + k}.0.0/16</small></div><button class="sw" type="button" role="switch" aria-checked="${spec.on}" aria-label="Tunnel to ${esc(spec.site)}"></button><div class="meta"></div>`;
       rows.append(row);
       const tunnel: Tunnel = {
         site: spec.site,

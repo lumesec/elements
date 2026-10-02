@@ -7,6 +7,12 @@ updated: "2026-10-01"
 
 <ComponentPreview tag="ln-vpn" />
 
+<Callout title="Demo data" type="warning">
+
+The tunnels, their rates, latency and uptime are invented and simulated; nothing can be set. It cannot show your own data yet, so use it as a template: replace the invented data in its source before it shows anything real. See [Your data](/docs/data).
+
+</Callout>
+
 ## Installation
 
 <Install tag="ln-vpn" />
@@ -31,7 +37,7 @@ Events bubble and cross the shadow boundary unless the description says otherwis
 
 ## Accessibility
 
-- Each tunnel has a `role="switch"` button with `aria-checked` and an `aria-label` such as "Tunnel to Vienna Office".
+- Each tunnel has a `role="switch"` button with `aria-checked` and an `aria-label` such as "Tunnel to Munich Office".
 - Tunnel state (Up, Negotiating keys…, Down) and rates are text; there is no live region.
 - The tunnel canvas is `aria-hidden`.
 - Reduced motion: traffic pixels are not drawn, the dashed line during key negotiation does not move, the links are redrawn once after each change, and a tunnel comes up after 50 ms instead of 1.8 s.
@@ -46,6 +52,6 @@ To restyle only LumeSec elements, set the matching `--ui-*` overrides: `--ui-acc
 
 ## Notes
 
-- Shows three built-in tunnels: Frankfurt DC (IPsec), Vienna Office (WireGuard) and Zurich · Partner (IPsec, off). No attribute selects other tunnels; rates are simulated and update every second while the element is on screen.
+- Shows three built-in tunnels: Frankfurt DC (IPsec), Munich Office (WireGuard) and Zurich · Partner (IPsec, off). No attribute selects other tunnels; rates are simulated and update every second while the element is on screen.
 
 <RelatedComponents tag="ln-vpn" />

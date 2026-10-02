@@ -17,5 +17,9 @@
   "notes": [
     "Built-in demo data from `INFRA`, grouped as Edge, Applications, Data, Identity and Monitoring. Instances with the same name and type are merged, for example AIOP API on app-01 and app-02. No attribute selects a record.",
     "Search matches part of the service name or of a host id, or a port prefix. At most two ports are shown per entry."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The services, versions, hosts and ports are the demo inventory; nothing can be set."
+  }
 }

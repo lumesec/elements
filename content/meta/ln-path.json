@@ -24,8 +24,12 @@
   "motion": "The marker jumps between hops instead of travelling, and each hop appears after 20 ms instead of 380 ms.",
   "slots": [],
   "notes": [
-    "Shows a fixed demo path from Innsbruck HQ to an AIOP node in Frankfurt (6 hops); latencies are simulated with about 8% variation. No attribute selects the destination.",
+    "Shows a fixed demo path from Main site to an AIOP node in Frankfurt (6 hops); latencies are simulated with about 8% variation. No attribute selects the destination.",
     "The first trace starts 600 ms after the element is first connected.",
     "The React wrapper's `ref` is typed as the element class, so its methods can be called once the element is connected."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The hops and their latencies are invented and the trace is simulated; nothing can be set."
+  }
 }

@@ -10,7 +10,8 @@
 //   registry/components/lumesec/{tag}.tsx   typed React wrapper, for custom elements only
 //   src/generated/elements.json             metadata for docs, search, llms.txt and the registry
 //   src/generated/collections.json          collection metadata with counts
-//   src/generated/loaders.ts                lazy element loaders for live previews
+//   src/generated/loaders.ts                lazy element loaders for live previews (hidden-loaders.ts: the
+//                                           hidden collections, for the admin-only pages)
 //   src/generated/demos.ts, react-tags.json React demos for live previews
 //
 // Run after adding or changing a component, its demo or its notes: `pnpm catalog`.
@@ -18,7 +19,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import ts from "typescript";
 
-import { COLLECTIONS, ENGINES, LIB_MODULES, SITE_URL } from "./lib/catalog.mjs";
+import { COLLECTIONS, ENGINES, HIDDEN_PREFIXES, LIB_MODULES, SITE_URL } from "./lib/catalog.mjs";
 import { usageFor } from "./lib/usage.mjs";
 
 const ROOT = process.cwd();
@@ -171,6 +172,20 @@ const RESERVED_PROPS = new Set(["children", "className", "style", "ref", "key", 
 
 /* ------------------------------------------------------------------ element wrappers */
 
+/** The wrapper's note on data: demo-only components say so where the developer reads the props. */
+function dataDoc(notes) {
+  const kind = notes?.data?.kind;
+  if (kind !== "demo" && kind !== "input") return "";
+  const note = String(notes.data.note ?? "").replace(/\*\//g, "*\/").replace(/\s+/g, " ").trim();
+  return kind === "demo"
+    ? `
+ *
+ * Demo data: ${note} It cannot show your own data yet; use it as a template.`
+    : `
+ *
+ * Data: ${note}`;
+}
+
 function wrapper(entry, info) {
   const name = entry.component;
   const collection = collectionOf[entry.collection];
@@ -191,7 +206,7 @@ function wrapper(entry, info) {
   const docUrl = `${SITE_URL}/components/${entry.collection}/${entry.slug}`;
   const summary = String(notes?.summary ?? entry.description?.[0] ?? "").replace(/\*\//g, "*\\/");
   const body = [
-    ...attrs.map((a) => `${jsdoc(`${a.description ?? `\`${a.name}\` attribute.`}${a.default !== undefined && a.default !== "" ? ` Default: \`${a.default}\`.` : ""}`)}  ${camel(a.name)}?: ${propType(a.type)};`),
+    ...attrs.map((a) => `${jsdoc(`${a.description ?? `\`${a.name}\` attribute.`}${a.default !== undefined && a.default !== "" ? ` Default: \`${a.default}\`.` : ""}`)}  ${camel(a.name)}?: ${a.tsType ? a.tsType : propType(a.type)};`),
     ...events.map((e) => `${jsdoc(e.description ?? `Fires on \`${e.name}\`.`)}  on${pascal(e.name)}?: (event: ${detail(e)}) => void;`),
   ].join("\n");
 
@@ -204,21 +219,21 @@ import type * as ElementModule from "@/components/lumesec/${entry.tag}.element";
 /** The \`<${entry.tag}>\` element, with its properties and methods. */
 export type ${name}Element = ElementModule.${info.className};
 
-export interface ${name}Props extends Omit<LumesecElementProps<${name}Element>, ${omit}> {
+${body ? `export interface ${name}Props extends Omit<LumesecElementProps<${name}Element>, ${omit}> {
 ${body}
-}
+}` : `export type ${name}Props = LumesecElementProps<${name}Element>;`}
 
 /**
  * ${entry.title} · \`<${entry.tag}>\` · LumeSec Elements, ${collection.title}.
- * ${summary}
+ * ${summary}${dataDoc(notes)}
  * @see ${docUrl}
  */
 export function ${name}({ ${[...propNames, ...eventProps].join(", ")}${propNames.length || eventProps.length ? ", " : ""}...props }: ${name}Props) {
   return useLumesecElement(
     "${entry.tag}",
     props,
-    { ${attrs.map((a) => `${JSON.stringify(a.name)}: ${camel(a.name)}`).join(", ")} },
-    { ${events.map((e) => `${JSON.stringify(e.name)}: on${pascal(e.name)}`).join(", ")} },
+    ${attrs.length ? `{ ${attrs.map((a) => `${JSON.stringify(a.name)}: ${camel(a.name)}`).join(", ")} }` : "{}"},
+    ${events.length ? `{ ${events.map((e) => `${JSON.stringify(e.name)}: on${pascal(e.name)}`).join(", ")} }` : "{}"},
   );
 }
 `;
@@ -302,6 +317,8 @@ for (const entry of catalog) {
       controls,
       playgroundProps: notes?.playground?.props ?? {},
       formAssociated: Boolean(notes?.form),
+      data: notes?.data?.kind ?? null,
+      dataNote: notes?.data?.note ?? null,
       nested: nestedTags(entry.tag, source),
       lines: source.split("\n").length,
       files: installFiles(entry.tag, "react", [source]),
@@ -341,6 +358,7 @@ for (const entry of catalog) {
     attributes: attributeNotes
       .filter((a) => a?.name && !/^(data|aria)-/.test(a.name))
       .map((a) => {
+        if (a.type === "json") return { name: a.name, prop: camel(a.name), type: "json" };
         const t = propType(a.type);
         return { name: a.name, prop: camel(a.name), type: t === "boolean" ? "boolean" : t === "number" ? "number" : "string" };
       }),
@@ -351,8 +369,9 @@ for (const entry of catalog) {
     collisions: attributeNotes.map((a) => a.name).filter((a) => members.some((m) => m.name === a && !(m.kind === "get" && setters.has(a)) && !LIFECYCLE.has(a))),
     observed: cls.observed,
     // control hints for the docs playground: allowed values and defaults from the verified notes
+    // JSON data has no playground control
     controls: (notes?.attributes ?? [])
-      .filter((a) => a?.name && !/^(data|aria)-/.test(a.name))
+      .filter((a) => a?.name && !/^(data|aria)-/.test(a.name) && a.type !== "json")
       .map((a) => {
         const t = propType(a.type);
         const options = t.includes('"') ? [...t.matchAll(/"([^"]*)"/g)].map((m) => m[1]) : null;
@@ -360,6 +379,9 @@ for (const entry of catalog) {
       }),
     playgroundProps: {},
     formAssociated: /extends\s+FormMixin\(|static\s+(get\s+)?formAssociated|attachInternals\(/.test(source.text),
+    // "input": shows your data (demo data until you pass it); "demo": shows invented data only; null: no data
+    data: notes?.data?.kind ?? null,
+    dataNote: notes?.data?.note ?? null,
     nested: nestedTags(entry.tag, source.text),
     lines: source.text.split("\n").length,
     files: installFiles(entry.tag, "element", [source.text, readFileSync(wrapperFile, "utf8")]),
@@ -392,11 +414,23 @@ write(
     2,
   ) + "\n",
 );
+// hidden collections get their own loader module, imported only by the admin-only pages, so the public
+// client bundles never reference their element modules
+const hiddenTag = (t) => HIDDEN_PREFIXES.some((p) => t.startsWith(p));
+const loaderLines = (tags) => tags.map((t) => `  ${JSON.stringify(t)}: () => import("@/components/lumesec/${t}.element"),`).join("\n");
 write(
   join(GENERATED, "loaders.ts"),
   `// Generated by scripts/catalog.mjs. Lazy element loaders for live previews.
 export const loaders: Record<string, () => Promise<unknown>> = {
-${elementTags.map((t) => `  ${JSON.stringify(t)}: () => import("@/components/lumesec/${t}.element"),`).join("\n")}
+${loaderLines(elementTags.filter((t) => !hiddenTag(t)))}
+};
+`,
+);
+write(
+  join(GENERATED, "hidden-loaders.ts"),
+  `// Generated by scripts/catalog.mjs. Element loaders of the hidden collections, for the admin-only pages.
+export const hiddenLoaders: Record<string, () => Promise<unknown>> = {
+${loaderLines(elementTags.filter(hiddenTag))}
 };
 `,
 );

@@ -77,7 +77,7 @@ export function UiSendButton({
   const arrowRef = React.useRef<HTMLSpanElement>(null);
   const stopRef = React.useRef<HTMLSpanElement>(null);
   const circleRef = React.useRef<SVGCircleElement>(null);
-  const sparks = useBurst();
+  const { ref: sparksRef, fire: fireSparks } = useBurst();
 
   const runningNow = React.useRef(running);
   const completing = React.useRef(false);
@@ -101,7 +101,7 @@ export function UiSendButton({
       timers.current.close = window.setTimeout(() => {
         completing.current = false;
         setRing("fade");
-        if (buttonRef.current) sparks.fire(buttonRef.current, { count: 26, speed: [60, 210] });
+        if (buttonRef.current) fireSparks(buttonRef.current, { count: 26, speed: [60, 210] });
         update(false);
         latest.current.onComplete?.();
         timers.current.reset = window.setTimeout(() => setRing("idle"), 320);
@@ -125,7 +125,7 @@ export function UiSendButton({
       },
       complete,
     };
-  }, [setRunning, sparks]);
+  }, [setRunning, fireSparks]);
 
   React.useImperativeHandle(ref, () => actions, [actions]);
 
@@ -227,7 +227,7 @@ export function UiSendButton({
           )}
         />
       </svg>
-      <BurstLayer ref={sparks.ref} />
+      <BurstLayer ref={sparksRef} />
     </button>
   );
 }

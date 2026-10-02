@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-blast.tsx.
+ *
+ * Demo data: The services in the menu and the dependencies and routes the cascade follows are the demo
+ * inventory; nothing can be set. It cannot show your own data yet; use it as a template and replace the
+ * invented data before it shows anything real.
  */
 import { Base, INFRA, define, esc, hostOf, icon, rollText, svcOf, type Service } from "@/lib/lumesec/service";
 

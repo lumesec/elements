@@ -45,7 +45,7 @@ export function UiToggle({
     onChange: onCheckedChange,
   });
   const thumbRef = React.useRef<HTMLSpanElement>(null);
-  const sparks = useBurst();
+  const { ref: sparksRef, fire: fireSparks } = useBurst();
   const sparkTimer = React.useRef(0);
   const labelId = React.useId();
   const hintId = React.useId();
@@ -76,7 +76,7 @@ export function UiToggle({
       window.clearTimeout(sparkTimer.current);
       // the burst layer extends 40px past the switch: (70, 52) is where the thumb lands
       sparkTimer.current = window.setTimeout(
-        () => sparks.fire({ x: 40 + 30, y: 40 + 12 }, { count: 18, speed: [50, 170], life: [0.3, 0.7] }),
+        () => fireSparks({ x: 40 + 30, y: 40 + 12 }, { count: 18, speed: [50, 170], life: [0.3, 0.7] }),
         170,
       );
     }
@@ -119,7 +119,7 @@ export function UiToggle({
           data-state={state}
           className="absolute top-[3px] left-[3px] size-[18px] rounded-[9px] bg-white shadow-[0_1px_3px_rgba(0,0,0,.3)] data-[state=checked]:[transform:translateX(18px)]"
         />
-        <BurstLayer ref={sparks.ref} />
+        <BurstLayer ref={sparksRef} />
       </button>
     </div>
   );

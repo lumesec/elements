@@ -23,5 +23,9 @@
     "Shows eight built-in demo clients. No attribute selects other data; rates are simulated and refresh every 1.2 s while the element is on screen.",
     "Blocking is local to the element: the client stays in the list, struck through, and the connected count drops.",
     "Uses a container query: below 470px the signal column hides."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The eight clients and their simulated rates are invented; nothing can be set."
+  }
 }

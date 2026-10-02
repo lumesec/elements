@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./hf-terminal.tsx.
+ *
+ * Demo data: Commands and their output are built-in demo content; `print()` adds your own lines. It cannot
+ * show your own data yet; use it as a template and replace the invented data before it shows anything real.
  */
 import { HF, bayer, clamp, define, fbm, mix, now, reduced, type RGB } from "@/lib/lumesec/pixel";
 

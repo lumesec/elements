@@ -17,13 +17,15 @@ export interface LnFloorplanProps extends Omit<LumesecElementProps<LnFloorplanEl
 /**
  * Coverage plan · `<ln-floorplan>` · LumeSec Elements, Network.
  * Wi-Fi coverage on a floor plan for the selected band; drag access points and clients join the strongest one in range.
+ *
+ * Demo data: The floor plan, access points, clients and their rates are invented; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/network/floorplan
  */
 export function LnFloorplan({ onMove, onRadio, ...props }: LnFloorplanProps) {
   return useLumesecElement(
     "ln-floorplan",
     props,
-    {  },
+    {},
     { "move": onMove, "radio": onRadio },
   );
 }

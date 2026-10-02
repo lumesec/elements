@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./ln-ping.tsx.
+ *
+ * Demo data: The targets and every probe result are simulated; nothing can be set. It cannot show your own
+ * data yet; use it as a template and replace the invented data before it shows anything real.
  */
 import {
   LnBase,
@@ -21,7 +24,7 @@ import {
 } from "@/lib/lumesec/network";
 
 /** Built-in probe targets and their typical round-trip time in ms. */
-const TARGETS: Record<string, number> = { "Frankfurt DC": 12.4, "1.1.1.1": 9.1, "AIOP API · Vienna": 6.2 };
+const TARGETS: Record<string, number> = { "Frankfurt DC": 12.4, "1.1.1.1": 9.1, "AIOP API · Frankfurt": 6.2 };
 
 /** Probes kept for the chart and the statistics. */
 const PROBE_COUNT = 60;

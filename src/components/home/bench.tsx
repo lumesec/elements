@@ -10,7 +10,7 @@ const CELLS: { tag: string; span: string; height: number; html?: string }[] = [
   { tag: "effort-slider", span: "lg:col-span-4", height: 260 },
   { tag: "hf-gauge", span: "lg:col-span-4", height: 260 },
   { tag: "ui-dial", span: "lg:col-span-4", height: 260 },
-  { tag: "ln-throughput", span: "lg:col-span-8", height: 300 },
+  { tag: "hf-candles", span: "lg:col-span-8", height: 300 },
   { tag: "px-orb", span: "lg:col-span-4", height: 300 },
   { tag: "hf-composer", span: "lg:col-span-8", height: 280 },
   { tag: "ui-context-meter", span: "lg:col-span-4", height: 280 },

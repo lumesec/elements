@@ -17,13 +17,15 @@ export interface HfContextProps extends Omit<LumesecElementProps<HfContextElemen
 /**
  * Context window · `<hf-context>` · LumeSec Elements, Pixel HD.
  * Context-window meter with four dithered segments, warnings at 80% and 95% and a compaction sweep; runs on built-in demo data.
+ *
+ * Demo data: The 200k window and its four segment sizes are invented; only `addTo()` and `compact()` change them. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-hd/context
  */
 export function HfContext({ onChange, onCompact, ...props }: HfContextProps) {
   return useLumesecElement(
     "hf-context",
     props,
-    {  },
+    {},
     { "change": onChange, "compact": onCompact },
   );
 }

@@ -23,5 +23,9 @@
     "The starting usage is built-in demo data: System prompt 6k, Tools 14k, Files 38k and Conversation 52k, 110k in total.",
     "The host carries `data-zone=\"ok\"`, `\"warn\"` from 160 cells or `\"full\"` from 190 cells.",
     "The grid is 20 cells wide on a 164px tall canvas."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The starting context usage per source is invented; `add()` and `compact()` change it but it cannot be set."
+  }
 }

@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-containers.tsx.
+ *
+ * Demo data: The four containers, their images and port mappings are hard-coded and CPU use is simulated;
+ * nothing can be set. It cannot show your own data yet; use it as a template and replace the invented data
+ * before it shows anything real.
  */
 import { Base, clamp, define, esc, icon, statusColor, walk } from "@/lib/lumesec/service";
 
@@ -106,7 +110,7 @@ class SvContainers extends Base {
       const c = this.containers[Number(toggle.dataset.k)];
       c.running = !c.running;
       c.cpu = c.running ? 2 : 0;
-      this.paint();
+      this.keepFocus(() => this.paint());
       this.emit<SvContainersChangeDetail>("change", {
         action: c.running ? "start-container" : "stop-container",
         container: c.name,
@@ -168,6 +172,8 @@ class SvContainers extends Base {
       hostPortInput.value = button.dataset.p ?? "";
       hostPortInput.removeAttribute("aria-invalid");
       err.textContent = "";
+      // the button is gone with the error: focus the field it filled in
+      hostPortInput.focus();
     });
   }
 

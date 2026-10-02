@@ -90,6 +90,7 @@ export function SidebarNav({ nav, onNavigate }: { nav: Nav; onNavigate?: () => v
                 >
                   <CollectionGlyph slug={c.slug} size={15} className="shrink-0 text-muted-foreground" />
                   <span className="truncate">{c.title}</span>
+                  {c.hidden && <span className="shrink-0 rounded-[4px] border border-dashed border-border px-1 font-mono text-[9.5px] leading-[15px] text-muted-foreground">admin</span>}
                   <span className="tabular ml-auto font-mono text-[10.5px] text-muted-foreground">{c.count}</span>
                 </Link>
                 <button

@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-map.tsx.
+ *
+ * Demo data: Hosts, services, links and routes are the demo inventory and the request rates are simulated;
+ * only the title (`label`) can be set. It cannot show your own data yet; use it as a template and replace the
+ * invented data before it shows anything real.
  */
 import {
   Base,
@@ -389,7 +393,7 @@ class SvMap extends Base {
   }
 
   protected override init(): void {
-    this.$(".ti").textContent = this.getAttribute("label") || `Innsbruck HQ · ${INFRA.env}`;
+    this.$(".ti").textContent = this.getAttribute("label") || `Main site · ${INFRA.env}`;
     if (this.hasAttribute("height")) this.$(".stage").style.setProperty("--h", `${this.num("height", 600)}px`);
     INFRA.hosts.forEach((h) => this.addHost(h));
     INFRA.edges.forEach(([a, b, port, kind, rps]) => this.addEdge(a, b, port, kind, rps));

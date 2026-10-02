@@ -15,13 +15,15 @@ export interface SvPlacementProps extends Omit<LumesecElementProps<SvPlacementEl
 /**
  * Placement · `<sv-placement>` · LumeSec Elements, Service Map.
  * Move demo services between three hosts by drag or keyboard and watch the CPU estimates. A port clash asks for another port first.
+ *
+ * Demo data: The services, hosts, ports and CPU estimates come from the demo inventory; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/service-map/placement
  */
 export function SvPlacement({ onChange, ...props }: SvPlacementProps) {
   return useLumesecElement(
     "sv-placement",
     props,
-    {  },
+    {},
     { "change": onChange },
   );
 }

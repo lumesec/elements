@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-route-tester.tsx.
+ *
+ * Demo data: Routing follows the demo proxy routes and certificate and the upstream is picked at random;
+ * nothing can be set (the URL is typed in). It cannot show your own data yet; use it as a template and replace
+ * the invented data before it shows anything real.
  */
 import {
   Base,

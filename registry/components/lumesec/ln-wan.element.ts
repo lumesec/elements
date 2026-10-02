@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./ln-wan.tsx.
+ *
+ * Demo data: The two uplinks, their rates, latency and the failover are invented and simulated; nothing can be
+ * set. It cannot show your own data yet; use it as a template and replace the invented data before it shows
+ * anything real.
  */
 import {
   LnBase,

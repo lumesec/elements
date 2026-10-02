@@ -50,5 +50,9 @@
     "Colours cycle through accent, ok, warn, danger and muted; a sixth segment reuses the accent colour.",
     "Attributes are read once on connect and are not observed.",
     "The chart is fixed at 176 × 176 px."
-  ]
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass your `Label:value` segments as `data` (and `total` for the centre). Without it the chart shows invented usage shares."
+  }
 }

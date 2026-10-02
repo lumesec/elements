@@ -1,11 +1,23 @@
 ---
 title: "Speed test"
-description: "Speed test that measures latency, then download and upload against a test server, and keeps the three latest results for comparison."
+description: "Speed test for latency, download and upload against a test server that keeps the three latest results for comparison; simulated unless you set `measure`."
 tag: ln-speedtest
 updated: "2026-10-01"
 ---
 
 <ComponentPreview tag="ln-speedtest" />
+
+<Callout title="Your data">
+
+Set `measure` to run your own test, or pass finished results as `data`; without either the results are invented and Run test is a simulation. See [Your data](/docs/data).
+
+</Callout>
+
+## Playground
+
+Change a prop and the component updates. Props marked live animate to the new value; the others rebuild the element.
+
+<Playground tag="ln-speedtest" />
 
 ## Installation
 
@@ -21,13 +33,21 @@ Latency first, then download and upload against a test server. Results are kept 
 
 ## API reference
 
+### Attributes
+
+| Attribute | React prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `label` | `label` | `string` | `WAN 1 · Fibre` | Title above the figure. With `data` or `measure` set and no `label`, the title is "Internet". |
+| `site` | `site` | `string` | `Main site` | Local end of the lane. With `data` or `measure` set and no `site`, it reads "This network". |
+| `data` | `data` | `LnSpeedtestDatum \| readonly LnSpeedtestDatum[] (JSON)` | — | Finished results to show without running: one `{ down, up, ping, jitter?, server?, date? }` record (Mbit/s and ms, `date` as an ISO string or epoch ms) or a list of them, newest first. The first fills the figures; up to three fill the history. Observed. |
+
 ### Events
 
 Events bubble and cross the shadow boundary unless the description says otherwise.
 
 | Event | React prop | Detail | Description |
 | --- | --- | --- | --- |
-| `result` | `onResult` | `{ ping: number, down: number, up: number }` | Fires when a run finishes. `ping` is in ms; `down` and `up` are in Mb/s. |
+| `result` | `onResult` | `{ ping: number, down: number, up: number, jitter: number \| null, server: string \| null, date: string, simulated: boolean }` | Fires when a run finishes. `ping` and `jitter` are in ms; `down` and `up` are in Mb/s; `date` is an ISO string. `simulated` is true when the run was the built-in simulation (no `measure` set) and the figures are invented. |
 
 ### Methods
 
@@ -35,15 +55,22 @@ Call them on the element, for example through a React ref.
 
 | Method | Description |
 | --- | --- |
-| `run()` | Runs a test and returns a promise that resolves when it finishes. Same as Run test. Calling it during a run starts a second, overlapping run. |
+| `run(): Promise<LnSpeedtestDatum>` | Runs a test and resolves with its result. Same as Run test. With `measure` set it runs your test; without it, a simulation that measures nothing. With only `data` set it rejects (there is nothing to run). If your test throws, the phase line shows the error and the promise rejects. Calling it during a run returns the running test. |
+
+### Properties
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `measure` | `LnSpeedtestMeasure \| null` | Your speed test: `(progress) => Promise<{ down, up, ping, jitter?, server?, date? }>`. Report progress with `progress(phase, value)`, `phase` being `ping`, `download` or `upload` and `value` in ms for ping and Mbit/s otherwise; the figure and the lane traffic follow it, and the resolved result is shown and added to the history. Set it through a ref in React (a function cannot be an attribute). |
+| `data` | `LnSpeedtestDatum \| readonly LnSpeedtestDatum[] \| null` | The same results as the `data` attribute, without JSON. Setting it redraws; `null` returns to the demo results (or to none while `measure` is set). Reading it returns the shown results newest first, including runs measured since, or `null` in the demo. |
 
 ## Accessibility
 
-- Run test is a native button, disabled while a test runs.
-- The phase line (Measuring latency, Testing download, Testing upload, Done) is `aria-live="polite"`.
+- Run test is a native button, disabled while a test runs and hidden while only `data` is set.
+- The phase line (Measuring latency, Testing download, Testing upload, Done, Test failed) is `aria-live="polite"`.
 - The large figure changes many times per second during a run and is not a live region.
 - The traffic lane canvas is `aria-hidden`.
-- Reduced motion: traffic pixels are not drawn and each measurement step waits 20 ms, so a run takes about 1.4 s instead of about 6 s.
+- Reduced motion: traffic pixels are not drawn. A simulated run waits 20 ms per step, so it takes about 1.4 s instead of about 6 s; your `measure` runs at its own pace.
 
 ## Theming
 
@@ -55,7 +82,9 @@ To restyle only LumeSec elements, set the matching `--ui-*` overrides: `--ui-acc
 
 ## Notes
 
-- Results are simulated against a fixed Vienna test server (about 7 to 9 ms ping, 930 to 950 Mb/s down, 905 to 925 Mb/s up); nothing is measured over the network. Two earlier results are shown on load.
-- The React wrapper's `ref` is typed as the element class, so its methods can be called once the element is connected.
+- Without `data` or `measure` everything is simulated: the three results on load are invented, and Run test plays a test against a fixed Frankfurt test server (about 7 to 9 ms ping, 930 to 950 Mb/s down, 905 to 925 Mb/s up) without sending anything over the network. Its `result` event has `simulated: true`.
+- With `measure` set, Run test calls your function, animates the figure from its progress reports and shows the result it resolves with. Nothing invented is shown: before the first run the figures read "—". The far end of the lane is the result's `server`.
+- With only `data` set, the element shows your results and hides Run test. Set both to show past results and measure new ones.
+- The React wrapper's `ref` is typed as the element class, so `measure` can be set and `run()` called once the element is connected.
 
 <RelatedComponents tag="ln-speedtest" />

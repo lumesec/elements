@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./hf-run.tsx.
+ *
+ * Demo data: Step durations are random and the token count is generated; only the step labels, `label` and the
+ * failing step can be set. It cannot show your own data yet; use it as a template and replace the invented
+ * data before it shows anything real.
  */
 import {
   HF,

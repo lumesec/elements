@@ -21,7 +21,7 @@ export function PxKeys({ onDone, ...props }: PxKeysProps) {
   return useLumesecElement(
     "px-keys",
     props,
-    {  },
+    {},
     { "done": onDone },
   );
 }

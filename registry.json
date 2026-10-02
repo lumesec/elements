@@ -81,6 +81,23 @@
       ]
     },
     {
+      "name": "lumesec-data",
+      "type": "registry:lib",
+      "title": "Data inputs",
+      "description": "Reads and validates the JSON `data` attribute and property that custom elements take for your records.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/lumesec/data.ts",
+          "type": "registry:lib",
+          "target": "@lib/lumesec/data.ts"
+        }
+      ],
+      "categories": [
+        "core"
+      ]
+    },
+    {
       "name": "lumesec-fuzzy",
       "type": "registry:lib",
       "title": "Fuzzy match",
@@ -125,23 +142,6 @@
           "path": "registry/lib/lumesec/motion.ts",
           "type": "registry:lib",
           "target": "@lib/lumesec/motion.ts"
-        }
-      ],
-      "categories": [
-        "core"
-      ]
-    },
-    {
-      "name": "lumesec-engine-network",
-      "type": "registry:lib",
-      "title": "Network engine",
-      "description": "Runtime for the Network custom elements: theme tokens, base element, animation loop, drawing helpers.",
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "registry/lib/lumesec/network.ts",
-          "type": "registry:lib",
-          "target": "@lib/lumesec/network.ts"
         }
       ],
       "categories": [
@@ -238,23 +238,6 @@
           "path": "registry/lib/lumesec/roll-text.tsx",
           "type": "registry:lib",
           "target": "@lib/lumesec/roll-text.tsx"
-        }
-      ],
-      "categories": [
-        "core"
-      ]
-    },
-    {
-      "name": "lumesec-engine-service",
-      "type": "registry:lib",
-      "title": "Service Map engine",
-      "description": "Runtime for the Service Map custom elements: theme tokens, base element, animation loop, drawing helpers.",
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "registry/lib/lumesec/service.ts",
-          "type": "registry:lib",
-          "target": "@lib/lumesec/service.ts"
         }
       ],
       "categories": [
@@ -667,7 +650,7 @@
       "name": "px-agents",
       "type": "registry:component",
       "title": "Agent workflow",
-      "description": "Animated multi-agent workflow on a pixel canvas: a planner fans work out to four agents and a verifier merges the results.",
+      "description": "Demo data (a template: it cannot show your own data yet). Animated multi-agent workflow on a pixel canvas: a planner fans work out to four agents and a verifier merges the results.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -695,14 +678,15 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxAgents",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "px-gauge",
       "type": "registry:component",
       "title": "Throughput gauge",
-      "description": "Half-circle pixel gauge for tokens per second with amber and red zones, a spring needle that overshoots and a peak marker.",
+      "description": "Demo data (a template: it cannot show your own data yet). Half-circle pixel gauge for tokens per second with amber and red zones, a spring needle that overshoots and a peak marker.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -730,7 +714,8 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxGauge",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -765,7 +750,8 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxHourglass",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
@@ -800,7 +786,8 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxSplitflap",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
@@ -842,7 +829,7 @@
       "name": "px-voice",
       "type": "registry:component",
       "title": "Voice input",
-      "description": "Simulated dictation control with a mirrored pixel spectrum and words that fade into focus; stopping collapses the bars to a point.",
+      "description": "Demo data (a template: it cannot show your own data yet). Simulated dictation control with a mirrored pixel spectrum and words that fade into focus; stopping collapses the bars to a point.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -870,7 +857,8 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxVoice",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -905,14 +893,15 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxMaterialize",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
       "name": "px-model",
       "type": "registry:component",
       "title": "Model morph",
-      "description": "Model picker where one pixel swarm morphs between a diamond, a ring and a rotating star, with speed, depth and cost bars.",
+      "description": "Demo data (a template: it cannot show your own data yet). Model picker where one pixel swarm morphs between a diamond, a ring and a rotating star, with speed, depth and cost bars.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -940,7 +929,8 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxModel",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -975,7 +965,8 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxSecret",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
@@ -1010,14 +1001,15 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxOrb",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
       "name": "px-fader",
       "type": "registry:component",
       "title": "Fader & meter",
-      "description": "Mixing-desk fader beside a stereo pixel meter with falling peak-hold segments and a clip light above 0 dB.",
+      "description": "Demo data (a template: it cannot show your own data yet). Mixing-desk fader beside a stereo pixel meter with falling peak-hold segments and a clip light above 0 dB.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -1045,14 +1037,15 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxFader",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "px-range",
       "type": "registry:component",
       "title": "Histogram range",
-      "description": "Two-thumb response-time filter over a pixel histogram; columns fill as they enter the range and the run count rolls as you drag.",
+      "description": "Demo data (a template: it cannot show your own data yet). Two-thumb response-time filter over a pixel histogram; columns fill as they enter the range and the run count rolls as you drag.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -1080,7 +1073,8 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxRange",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -1122,7 +1116,7 @@
       "name": "px-deploy",
       "type": "registry:component",
       "title": "Slide to deploy",
-      "description": "Slide-to-deploy control whose pixel trail heats up as you drag; releasing past 90% bursts, runs a deploy scan and shows Live.",
+      "description": "Demo data (a template: it cannot show your own data yet). Slide-to-deploy control whose pixel trail heats up as you drag; releasing past 90% bursts, runs a deploy scan and shows Live.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -1150,14 +1144,15 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxDeploy",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "px-activity",
       "type": "registry:component",
       "title": "Activity heatmap",
-      "description": "Activity heatmap where each day is nine sub-pixels, so intensity shows as brightness and density; switching metric flips cells in a wave.",
+      "description": "Demo data (a template: it cannot show your own data yet). Activity heatmap where each day is nine sub-pixels, so intensity shows as brightness and density; switching metric flips cells in a wave.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -1185,14 +1180,15 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxActivity",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "px-storage",
       "type": "registry:component",
       "title": "Storage ring",
-      "description": "Pixel donut chart of storage use that sweeps in clockwise; pointing at a segment pushes its pixels outward and click pins it.",
+      "description": "Demo data (a template: it cannot show your own data yet). Pixel donut chart of storage use that sweeps in clockwise; pointing at a segment pushes its pixels outward and click pins it.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -1220,7 +1216,8 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxStorage",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -1262,7 +1259,7 @@
       "name": "px-signal",
       "type": "registry:component",
       "title": "Latency scope",
-      "description": "Scrolling pixel oscilloscope for latency with dithered tails, amber and red spikes over a 400 ms line, and a rolling p50/p95 readout.",
+      "description": "Demo data (a template: it cannot show your own data yet). Scrolling pixel oscilloscope for latency with dithered tails, amber and red spikes over a 400 ms line, and a rolling p50/p95 readout.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -1290,7 +1287,8 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxSignal",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -1325,14 +1323,15 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxReact",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
       "name": "px-upload",
       "type": "registry:component",
       "title": "Pixel upload",
-      "description": "Upload drop zone where the file icon dissolves pixel by pixel into the progress bar, which regroups into a check; oversized files shake red.",
+      "description": "Demo data (a template: it cannot show your own data yet). Upload drop zone where the file icon dissolves pixel by pixel into the progress bar, which regroups into a check; oversized files shake red.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -1360,7 +1359,8 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxUpload",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -1465,14 +1465,15 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxTasks",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
       "name": "px-xp",
       "type": "registry:component",
       "title": "Level up",
-      "description": "XP bar with a hot leading edge; when it overflows the bar flashes and the level number bursts into pixels that reassemble as the next level.",
+      "description": "Demo data (a template: it cannot show your own data yet). XP bar with a hot leading edge; when it overflows the bar flashes and the level number bursts into pixels that reassemble as the next level.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -1500,14 +1501,15 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxXp",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "px-dissolve",
       "type": "registry:component",
       "title": "Dissolve to delete",
-      "description": "Chat list where deleting a row turns it into pixels sampled from its own text, which drift away left to right before the gap closes.",
+      "description": "Demo data (a template: it cannot show your own data yet). Chat list where deleting a row turns it into pixels sampled from its own text, which drift away left to right before the gap closes.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -1535,14 +1537,15 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxDissolve",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "px-launch",
       "type": "registry:component",
       "title": "Release rocket",
-      "description": "Release animation with a pixel rocket: a three-second countdown, smoke on the pad, then liftoff while the stars streak past.",
+      "description": "Demo data (a template: it cannot show your own data yet). Release animation with a pixel rocket: a three-second countdown, smoke on the pad, then liftoff while the stars streak past.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -1570,7 +1573,8 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxLaunch",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -1675,7 +1679,8 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxBell",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
@@ -1717,7 +1722,7 @@
       "name": "px-tuner",
       "type": "registry:component",
       "title": "Radio tuner",
-      "description": "FM radio tuner where static thins out near a station, a waveform appears and the name resolves on lock; release nearby springs onto it.",
+      "description": "Demo data (a template: it cannot show your own data yet). FM radio tuner where static thins out near a station, a waveform appears and the name resolves on lock; release nearby springs onto it.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -1745,14 +1750,15 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxTuner",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "px-eq",
       "type": "registry:component",
       "title": "Equalizer",
-      "description": "Seven-band pixel equalizer with spring-loaded bands, a smooth curve and a live spectrum behind; presets cascade band by band.",
+      "description": "Demo data (a template: it cannot show your own data yet). Seven-band pixel equalizer with spring-loaded bands, a smooth curve and a live spectrum behind; presets cascade band by band.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -1780,14 +1786,15 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxEq",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "px-jog",
       "type": "registry:component",
       "title": "Jog wheel",
-      "description": "Pixel jog wheel that keeps spinning with inertia after release, driving a running timecode and a filmstrip that scrubs underneath.",
+      "description": "Demo data (a template: it cannot show your own data yet). Pixel jog wheel that keeps spinning with inertia after release, driving a running timecode and a filmstrip that scrubs underneath.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -1815,7 +1822,8 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxJog",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -1927,7 +1935,7 @@
       "name": "px-waffle",
       "type": "registry:component",
       "title": "Context waffle",
-      "description": "Context window as a 200-cell waffle, one cell per thousand tokens; attached files fly in and compacting crumbles the conversation.",
+      "description": "Demo data (a template: it cannot show your own data yet). Context window as a 200-cell waffle, one cell per thousand tokens; attached files fly in and compacting crumbles the conversation.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -1955,14 +1963,15 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxWaffle",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "px-ticker",
       "type": "registry:component",
       "title": "LED ticker",
-      "description": "LED marquee with glowing text over a grid of unlit dots, coloured up and down arrows and soft edges; hovering eases it to a stop.",
+      "description": "Demo data (a template: it cannot show your own data yet). LED marquee with glowing text over a grid of unlit dots, coloured up and down arrows and soft edges; hovering eases it to a stop.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -1990,14 +1999,15 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxTicker",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "px-radar",
       "type": "registry:component",
       "title": "Service radar",
-      "description": "Sweeping pixel radar where each service node lights up as the beam passes; Ping sends out a ring that flashes every node it touches.",
+      "description": "Demo data (a template: it cannot show your own data yet). Sweeping pixel radar where each service node lights up as the beam passes; Ping sends out a ring that flashes every node it touches.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -2025,7 +2035,8 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxRadar",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -2035,6 +2046,7 @@
       "description": "Ninety days of uptime per service as pixel columns swept in on load; hovering a day lifts that column across all services.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-data.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
         "https://elements.lumesec.ai/r/lumesec-react.json"
       ],
@@ -2060,7 +2072,8 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxUptime",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
@@ -2102,7 +2115,7 @@
       "name": "px-player",
       "type": "registry:component",
       "title": "Waveform player",
-      "description": "Pixel waveform player that fills as it plays, previews ahead of the playhead on hover and ripples from wherever you click.",
+      "description": "Demo data (a template: it cannot show your own data yet). Pixel waveform player that fills as it plays, previews ahead of the playhead on hover and ripples from wherever you click.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -2130,14 +2143,15 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxPlayer",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "px-globe",
       "type": "registry:component",
       "title": "Request globe",
-      "description": "Dotted pixel globe with nine regions; requests arc between them as glowing packets, each arrival flashes its node. Drag to spin it.",
+      "description": "Demo data (a template: it cannot show your own data yet). Dotted pixel globe with nine regions; requests arc between them as glowing packets, each arrival flashes its node. Drag to spin it.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -2165,14 +2179,15 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxGlobe",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "px-minimap",
       "type": "registry:component",
       "title": "Code minimap",
-      "description": "Syntax-coloured pixel minimap beside a code view with the visible window outlined; search hits pulse in the margin and dragging scrolls.",
+      "description": "Demo data (a template: it cannot show your own data yet). Syntax-coloured pixel minimap beside a code view with the visible window outlined; search hits pulse in the margin and dragging scrolls.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -2200,14 +2215,15 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxMinimap",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "px-diffusion",
       "type": "registry:component",
       "title": "Diffusion preview",
-      "description": "Image preview that resolves the way diffusion models do: noise and large blocks sharpen over 30 steps into a scene, different each variation.",
+      "description": "Demo data (a template: it cannot show your own data yet). Image preview that resolves the way diffusion models do: noise and large blocks sharpen over 30 steps into a scene, different each variation.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -2235,14 +2251,15 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxDiffusion",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "px-stepper",
       "type": "registry:component",
       "title": "Snake stepper",
-      "description": "Five-step onboarding progress drawn as a pixel snake that circles the current step, slithers to the next, eats it and grows.",
+      "description": "Demo data (a template: it cannot show your own data yet). Five-step onboarding progress drawn as a pixel snake that circles the current step, slithers to the next, eats it and grows.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -2270,7 +2287,8 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxStepper",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -2382,7 +2400,7 @@
       "name": "px-battery",
       "type": "registry:component",
       "title": "Usage battery",
-      "description": "Weekly usage shown as a pixel battery; spending knocks cells loose and resetting runs current along the cable until it is full.",
+      "description": "Demo data (a template: it cannot show your own data yet). Weekly usage shown as a pixel battery; spending knocks cells loose and resetting runs current along the cable until it is full.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -2410,7 +2428,8 @@
         "collection": "pixel-lab",
         "tier": "free",
         "react": "PxBattery",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -3666,7 +3685,7 @@
       "name": "hf-dropzone",
       "type": "registry:component",
       "title": "Drop zone",
-      "description": "File drop zone drawn as a ripple simulation; dropped or picked files are listed with a simulated dotted progress bar.",
+      "description": "Demo data (a template: it cannot show your own data yet). File drop zone drawn as a ripple simulation; dropped or picked files are listed with a simulated dotted progress bar.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -3694,14 +3713,15 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfDropzone",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "hf-pricing",
       "type": "registry:component",
       "title": "Pricing",
-      "description": "Pricing card with a monthly and yearly toggle; the price rolls to the new number while a bright edge wipes through the dot grid behind it.",
+      "description": "Demo data (a template: it cannot show your own data yet). Pricing card with a monthly and yearly toggle; the price rolls to the new number while a bright edge wipes through the dot grid behind it.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -3730,7 +3750,8 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfPricing",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -3800,14 +3821,15 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfProgress",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
       "name": "hf-context",
       "type": "registry:component",
       "title": "Context window",
-      "description": "Context-window meter with four dithered segments, warnings at 80% and 95% and a compaction sweep; runs on built-in demo data.",
+      "description": "Demo data (a template: it cannot show your own data yet). Context-window meter with four dithered segments, warnings at 80% and 95% and a compaction sweep; runs on built-in demo data.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -3835,7 +3857,8 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfContext",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -3870,7 +3893,8 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfGauge",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
@@ -3905,14 +3929,15 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfRings",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
       "name": "hf-status",
       "type": "registry:component",
       "title": "Uptime",
-      "description": "Uptime chart of daily bars coloured by incidents, with today pulsing; hover or use the arrow keys to read a day's figures.",
+      "description": "Demo data (a template: it cannot show your own data yet). Uptime chart of daily bars coloured by incidents, with today pulsing; hover or use the arrow keys to read a day's figures.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -3940,14 +3965,15 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfStatus",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "hf-terminal",
       "type": "registry:component",
       "title": "Terminal",
-      "description": "Simulated shell with phosphor-flash output, dotted progress bars and a glowing block caret; runs a set of built-in demo commands.",
+      "description": "Demo data (a template: it cannot show your own data yet). Simulated shell with phosphor-flash output, dotted progress bars and a glowing block caret; runs a set of built-in demo commands.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -3975,7 +4001,8 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfTerminal",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -4010,7 +4037,8 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfCountdown",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
@@ -4122,7 +4150,7 @@
       "name": "hf-run",
       "type": "registry:component",
       "title": "Agent run",
-      "description": "Simulated agent run: steps show a spinning arc while running and a carved check when done, with elapsed time and tokens on top.",
+      "description": "Demo data (a template: it cannot show your own data yet). Simulated agent run: steps show a spinning arc while running and a carved check when done, with elapsed time and tokens on top.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -4150,14 +4178,15 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfRun",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "hf-stream",
       "type": "registry:component",
       "title": "Streaming reply",
-      "description": "Streaming reply where each word resolves out of noise behind a glowing block caret, with a dotted tokens-per-second sparkline.",
+      "description": "Demo data (a template: it cannot show your own data yet). Streaming reply where each word resolves out of noise behind a glowing block caret, with a dotted tokens-per-second sparkline.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -4185,7 +4214,8 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfStream",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -4195,6 +4225,7 @@
       "description": "Area chart with a bright line over a dithered fill; ranges morph into each other and hover adds a crosshair and the value.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-data.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
         "https://elements.lumesec.ai/r/lumesec-react.json"
       ],
@@ -4220,7 +4251,8 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfArea",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
@@ -4255,7 +4287,8 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfDonut",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
@@ -4290,7 +4323,8 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfStat",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
@@ -4325,7 +4359,8 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfFunnel",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
@@ -4360,7 +4395,8 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfBarlist",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
@@ -4466,7 +4502,8 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfReveal",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
@@ -4536,7 +4573,8 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfRange",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
@@ -4571,7 +4609,8 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfChips",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
@@ -4718,7 +4757,7 @@
       "name": "hf-mention",
       "type": "registry:component",
       "title": "@mention field",
-      "description": "Textarea with @mention suggestions for files, people and agents; matched letters are marked and inserted mentions become dotted chips.",
+      "description": "Demo data (a template: it cannot show your own data yet). Textarea with @mention suggestions for files, people and agents; matched letters are marked and inserted mentions become dotted chips.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -4746,14 +4785,15 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfMention",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "hf-approve",
       "type": "registry:component",
       "title": "Permission prompt",
-      "description": "Agent permission prompt: a scan runs over the command, a risk meter fills, and Allow once, Always allow or Deny settles it.",
+      "description": "Demo data (a template: it cannot show your own data yet). Agent permission prompt: a scan runs over the command, a risk meter fills, and Allow once, Always allow or Deny settles it.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -4781,7 +4821,8 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfApprove",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -4816,7 +4857,8 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfDiff",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
@@ -4851,14 +4893,15 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfTree",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
       "name": "hf-graph",
       "type": "registry:component",
       "title": "Agent graph",
-      "description": "Agent workflow graph that plays a run from lead agent to planner, three parallel agents and a reviewer, with light along live edges.",
+      "description": "Demo data (a template: it cannot show your own data yet). Agent workflow graph that plays a run from lead agent to planner, three parallel agents and a reviewer, with light along live edges.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -4886,7 +4929,8 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfGraph",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -4921,14 +4965,15 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfRedact",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
       "name": "hf-rewind",
       "type": "registry:component",
       "title": "Checkpoints",
-      "description": "Checkpoint scrubber for a coding session: each jump runs a rewind glitch over the code, and changed lines get a green bar.",
+      "description": "Demo data (a template: it cannot show your own data yet). Checkpoint scrubber for a coding session: each jump runs a rewind glitch over the code, and changed lines get a green bar.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -4956,14 +5001,15 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfRewind",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "hf-sources",
       "type": "registry:component",
       "title": "Sources and citations",
-      "description": "Paragraph with numbered citations; hovering or focusing one draws a dotted beam to its source chip and loads a preview card.",
+      "description": "Demo data (a template: it cannot show your own data yet). Paragraph with numbered citations; hovering or focusing one draws a dotted beam to its source chip and loads a preview card.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -4991,14 +5037,15 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfSources",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "hf-matrix",
       "type": "registry:component",
       "title": "Usage heatmap",
-      "description": "Weekday-by-hour usage heatmap in which dot density is the value; the peak pulses, and hover or arrow keys show a cell's count.",
+      "description": "Demo data (a template: it cannot show your own data yet). Weekday-by-hour usage heatmap in which dot density is the value; the peak pulses, and hover or arrow keys show a cell's count.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -5026,14 +5073,15 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfMatrix",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "hf-scatter",
       "type": "registry:component",
       "title": "Scatter with brush",
-      "description": "Scatter plot of 270 runs with a drag-to-select brush; the summary rolls to the selection's medians and the legend toggles groups.",
+      "description": "Demo data (a template: it cannot show your own data yet). Scatter plot of 270 runs with a drag-to-select brush; the summary rolls to the selection's medians and the legend toggles groups.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -5061,16 +5109,18 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfScatter",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "hf-candles",
       "type": "registry:component",
       "title": "Candlesticks",
-      "description": "Live candlestick chart with dithered bodies, wicks, volume and a last-price line; the last candle ticks and a new one opens every 5.6 s.",
+      "description": "Candlestick chart with dithered bodies, wicks, volume and a last-price line; takes your OHLC candles and streams new ones with `push()`, or shows a live demo walk.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-data.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
         "https://elements.lumesec.ai/r/lumesec-react.json"
       ],
@@ -5096,14 +5146,15 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfCandles",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
       "name": "hf-flow",
       "type": "registry:component",
       "title": "Flow",
-      "description": "Sankey from Chat, Code and API to three models, with particles streaming in proportion to traffic; hovering a band isolates it.",
+      "description": "Demo data (a template: it cannot show your own data yet). Sankey from Chat, Code and API to three models, with particles streaming in proportion to traffic; hovering a band isolates it.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -5131,14 +5182,15 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfFlow",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "hf-gantt",
       "type": "registry:component",
       "title": "Roadmap",
-      "description": "Roadmap Gantt chart with dithered progress bars, a pulsing milestone and a today line; bars drag or resize, snapping by day.",
+      "description": "Demo data (a template: it cannot show your own data yet). Roadmap Gantt chart with dithered progress bars, a pulsing milestone and a today line; bars drag or resize, snapping by day.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -5166,16 +5218,18 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfGantt",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "hf-leaderboard",
       "type": "registry:component",
       "title": "Live leaderboard",
-      "description": "Live leaderboard: scores tick up, overtaking rows slide past each other with trails, ranks roll and the leader gets a ring.",
+      "description": "Leaderboard: rows rank by score, overtaking rows slide past each other with trails, ranks roll, changes flash and the leader gets a ring; takes your rows or shows live demo teams.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-data.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
         "https://elements.lumesec.ai/r/lumesec-react.json"
       ],
@@ -5201,14 +5255,15 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfLeaderboard",
-        "kind": "element"
+        "kind": "element",
+        "data": "input"
       }
     },
     {
       "name": "hf-radial",
       "type": "registry:component",
       "title": "Radial bars",
-      "description": "Radial bar chart of twelve months, denser toward each tip; hovering or the arrow keys roll a month's value into the centre.",
+      "description": "Demo data (a template: it cannot show your own data yet). Radial bar chart of twelve months, denser toward each tip; hovering or the arrow keys roll a month's value into the centre.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -5236,14 +5291,15 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfRadial",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "hf-marquee",
       "type": "registry:component",
       "title": "Logo marquee",
-      "description": "Two rows of placeholder wordmarks drifting in opposite directions between dotted rules; the row under the pointer slows down.",
+      "description": "Demo data (a template: it cannot show your own data yet). Two rows of placeholder wordmarks drifting in opposite directions between dotted rules; the row under the pointer slows down.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -5271,7 +5327,8 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfMarquee",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -5313,7 +5370,7 @@
       "name": "hf-kanban",
       "type": "registry:component",
       "title": "Kanban board",
-      "description": "Three-column kanban board: a dragged card leaves a dot trail, the target column lights up and a bar marks where it will land.",
+      "description": "Demo data (a template: it cannot show your own data yet). Three-column kanban board: a dragged card leaves a dot trail, the target column lights up and a bar marks where it will land.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -5341,14 +5398,15 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfKanban",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "hf-carousel",
       "type": "registry:component",
       "title": "Carousel",
-      "description": "Carousel of four procedural pixel scenes with an ordered-dither dissolve between slides; autoplay pauses on hover or focus.",
+      "description": "Demo data (a template: it cannot show your own data yet). Carousel of four procedural pixel scenes with an ordered-dither dissolve between slides; autoplay pauses on hover or focus.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -5376,14 +5434,15 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfCarousel",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
       "name": "hf-spotlight",
       "type": "registry:component",
       "title": "Product tour",
-      "description": "Product tour over a mock app: dithered dimming, a rounded cut-out with a comet on its edge, and a step card that moves between targets.",
+      "description": "Demo data (a template: it cannot show your own data yet). Product tour over a mock app: dithered dimming, a rounded cut-out with a comet on its edge, and a step card that moves between targets.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -5411,7 +5470,8 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfSpotlight",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -5488,7 +5548,7 @@
       "name": "hf-compare",
       "type": "registry:component",
       "title": "Before and after",
-      "description": "Before-and-after slider over a mock document: personal data is highlighted on the left and blacked out on the right.",
+      "description": "Demo data (a template: it cannot show your own data yet). Before-and-after slider over a mock document: personal data is highlighted on the left and blacked out on the right.",
       "registryDependencies": [
         "https://elements.lumesec.ai/r/lumesec-theme.json",
         "https://elements.lumesec.ai/r/lumesec-engine-pixel.json",
@@ -5516,2109 +5576,8 @@
         "collection": "pixel-hd",
         "tier": "free",
         "react": "HfCompare",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-topology",
-      "type": "registry:component",
-      "title": "Topology editor",
-      "description": "Editable site topology graph: traffic pixels on each link follow its measured rate, and devices or links open an inspector when selected.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-topology.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-topology.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-topology.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-topology.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "topology"
-      ],
-      "docs": "Topology editor docs: https://elements.lumesec.ai/components/network/topology",
-      "meta": {
-        "tag": "ln-topology",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnTopology",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-device-card",
-      "type": "registry:component",
-      "title": "Device card",
-      "description": "Card for one network device with live rates on its uplink, a rate sparkline, CPU and memory, and a Restart that shows its progress.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-device-card.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-device-card.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-device-card.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-device-card.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "devices"
-      ],
-      "docs": "Device card docs: https://elements.lumesec.ai/components/network/device-card",
-      "meta": {
-        "tag": "ln-device-card",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnDeviceCard",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-device-list",
-      "type": "registry:component",
-      "title": "Device list",
-      "description": "Sortable, searchable table of every device at the demo site, with a status filter and a live throughput sparkline on each row.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-device-list.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-device-list.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-device-list.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-device-list.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "devices"
-      ],
-      "docs": "Device list docs: https://elements.lumesec.ai/components/network/device-list",
-      "meta": {
-        "tag": "ln-device-list",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnDeviceList",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-client-list",
-      "type": "registry:component",
-      "title": "Clients",
-      "description": "Connected clients with signal, band, access point and live rates, sorted by usage or name, with Block and Unblock per client.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-client-list.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-client-list.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-client-list.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-client-list.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "devices"
-      ],
-      "docs": "Clients docs: https://elements.lumesec.ai/components/network/client-list",
-      "meta": {
-        "tag": "ln-client-list",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnClientList",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-port-panel",
-      "type": "registry:component",
-      "title": "Switch ports",
-      "description": "Front panel of a 24-port PoE switch with two SFP+ cages and blinking activity LEDs; select a port for its device, speed and PoE draw.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-port-panel.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-port-panel.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-port-panel.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-port-panel.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "devices"
-      ],
-      "docs": "Switch ports docs: https://elements.lumesec.ai/components/network/port-panel",
-      "meta": {
-        "tag": "ln-port-panel",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnPortPanel",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-link",
-      "type": "registry:component",
-      "title": "Link",
-      "description": "One cable between two switch ports with speed, duplex, live rates in both directions and utilisation, plus a test of all four pairs.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-link.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-link.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-link.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-link.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "devices"
-      ],
-      "docs": "Link docs: https://elements.lumesec.ai/components/network/link",
-      "meta": {
-        "tag": "ln-link",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnLink",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-throughput",
-      "type": "registry:component",
-      "title": "Throughput",
-      "description": "Download and upload chart for the last minute, hour or day, with a live head on the newest sample and exact values on hover.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-throughput.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-throughput.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-throughput.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-throughput.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "traffic"
-      ],
-      "docs": "Throughput docs: https://elements.lumesec.ai/components/network/throughput",
-      "meta": {
-        "tag": "ln-throughput",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnThroughput",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-wan",
-      "type": "registry:component",
-      "title": "WAN failover",
-      "description": "Two WAN uplinks and the failover between them: the active link carries traffic pixels, the standby waits on a dashed line.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-wan.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-wan.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-wan.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-wan.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "internet"
-      ],
-      "docs": "WAN failover docs: https://elements.lumesec.ai/components/network/wan",
-      "meta": {
-        "tag": "ln-wan",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnWan",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-speedtest",
-      "type": "registry:component",
-      "title": "Speed test",
-      "description": "Speed test that measures latency, then download and upload against a test server, and keeps the three latest results for comparison.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-speedtest.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-speedtest.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-speedtest.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-speedtest.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "traffic"
-      ],
-      "docs": "Speed test docs: https://elements.lumesec.ai/components/network/speedtest",
-      "meta": {
-        "tag": "ln-speedtest",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnSpeedtest",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-ping",
-      "type": "registry:component",
-      "title": "Ping monitor",
-      "description": "Continuous latency probes to a chosen target with a 60-probe chart, average, p95, jitter and loss; lost probes show as red marks.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-ping.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-ping.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-ping.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-ping.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "traffic"
-      ],
-      "docs": "Ping monitor docs: https://elements.lumesec.ai/components/network/ping",
-      "meta": {
-        "tag": "ln-ping",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnPing",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-path",
-      "type": "registry:component",
-      "title": "Path",
-      "description": "Traceroute from the site to a destination, hop by hop, with the latency added at each hop; it traces on load and again on request.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-path.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-path.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-path.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-path.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "traffic"
-      ],
-      "docs": "Path docs: https://elements.lumesec.ai/components/network/path",
-      "meta": {
-        "tag": "ln-path",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnPath",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-vpn",
-      "type": "registry:component",
-      "title": "VPN tunnels",
-      "description": "Site-to-site VPN tunnels with protocol, rates, latency and uptime; switching a tunnel off drains its traffic at once.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-vpn.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-vpn.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-vpn.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-vpn.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "internet"
-      ],
-      "docs": "VPN tunnels docs: https://elements.lumesec.ai/components/network/vpn",
-      "meta": {
-        "tag": "ln-vpn",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnVpn",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-firewall",
-      "type": "registry:component",
-      "title": "Firewall rules",
-      "description": "Ordered firewall rules with live hit counters; the first match wins, and rows reorder by dragging or with Alt and the arrow keys.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-firewall.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-firewall.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-firewall.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-firewall.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "security"
-      ],
-      "docs": "Firewall rules docs: https://elements.lumesec.ai/components/network/firewall",
-      "meta": {
-        "tag": "ln-firewall",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnFirewall",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-segments",
-      "type": "registry:component",
-      "title": "Segmentation",
-      "description": "Inter-VLAN policy matrix: select a cell to see its traffic, select it again to cycle Allow, Limit and Block; blocked traffic stops at the gate.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-segments.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-segments.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-segments.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-segments.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "security"
-      ],
-      "docs": "Segmentation docs: https://elements.lumesec.ai/components/network/segments",
-      "meta": {
-        "tag": "ln-segments",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnSegments",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-vlans",
-      "type": "registry:component",
-      "title": "VLANs and DHCP",
-      "description": "Networks with VLAN ID, subnet, DHCP range and lease usage; each row opens an inline editor that validates IDs, subnets and ranges.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-vlans.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-vlans.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-vlans.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-vlans.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "addressing"
-      ],
-      "docs": "VLANs and DHCP docs: https://elements.lumesec.ai/components/network/vlans",
-      "meta": {
-        "tag": "ln-vlans",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnVlans",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-ip-pool",
-      "type": "registry:component",
-      "title": "Address map",
-      "description": "Map of all 256 addresses in a /24 where lease renewals flash live; select or search an address to reserve, release or make it static.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-ip-pool.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-ip-pool.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-ip-pool.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-ip-pool.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "addressing"
-      ],
-      "docs": "Address map docs: https://elements.lumesec.ai/components/network/ip-pool",
-      "meta": {
-        "tag": "ln-ip-pool",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnIpPool",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-top-apps",
-      "type": "registry:component",
-      "title": "Top applications",
-      "description": "Applications ranked by traffic and re-sorted as rates change, with traffic pixels on each bar; select a row for its top sources.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-top-apps.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-top-apps.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-top-apps.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-top-apps.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "traffic"
-      ],
-      "docs": "Top applications docs: https://elements.lumesec.ai/components/network/top-apps",
-      "meta": {
-        "tag": "ln-top-apps",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnTopApps",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-egress",
-      "type": "registry:component",
-      "title": "AI egress",
-      "description": "AI model traffic from AIOP to each endpoint; with EU-only routing on, requests to endpoints outside the EU stop at the policy point.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-egress.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-egress.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-egress.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-egress.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "traffic"
-      ],
-      "docs": "AI egress docs: https://elements.lumesec.ai/components/network/egress",
-      "meta": {
-        "tag": "ln-egress",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnEgress",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-floorplan",
-      "type": "registry:component",
-      "title": "Coverage plan",
-      "description": "Wi-Fi coverage on a floor plan for the selected band; drag access points and clients join the strongest one in range.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-floorplan.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-floorplan.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-floorplan.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-floorplan.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "wireless"
-      ],
-      "docs": "Coverage plan docs: https://elements.lumesec.ai/components/network/floorplan",
-      "meta": {
-        "tag": "ln-floorplan",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnFloorplan",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-ap",
-      "type": "registry:component",
-      "title": "Access point",
-      "description": "One access point's three radios: clients sit on a ring per band, and each bar splits airtime between this AP and its neighbours.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-ap.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-ap.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-ap.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-ap.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "wireless"
-      ],
-      "docs": "Access point docs: https://elements.lumesec.ai/components/network/ap",
-      "meta": {
-        "tag": "ln-ap",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnAp",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-spectrum",
-      "type": "registry:component",
-      "title": "Channel scan",
-      "description": "Channel scan per band showing each network by width and signal; one button moves your network to the channel with the least overlap.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-spectrum.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-spectrum.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-spectrum.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-spectrum.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "wireless"
-      ],
-      "docs": "Channel scan docs: https://elements.lumesec.ai/components/network/spectrum",
-      "meta": {
-        "tag": "ln-spectrum",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnSpectrum",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-events",
-      "type": "registry:component",
-      "title": "Events",
-      "description": "Live network event log with severity filters; Pause holds the list, and selecting an event shows its ID, device and time.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-events.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-events.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-events.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-events.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "overview"
-      ],
-      "docs": "Events docs: https://elements.lumesec.ai/components/network/events",
-      "meta": {
-        "tag": "ln-events",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnEvents",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-threats",
-      "type": "registry:component",
-      "title": "Intrusion prevention",
-      "description": "Intrusion detections at the gateway by source; depending on the mode, attempts stop at the shield or are logged and let through.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-threats.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-threats.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-threats.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-threats.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "security"
-      ],
-      "docs": "Intrusion prevention docs: https://elements.lumesec.ai/components/network/threats",
-      "meta": {
-        "tag": "ln-threats",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnThreats",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-sites",
-      "type": "registry:component",
-      "title": "Sites",
-      "description": "Every site around headquarters; each link shows health as solid, dashed or red, and selecting a site shows its rates and state.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-sites.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-sites.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-sites.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-sites.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "internet"
-      ],
-      "docs": "Sites docs: https://elements.lumesec.ai/components/network/sites",
-      "meta": {
-        "tag": "ln-sites",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnSites",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-qos",
-      "type": "registry:component",
-      "title": "Traffic shaping",
-      "description": "Strict-priority traffic shaping with guaranteed minimums and per-class ceilings; each lane shows what a class actually receives.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-qos.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-qos.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-qos.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-qos.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "traffic"
-      ],
-      "docs": "Traffic shaping docs: https://elements.lumesec.ai/components/network/qos",
-      "meta": {
-        "tag": "ln-qos",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnQos",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-rack",
-      "type": "registry:component",
-      "title": "Rack",
-      "description": "Rack elevation with each device in its units and its traffic on the faceplate port strip, plus totals for power, space and temperature.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-rack.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-rack.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-rack.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-rack.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "devices"
-      ],
-      "docs": "Rack docs: https://elements.lumesec.ai/components/network/rack",
-      "meta": {
-        "tag": "ln-rack",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnRack",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-poe",
-      "type": "registry:component",
-      "title": "PoE budget",
-      "description": "PoE draw per port against the switch budget; when demand exceeds it, low-priority ports are shed first so critical devices keep power.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-poe.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-poe.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-poe.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-poe.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "devices"
-      ],
-      "docs": "PoE budget docs: https://elements.lumesec.ai/components/network/poe",
-      "meta": {
-        "tag": "ln-poe",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnPoe",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-adopt",
-      "type": "registry:component",
-      "title": "Adoption",
-      "description": "Devices waiting for adoption; each runs identity check, configuration and firmware while its lane shows data flowing to the device.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-adopt.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-adopt.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-adopt.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-adopt.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "devices"
-      ],
-      "docs": "Adoption docs: https://elements.lumesec.ai/components/network/adopt",
-      "meta": {
-        "tag": "ln-adopt",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnAdopt",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-firmware",
-      "type": "registry:component",
-      "title": "Firmware rollout",
-      "description": "Staged firmware rollout: one canary, then two waves, each waiting for healthy telemetry before the next; Pause holds between steps.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-firmware.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-firmware.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-firmware.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-firmware.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "devices"
-      ],
-      "docs": "Firmware rollout docs: https://elements.lumesec.ai/components/network/firmware",
-      "meta": {
-        "tag": "ln-firmware",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnFirmware",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "ln-health",
-      "type": "registry:component",
-      "title": "Network health",
-      "description": "One health score for the site from five areas, with the issues that cost the most points; resolving an issue raises the score.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-network.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/ln-health.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-health.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/ln-health.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/ln-health.tsx"
-        }
-      ],
-      "categories": [
-        "network",
-        "overview"
-      ],
-      "docs": "Network health docs: https://elements.lumesec.ai/components/network/health",
-      "meta": {
-        "tag": "ln-health",
-        "collection": "network",
-        "tier": "free",
-        "react": "LnHealth",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-map",
-      "type": "registry:component",
-      "title": "Service map",
-      "description": "Pan-and-zoom map of demo hosts and their services, linked by proxy routes and dependencies that carry live request traffic.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json",
-        "https://elements.lumesec.ai/r/sv-shell.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-map.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-map.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-map.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-map.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "application"
-      ],
-      "docs": "Service map docs: https://elements.lumesec.ai/components/service-map/map",
-      "meta": {
-        "tag": "sv-map",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvMap",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-shell",
-      "type": "registry:component",
-      "title": "Application shell",
-      "description": "Application shell with navigation, environment switch, search and a queue that collects planned changes from the components inside it.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json",
-        "https://elements.lumesec.ai/r/sv-map.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-shell.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-shell.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-shell.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-shell.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "application"
-      ],
-      "docs": "Application shell docs: https://elements.lumesec.ai/components/service-map/shell",
-      "meta": {
-        "tag": "sv-shell",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvShell",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-host-card",
-      "type": "registry:component",
-      "title": "Host card",
-      "description": "Card for one demo host with kind, address, live CPU and memory, and each service with its ports and request rate.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-host-card.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-host-card.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-host-card.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-host-card.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "hosts"
-      ],
-      "docs": "Host card docs: https://elements.lumesec.ai/components/service-map/host-card",
-      "meta": {
-        "tag": "sv-host-card",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvHostCard",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-host-list",
-      "type": "registry:component",
-      "title": "Host list",
-      "description": "Sortable table of the demo hosts with kind, address, occupied ports and live CPU, filtered by kind or by name, address or port.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-host-list.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-host-list.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-host-list.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-host-list.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "hosts"
-      ],
-      "docs": "Host list docs: https://elements.lumesec.ai/components/service-map/host-list",
-      "meta": {
-        "tag": "sv-host-list",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvHostList",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-host-form",
-      "type": "registry:component",
-      "title": "Register a host",
-      "description": "Form that registers a host after checking the name is unique and the IPv4 address sits in the chosen network and is not in use.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-host-form.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-host-form.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-host-form.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-host-form.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "hosts"
-      ],
-      "docs": "Register a host docs: https://elements.lumesec.ai/components/service-map/host-form",
-      "meta": {
-        "tag": "sv-host-form",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvHostForm",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-vm-stack",
-      "type": "registry:component",
-      "title": "Hypervisors",
-      "description": "Two hypervisors with their VMs and allocated cores and memory. Live migration shows the memory copy as traffic between the hosts.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-vm-stack.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-vm-stack.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-vm-stack.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-vm-stack.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "hosts"
-      ],
-      "docs": "Hypervisors docs: https://elements.lumesec.ai/components/service-map/vm-stack",
-      "meta": {
-        "tag": "sv-vm-stack",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvVmStack",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-containers",
-      "type": "registry:component",
-      "title": "Containers",
-      "description": "Containers on the demo container host with images, port mappings and start/stop switches. New host ports are checked for clashes.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-containers.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-containers.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-containers.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-containers.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "hosts"
-      ],
-      "docs": "Containers docs: https://elements.lumesec.ai/components/service-map/containers",
-      "meta": {
-        "tag": "sv-containers",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvContainers",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-port-map",
-      "type": "registry:component",
-      "title": "Port space",
-      "description": "All 65,536 ports of a demo host as 1,024 cells of 64, with occupied cells lit and a field that checks whether a port is free.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-port-map.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-port-map.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-port-map.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-port-map.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "ports"
-      ],
-      "docs": "Port space docs: https://elements.lumesec.ai/components/service-map/port-map",
-      "meta": {
-        "tag": "sv-port-map",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvPortMap",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-port-picker",
-      "type": "registry:component",
-      "title": "Port picker",
-      "description": "Form-associated port field that knows the host: it shows neighbouring ports, rejects taken ones and suggests the nearest free ports.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-port-picker.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-port-picker.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-port-picker.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-port-picker.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "ports"
-      ],
-      "docs": "Port picker docs: https://elements.lumesec.ai/components/service-map/port-picker",
-      "meta": {
-        "tag": "sv-port-picker",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvPortPicker",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-port-scan",
-      "type": "registry:component",
-      "title": "Listening ports scan",
-      "description": "Scans a demo host and compares its listening ports with the inventory; unexpected ports can be registered or closed.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-port-scan.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-port-scan.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-port-scan.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-port-scan.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "ports"
-      ],
-      "docs": "Listening ports scan docs: https://elements.lumesec.ai/components/service-map/port-scan",
-      "meta": {
-        "tag": "sv-port-scan",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvPortScan",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-bindings",
-      "type": "registry:component",
-      "title": "Listen addresses",
-      "description": "Listen address of each demo service, switchable between all interfaces, the host address and localhost. Public non-proxy listeners are flagged.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-bindings.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-bindings.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-bindings.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-bindings.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "ports"
-      ],
-      "docs": "Listen addresses docs: https://elements.lumesec.ai/components/service-map/bindings",
-      "meta": {
-        "tag": "sv-bindings",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvBindings",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-conflicts",
-      "type": "registry:component",
-      "title": "Conflicts before apply",
-      "description": "Conflicts in a planned change set, such as taken ports, shadowed routes and public listeners, each with a one-click fix.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-conflicts.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-conflicts.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-conflicts.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-conflicts.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "ports"
-      ],
-      "docs": "Conflicts before apply docs: https://elements.lumesec.ai/components/service-map/conflicts",
-      "meta": {
-        "tag": "sv-conflicts",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvConflicts",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-service-card",
-      "type": "registry:component",
-      "title": "Service card",
-      "description": "Card for one demo service with ports, exposure, a 60-second request-rate sparkline, consumer and dependency counts, and a restart.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-service-card.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-service-card.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-service-card.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-service-card.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "services"
-      ],
-      "docs": "Service card docs: https://elements.lumesec.ai/components/service-map/service-card",
-      "meta": {
-        "tag": "sv-service-card",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvServiceCard",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-catalog",
-      "type": "registry:component",
-      "title": "Service catalog",
-      "description": "Searchable catalog of the demo services grouped by role, with every host each one runs on and the ports it uses.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-catalog.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-catalog.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-catalog.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-catalog.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "services"
-      ],
-      "docs": "Service catalog docs: https://elements.lumesec.ai/components/service-map/catalog",
-      "meta": {
-        "tag": "sv-catalog",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvCatalog",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-service-form",
-      "type": "registry:component",
-      "title": "Deploy a service",
-      "description": "Form that plans a service deployment from a template: host, free port, listen address, dependencies and an optional proxy domain.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-service-form.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-service-form.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-service-form.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-service-form.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "services"
-      ],
-      "docs": "Deploy a service docs: https://elements.lumesec.ai/components/service-map/service-form",
-      "meta": {
-        "tag": "sv-service-form",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvServiceForm",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-health",
-      "type": "registry:component",
-      "title": "Health checks",
-      "description": "Health checks of demo services with probe, interval, latency and the last 30 results. New results slide in from the right.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-health.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-health.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-health.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-health.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "services"
-      ],
-      "docs": "Health checks docs: https://elements.lumesec.ai/components/service-map/health",
-      "meta": {
-        "tag": "sv-health",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvHealth",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-placement",
-      "type": "registry:component",
-      "title": "Placement",
-      "description": "Move demo services between three hosts by drag or keyboard and watch the CPU estimates. A port clash asks for another port first.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-placement.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-placement.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-placement.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-placement.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "services"
-      ],
-      "docs": "Placement docs: https://elements.lumesec.ai/components/service-map/placement",
-      "meta": {
-        "tag": "sv-placement",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvPlacement",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-deps",
-      "type": "registry:component",
-      "title": "Dependencies",
-      "description": "One demo service in the centre with its consumers on the left and dependencies on the right. Moving pixels show live requests.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-deps.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-deps.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-deps.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-deps.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "dependencies"
-      ],
-      "docs": "Dependencies docs: https://elements.lumesec.ai/components/service-map/deps",
-      "meta": {
-        "tag": "sv-deps",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvDeps",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-matrix",
-      "type": "registry:component",
-      "title": "Consumer × provider",
-      "description": "Consumer-by-provider grid of every direct demo connection, shaded by request rate, with arrow-key movement between cells.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-matrix.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-matrix.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-matrix.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-matrix.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "dependencies"
-      ],
-      "docs": "Consumer × provider docs: https://elements.lumesec.ai/components/service-map/matrix",
-      "meta": {
-        "tag": "sv-matrix",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvMatrix",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-blast",
-      "type": "registry:component",
-      "title": "What breaks if…",
-      "description": "Simulates stopping one demo service and lists what depends on it hop by hop, plus the proxy routes that go down or lose an upstream.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-blast.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-blast.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-blast.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-blast.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "dependencies"
-      ],
-      "docs": "What breaks if… docs: https://elements.lumesec.ai/components/service-map/blast",
-      "meta": {
-        "tag": "sv-blast",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvBlast",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-conn",
-      "type": "registry:component",
-      "title": "Connection",
-      "description": "One demo connection from consumer to provider with protocol, encryption, authentication, pool use and a masked connection string.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-conn.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-conn.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-conn.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-conn.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "dependencies"
-      ],
-      "docs": "Connection docs: https://elements.lumesec.ai/components/service-map/conn",
-      "meta": {
-        "tag": "sv-conn",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvConn",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-trace",
-      "type": "registry:component",
-      "title": "Trace",
-      "description": "Waterfall of one request across demo services. Replay sweeps a cursor through time and lights each span while it runs.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-trace.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-trace.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-trace.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-trace.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "dependencies"
-      ],
-      "docs": "Trace docs: https://elements.lumesec.ai/components/service-map/trace",
-      "meta": {
-        "tag": "sv-trace",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvTrace",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-routes",
-      "type": "registry:component",
-      "title": "Routes",
-      "description": "Reverse-proxy routes in priority order, reordered by drag or Alt and arrow keys. A route that a broader one above always catches is shadowed.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-routes.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-routes.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-routes.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-routes.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "reverse-proxy"
-      ],
-      "docs": "Routes docs: https://elements.lumesec.ai/components/service-map/routes",
-      "meta": {
-        "tag": "sv-routes",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvRoutes",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-route-tester",
-      "type": "registry:component",
-      "title": "Where does this request go?",
-      "description": "Enter a URL and follow it through TLS, host and path matching, middleware and upstream choice to the demo service that answers.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-route-tester.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-route-tester.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-route-tester.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-route-tester.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "reverse-proxy"
-      ],
-      "docs": "Where does this request go? docs: https://elements.lumesec.ai/components/service-map/route-tester",
-      "meta": {
-        "tag": "sv-route-tester",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvRouteTester",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-upstream",
-      "type": "registry:component",
-      "title": "Upstream pool",
-      "description": "Backends behind the demo api.lumesec.local route with weights, open connections and balancing method. Draining lets connections finish.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-upstream.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-upstream.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-upstream.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-upstream.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "reverse-proxy"
-      ],
-      "docs": "Upstream pool docs: https://elements.lumesec.ai/components/service-map/upstream",
-      "meta": {
-        "tag": "sv-upstream",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvUpstream",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-middleware",
-      "type": "registry:component",
-      "title": "Middleware chain",
-      "description": "Middleware chain of one demo proxy route with switchable steps. Above 200 req/s the rate limiter answers the excess with 429.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-middleware.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-middleware.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-middleware.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-middleware.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "reverse-proxy"
-      ],
-      "docs": "Middleware chain docs: https://elements.lumesec.ai/components/service-map/middleware",
-      "meta": {
-        "tag": "sv-middleware",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvMiddleware",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-certs",
-      "type": "registry:component",
-      "title": "Certificates",
-      "description": "Certificates by remaining lifetime with what uses them and an auto-renew switch. Those within 21 days of expiry can be renewed.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-certs.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-certs.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-certs.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-certs.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "reverse-proxy"
-      ],
-      "docs": "Certificates docs: https://elements.lumesec.ai/components/service-map/certs",
-      "meta": {
-        "tag": "sv-certs",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvCerts",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-exposure",
-      "type": "registry:component",
-      "title": "Reachable from the Internet",
-      "description": "What the edge firewall lets through from the Internet. Endpoints toggle open or blocked; open ports outside the reverse proxy are flagged.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-exposure.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-exposure.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-exposure.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-exposure.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "operate"
-      ],
-      "docs": "Reachable from the Internet docs: https://elements.lumesec.ai/components/service-map/exposure",
-      "meta": {
-        "tag": "sv-exposure",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvExposure",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-changes",
-      "type": "registry:component",
-      "title": "Planned changes",
-      "description": "Planned changes as a diff. Apply runs them one at a time with progress, and each one can be discarded before the run.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-changes.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-changes.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-changes.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-changes.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "operate"
-      ],
-      "docs": "Planned changes docs: https://elements.lumesec.ai/components/service-map/changes",
-      "meta": {
-        "tag": "sv-changes",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvChanges",
-        "kind": "element"
-      }
-    },
-    {
-      "name": "sv-overview",
-      "type": "registry:component",
-      "title": "Overview",
-      "description": "Incoming requests per second as a large headline beside a dotted 60-second chart, over tiles for hosts, services, ports, routes and certificates.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/lumesec-theme.json",
-        "https://elements.lumesec.ai/r/lumesec-engine-service.json",
-        "https://elements.lumesec.ai/r/lumesec-react.json"
-      ],
-      "files": [
-        {
-          "path": "registry/components/lumesec/sv-overview.element.ts",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-overview.element.ts"
-        },
-        {
-          "path": "registry/components/lumesec/sv-overview.tsx",
-          "type": "registry:component",
-          "target": "@components/lumesec/sv-overview.tsx"
-        }
-      ],
-      "categories": [
-        "service-map",
-        "operate"
-      ],
-      "docs": "Overview docs: https://elements.lumesec.ai/components/service-map/overview",
-      "meta": {
-        "tag": "sv-overview",
-        "collection": "service-map",
-        "tier": "free",
-        "react": "SvOverview",
-        "kind": "element"
+        "kind": "element",
+        "data": "demo"
       }
     },
     {
@@ -7827,94 +5786,6 @@
         "collection"
       ],
       "docs": "Pixel HD: https://elements.lumesec.ai/components/pixel-hd"
-    },
-    {
-      "name": "network",
-      "type": "registry:item",
-      "title": "Network collection",
-      "description": "Every Network component (30). Topology, devices, traffic and security, with the traffic as the only pixels.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/ln-topology.json",
-        "https://elements.lumesec.ai/r/ln-device-card.json",
-        "https://elements.lumesec.ai/r/ln-device-list.json",
-        "https://elements.lumesec.ai/r/ln-client-list.json",
-        "https://elements.lumesec.ai/r/ln-port-panel.json",
-        "https://elements.lumesec.ai/r/ln-link.json",
-        "https://elements.lumesec.ai/r/ln-throughput.json",
-        "https://elements.lumesec.ai/r/ln-wan.json",
-        "https://elements.lumesec.ai/r/ln-speedtest.json",
-        "https://elements.lumesec.ai/r/ln-ping.json",
-        "https://elements.lumesec.ai/r/ln-path.json",
-        "https://elements.lumesec.ai/r/ln-vpn.json",
-        "https://elements.lumesec.ai/r/ln-firewall.json",
-        "https://elements.lumesec.ai/r/ln-segments.json",
-        "https://elements.lumesec.ai/r/ln-vlans.json",
-        "https://elements.lumesec.ai/r/ln-ip-pool.json",
-        "https://elements.lumesec.ai/r/ln-top-apps.json",
-        "https://elements.lumesec.ai/r/ln-egress.json",
-        "https://elements.lumesec.ai/r/ln-floorplan.json",
-        "https://elements.lumesec.ai/r/ln-ap.json",
-        "https://elements.lumesec.ai/r/ln-spectrum.json",
-        "https://elements.lumesec.ai/r/ln-events.json",
-        "https://elements.lumesec.ai/r/ln-threats.json",
-        "https://elements.lumesec.ai/r/ln-sites.json",
-        "https://elements.lumesec.ai/r/ln-qos.json",
-        "https://elements.lumesec.ai/r/ln-rack.json",
-        "https://elements.lumesec.ai/r/ln-poe.json",
-        "https://elements.lumesec.ai/r/ln-adopt.json",
-        "https://elements.lumesec.ai/r/ln-firmware.json",
-        "https://elements.lumesec.ai/r/ln-health.json"
-      ],
-      "files": [],
-      "categories": [
-        "network",
-        "collection"
-      ],
-      "docs": "Network: https://elements.lumesec.ai/components/network"
-    },
-    {
-      "name": "service-map",
-      "type": "registry:item",
-      "title": "Service Map collection",
-      "description": "Every Service Map component (30). Hosts, ports, services and routes on one map, with requests as pixels.",
-      "registryDependencies": [
-        "https://elements.lumesec.ai/r/sv-map.json",
-        "https://elements.lumesec.ai/r/sv-shell.json",
-        "https://elements.lumesec.ai/r/sv-host-card.json",
-        "https://elements.lumesec.ai/r/sv-host-list.json",
-        "https://elements.lumesec.ai/r/sv-host-form.json",
-        "https://elements.lumesec.ai/r/sv-vm-stack.json",
-        "https://elements.lumesec.ai/r/sv-containers.json",
-        "https://elements.lumesec.ai/r/sv-port-map.json",
-        "https://elements.lumesec.ai/r/sv-port-picker.json",
-        "https://elements.lumesec.ai/r/sv-port-scan.json",
-        "https://elements.lumesec.ai/r/sv-bindings.json",
-        "https://elements.lumesec.ai/r/sv-conflicts.json",
-        "https://elements.lumesec.ai/r/sv-service-card.json",
-        "https://elements.lumesec.ai/r/sv-catalog.json",
-        "https://elements.lumesec.ai/r/sv-service-form.json",
-        "https://elements.lumesec.ai/r/sv-health.json",
-        "https://elements.lumesec.ai/r/sv-placement.json",
-        "https://elements.lumesec.ai/r/sv-deps.json",
-        "https://elements.lumesec.ai/r/sv-matrix.json",
-        "https://elements.lumesec.ai/r/sv-blast.json",
-        "https://elements.lumesec.ai/r/sv-conn.json",
-        "https://elements.lumesec.ai/r/sv-trace.json",
-        "https://elements.lumesec.ai/r/sv-routes.json",
-        "https://elements.lumesec.ai/r/sv-route-tester.json",
-        "https://elements.lumesec.ai/r/sv-upstream.json",
-        "https://elements.lumesec.ai/r/sv-middleware.json",
-        "https://elements.lumesec.ai/r/sv-certs.json",
-        "https://elements.lumesec.ai/r/sv-exposure.json",
-        "https://elements.lumesec.ai/r/sv-changes.json",
-        "https://elements.lumesec.ai/r/sv-overview.json"
-      ],
-      "files": [],
-      "categories": [
-        "service-map",
-        "collection"
-      ],
-      "docs": "Service Map: https://elements.lumesec.ai/components/service-map"
     }
   ]
 }

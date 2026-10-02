@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./px-xp.tsx.
+ *
+ * Demo data: The starting XP of 196 is invented; only `level` can be set and `gain()` adds to it. It cannot
+ * show your own data yet; use it as a template and replace the invented data before it shows anything real.
  */
 import { PxBase, Sparks, clamp, css, define, mix, now, rand, reduced, rollText, type Point } from "@/lib/lumesec/pixel";
 

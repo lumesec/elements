@@ -17,6 +17,8 @@ export interface HfCarouselProps extends Omit<LumesecElementProps<HfCarouselElem
 /**
  * Carousel · `<hf-carousel>` · LumeSec Elements, Pixel HD.
  * Carousel of four procedural pixel scenes with an ordered-dither dissolve between slides; autoplay pauses on hover or focus.
+ *
+ * Demo data: The four slides, generated scenes with built-in captions, cannot be replaced; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-hd/carousel
  */
 export function HfCarousel({ autoplay, onChange, ...props }: HfCarouselProps) {

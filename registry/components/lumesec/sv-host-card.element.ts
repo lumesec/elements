@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-host-card.tsx.
+ *
+ * Demo data: The host, its services, CPU, memory and request rates come from the demo inventory and are
+ * simulated; only `host` (a demo host id) chooses which demo host is shown. It cannot show your own data yet;
+ * use it as a template and replace the invented data before it shows anything real.
  */
 import {
   Base,
@@ -84,7 +88,7 @@ const STYLE = `
       .row .ports { display: flex; gap: 4px; }
       .row .v { text-align: right; font-family: var(--_mono); font-size: 11px; color: var(--_muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
       .ft { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--_muted); flex-wrap: wrap; }
-      .ft .btn { margin-left: auto; }
+      .ft .btn { margin-left: auto; } .ft .btn[aria-disabled="true"] { opacity: .5; cursor: default; } .ft .btn[aria-disabled="true"]:active { transform: none; }
       `;
 
 const TEMPLATE = `<div class="card"><div class="hd"><span class="ibx"></span><span class="tx"><b class="nm"></b><span class="mono ip"></span></span><span class="pill kind"></span></div>
@@ -168,10 +172,14 @@ class SvHostCard extends Base {
     this.$$(".row .dot").forEach((dot) => dot.style.setProperty("--c", statusColor(off ? "off" : "ok")));
   }
 
-  /** Simulates a restart: meters and rates show a dash for 2.4 s, then the host reports back and `restart` fires. */
+  /**
+   * Simulates a restart: meters and rates show a dash for 2.4 s, then the host reports back and `restart` fires.
+   * Does nothing while a restart runs. The button is `aria-disabled` meanwhile, not `disabled`, so it keeps the focus.
+   */
   restart(): void {
+    if (this.restarting) return;
     const button = this.$<HTMLButtonElement>(".btn");
-    button.disabled = true;
+    button.setAttribute("aria-disabled", "true");
     this.restarting = true;
     this.paint();
     this.$(".sr").textContent = `Restarting ${this.machine.name}`;
@@ -180,7 +188,7 @@ class SvHostCard extends Base {
       () => {
         this.restarting = false;
         this.paint();
-        button.disabled = false;
+        button.removeAttribute("aria-disabled");
         setButtonLabel(button, "Restart host");
         this.$(".sr").textContent = `${this.machine.name} is back. All services running.`;
         this.emit<{ host: string }>("restart", { host: this.machine.id });

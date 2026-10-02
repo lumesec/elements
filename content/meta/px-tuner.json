@@ -21,5 +21,9 @@
     "The stations are built-in demo data: 89.3 LOFI BEATS, 94.7 NEWS 24, 101.1 OPUS FM and 105.5 DEEP CUTS. The band runs from 87.5 to 108 MHz and the dial starts at 97.6.",
     "No audio plays. The host has a `data-locked` attribute while a station is locked; the station name fades in on the screen in the page font.",
     "The canvas is 176px tall and animates continuously while on screen."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The four radio stations are invented; nothing can be set."
+  }
 }

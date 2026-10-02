@@ -25,6 +25,8 @@ export interface HfMentionProps extends Omit<LumesecElementProps<HfMentionElemen
 /**
  * @mention field · `<hf-mention>` · LumeSec Elements, Pixel HD.
  * Textarea with @mention suggestions for files, people and agents; matched letters are marked and inserted mentions become dotted chips.
+ *
+ * Demo data: The six suggestions (files, people and an agent) are invented; only `label`, `placeholder` and `value` can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-hd/mention
  */
 export function HfMention({ label, placeholder, value, name, onInput, onMention, ...props }: HfMentionProps) {

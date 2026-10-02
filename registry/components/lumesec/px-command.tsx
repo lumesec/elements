@@ -195,7 +195,6 @@ function CommandDialog({ items, onClose, onRun }: CommandDialogProps) {
     }
   };
 
-  let lastGroup = "";
   return (
     <div
       ref={backdropRef}
@@ -253,8 +252,7 @@ function CommandDialog({ items, onClose, onRun }: CommandDialogProps) {
               <div className="px-3 py-[18px] text-[13.5px] leading-normal text-muted-foreground">No commands match. Try another word.</div>
             )}
             {results.map(({ item, match }, index) => {
-              const heading = !query && item.group !== lastGroup ? item.group : null;
-              lastGroup = item.group;
+              const heading = !query && item.group !== results[index - 1]?.item.group ? item.group : null;
               return (
                 <React.Fragment key={`${item.group}/${item.label}`}>
                   {heading && (

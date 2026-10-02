@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./px-ticker.tsx.
+ *
+ * Demo data: The ticker items (model, latency, errors, agents, uptime) are invented; nothing can be set. It
+ * cannot show your own data yet; use it as a template and replace the invented data before it shows anything
+ * real.
  */
 import { PxBase, define, reduced, type PaletteKey } from "@/lib/lumesec/pixel";
 

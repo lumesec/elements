@@ -15,13 +15,15 @@ export interface PxRangeProps extends Omit<LumesecElementProps<PxRangeElement>, 
 /**
  * Histogram range · `<px-range>` · LumeSec Elements, Pixel Lab.
  * Two-thumb response-time filter over a pixel histogram; columns fill as they enter the range and the run count rolls as you drag.
+ *
+ * Demo data: The response-time histogram and its run counts are invented; only the selected range is a real control. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-lab/range
  */
 export function PxRange({ onChange, ...props }: PxRangeProps) {
   return useLumesecElement(
     "px-range",
     props,
-    {  },
+    {},
     { "change": onChange },
   );
 }

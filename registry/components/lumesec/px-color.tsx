@@ -21,7 +21,7 @@ export function PxColor({ onChange, ...props }: PxColorProps) {
   return useLumesecElement(
     "px-color",
     props,
-    {  },
+    {},
     { "change": onChange },
   );
 }

@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./px-player.tsx.
+ *
+ * Demo data: The track, its length and its waveform are invented and no audio plays; nothing can be set. It
+ * cannot show your own data yet; use it as a template and replace the invented data before it shows anything
+ * real.
  */
 import { PxBase, clamp, define, hash, mix, now, reduced } from "@/lib/lumesec/pixel";
 

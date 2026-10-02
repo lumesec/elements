@@ -17,5 +17,9 @@
   "notes": [
     "Data is built in: three sources, three models and 100k requests in total. It cannot be configured.",
     "The chart is 220px tall and fills the width between the two label columns."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The sources, models and 100k request split are invented; only `label` can be set."
+  }
 }

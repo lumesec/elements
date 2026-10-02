@@ -30,5 +30,9 @@
     "Rings use the accent, ok and warn colours from the outside in.",
     "Progress is drawn up to twice the goal; the second lap uses a brighter tint.",
     "The canvas is fixed at 172 × 172 px."
-  ]
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass up to three `Name:current/goal` rings as `rings`. Without it the rings show invented usage figures."
+  }
 }

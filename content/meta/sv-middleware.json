@@ -18,5 +18,9 @@
     "Built-in demo chain for api.lumesec.local: TLS, IP allowlist, Rate limit (200 req/s), Auth, Headers and Compress. The incoming rate ranges from 20 to 600 req/s, default 160. No attribute selects a record.",
     "Only the rate limiter changes how much traffic passes; switching other steps changes their state and fires `change`.",
     "Container query: three steps per row under 520 px."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The route, the six middleware steps and their settings are hard-coded; nothing can be set (the incoming rate comes from the slider)."
+  }
 }

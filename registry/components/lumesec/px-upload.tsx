@@ -19,6 +19,8 @@ export interface PxUploadProps extends Omit<LumesecElementProps<PxUploadElement>
 /**
  * Pixel upload · `<px-upload>` · LumeSec Elements, Pixel Lab.
  * Upload drop zone where the file icon dissolves pixel by pixel into the progress bar, which regroups into a check; oversized files shake red.
+ *
+ * Demo data: Nothing is uploaded and the progress is simulated; the file name and size come from the chosen file and `limit-mb` can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-lab/upload
  */
 export function PxUpload({ limitMb, onError, onUploaded, ...props }: PxUploadProps) {

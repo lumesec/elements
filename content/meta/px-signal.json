@@ -18,5 +18,9 @@
     "All samples are simulated: a random walk around 160 ms with occasional spikes, one sample every 0.12 seconds. An outage pushes values to 820 to 1,300 ms for 3 seconds.",
     "The vertical scale runs from 0 to 1,000 ms. Samples above 350 ms are amber and above 600 ms red; a Spike chip shows while the latest reading is 600 ms or more.",
     "The canvas is 106px tall and animates continuously while on screen."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The latency samples, spikes and p50/p95 readout are simulated; nothing can be set."
+  }
 }

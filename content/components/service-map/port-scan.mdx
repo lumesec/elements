@@ -7,6 +7,12 @@ updated: "2026-10-01"
 
 <ComponentPreview tag="sv-port-scan" />
 
+<Callout title="Demo data" type="warning">
+
+The scan results are invented (inventory ports plus hard-coded unexpected and missing ports); nothing can be set. It cannot show your own data yet, so use it as a template: replace the invented data in its source before it shows anything real. See [Your data](/docs/data).
+
+</Callout>
+
 ## Installation
 
 <Install tag="sv-port-scan" />
@@ -41,7 +47,7 @@ Call them on the element, for example through a React ref.
 ## Accessibility
 
 - The host menu is labelled Host. The summary line is a polite live region that reports the scan and then the counts.
-- Results are a `role="list"`. The Scan button is disabled while a scan runs.
+- Results are a `role="list"`. The Scan button is `aria-disabled` while a scan runs, so it keeps the focus; presses are ignored. After Register or Close, focus moves to the next Register button, else the previous one, else the list.
 - The sweep canvas is `aria-hidden`.
 - Reduced motion: the sweep finishes in 0.05 s instead of 2.2 s, so all results appear at once.
 

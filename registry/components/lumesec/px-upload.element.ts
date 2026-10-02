@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./px-upload.tsx.
+ *
+ * Demo data: Nothing is uploaded and the progress is simulated; the file name and size come from the chosen
+ * file and `limit-mb` can be set. It cannot show your own data yet; use it as a template and replace the
+ * invented data before it shows anything real.
  */
 import { PxBase, bitmap, clamp, define, lerp, mix, reduced, rollText, type Point } from "@/lib/lumesec/pixel";
 

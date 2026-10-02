@@ -23,5 +23,9 @@
     "Pressing and holding the button or the gauge itself boosts it; the amber zone starts at 70% of `max` and the red zone at 86%.",
     "The reading is set in the monospace font, scales with the dial and turns red in the red zone.",
     "The canvas is 180px tall."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The tokens-per-second reading is simulated; only `max` can be set."
+  }
 }

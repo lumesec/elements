@@ -8,7 +8,7 @@
   "properties": [],
   "keyboard": [],
   "accessibility": [
-    "VMs are buttons with `aria-pressed` for the selection. The Migrate button is disabled until a VM is selected and while a migration runs.",
+    "VMs are buttons with `aria-pressed` for the selection. The Migrate button is disabled until a VM is selected. While a migration runs it is `aria-disabled` instead, so it keeps the focus; presses are ignored. Focus stays on a VM button when the cards are redrawn.",
     "A polite live region reports copy progress and the result.",
     "The traffic canvas is `aria-hidden`."
   ],
@@ -18,5 +18,9 @@
     "Built-in demo data: hv-01 (64 cores, 512 GB) and hv-02 (64 cores, 384 GB) with the VMs edge-01, app-01, mon-01, app-02, auth-01 and cache-01, placed as in `INFRA`. No attribute selects a record.",
     "Capacity is not checked before a migration. The reported downtime of 38 ms is fixed demo text.",
     "Container query: under 470 px the hypervisors stack vertically."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The two hypervisors, their VMs and capacities are hard-coded and migration is simulated; nothing can be set."
+  }
 }

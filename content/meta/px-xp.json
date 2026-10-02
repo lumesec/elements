@@ -22,5 +22,9 @@
   "notes": [
     "XP starts at 196 and is not configurable. Each level needs 100 + 20 x level XP, so level 7 needs 240.",
     "The level number is set in the monospace font; during a level-up its pixels are sampled from the text and hand back to it once they settle. The canvas is 104px tall."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The starting XP of 196 is invented; only `level` can be set and `gain()` adds to it."
+  }
 }

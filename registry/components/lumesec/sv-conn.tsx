@@ -19,6 +19,8 @@ export interface SvConnProps extends Omit<LumesecElementProps<SvConnElement>, "f
 /**
  * Connection · `<sv-conn>` · LumeSec Elements, Service Map.
  * One demo connection from consumer to provider with protocol, encryption, authentication, pool use and a masked connection string.
+ *
+ * Demo data: Connections, protocol, authentication and the connection string come from the demo inventory, rate, pool use and latency are simulated and the secret is a placeholder; only `from` and `to` (demo service ids) choose which demo connection is shown. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/service-map/conn
  */
 export function SvConn({ from, to, onCopy, ...props }: SvConnProps) {

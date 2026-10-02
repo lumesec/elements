@@ -10,7 +10,8 @@
   "accessibility": [
     "Checks are a `role=\"list\"`. Each result strip is `role=\"img\"` with an `aria-label` that counts the passed results out of the last 30.",
     "Each run button has an `aria-label` that names the service, for example Run Redis check now.",
-    "The passing and degraded summary is a polite live region."
+    "The passing and degraded summary is a polite live region.",
+    "Focus stays on a Run button when the list is redrawn, after a run and on every one-second update."
   ],
   "motion": "The newest result appears without the accent flash and scale. Checks still run every second.",
   "slots": [],
@@ -18,5 +19,9 @@
     "Built-in demo data: seven checks (AIOP API on app-01 and app-02, PostgreSQL, Redis, Identity, Inference, Loki). No attribute selects a record.",
     "Results are simulated: Inference degrades when its latency passes 1.5 s, the other checks fail at random about 1.5% of the time.",
     "Container query: under 440 px the result strip moves to its own line."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The seven checks, their results and latencies are simulated, including random failures; nothing can be set."
+  }
 }

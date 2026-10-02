@@ -15,13 +15,15 @@ export interface SvUpstreamProps extends Omit<LumesecElementProps<SvUpstreamElem
 /**
  * Upstream pool · `<sv-upstream>` · LumeSec Elements, Service Map.
  * Backends behind the demo api.lumesec.local route with weights, open connections and balancing method. Draining lets connections finish.
+ *
+ * Demo data: The route, its backends and weights are hard-coded and open connections are simulated; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/service-map/upstream
  */
 export function SvUpstream({ onChange, ...props }: SvUpstreamProps) {
   return useLumesecElement(
     "sv-upstream",
     props,
-    {  },
+    {},
     { "change": onChange },
   );
 }

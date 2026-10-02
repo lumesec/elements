@@ -27,6 +27,8 @@ export interface HfGaugeProps extends Omit<LumesecElementProps<HfGaugeElement>, 
 /**
  * Gauge · `<hf-gauge>` · LumeSec Elements, Pixel HD.
  * Semicircular gauge of green, amber and red cells with a sprung pointer; the zone word rolls when the value crosses a threshold.
+ *
+ * Data: Set `value` (with `min`, `max` and `zones`). Without it the gauge shows a demo value.
  * @see https://elements.lumesec.ai/components/pixel-hd/gauge
  */
 export function HfGauge({ value, min, max, zones, decimals, label, unit, ...props }: HfGaugeProps) {
@@ -34,6 +36,6 @@ export function HfGauge({ value, min, max, zones, decimals, label, unit, ...prop
     "hf-gauge",
     props,
     { "value": value, "min": min, "max": max, "zones": zones, "decimals": decimals, "label": label, "unit": unit },
-    {  },
+    {},
   );
 }

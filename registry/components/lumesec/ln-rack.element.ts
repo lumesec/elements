@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./ln-rack.tsx.
+ *
+ * Demo data: The rack contents come from the shared demo network, and traffic, power and temperature are
+ * simulated; nothing can be set. It cannot show your own data yet; use it as a template and replace the
+ * invented data before it shows anything real.
  */
 import {
   LnBase,

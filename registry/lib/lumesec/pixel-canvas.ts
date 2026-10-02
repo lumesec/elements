@@ -52,9 +52,10 @@ export function usePixelCanvas(draw: PixelDraw) {
     drawRef.current = draw;
   });
 
+  const loop = useAnimationLoop(ref, step);
   const palette = usePalette(ref, THEME_TOKENS, () => loop.kick());
 
-  const loop = useAnimationLoop(ref, (time, delta) => {
+  function step(time: number, delta: number) {
     const current = surface.current;
     const colors = palette.current;
     if (!current || !colors) return false;
@@ -75,7 +76,7 @@ export function usePixelCanvas(draw: PixelDraw) {
       },
     };
     return drawRef.current(frame) === true;
-  });
+  }
 
   React.useEffect(() => {
     const canvas = ref.current;

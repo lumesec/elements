@@ -7,6 +7,12 @@ updated: "2026-10-01"
 
 <ComponentPreview tag="sv-map" />
 
+<Callout title="Demo data" type="warning">
+
+Hosts, services, links and routes are the demo inventory and the request rates are simulated; only the title (`label`) can be set. It cannot show your own data yet, so use it as a template: replace the invented data in its source before it shows anything real. See [Your data](/docs/data).
+
+</Callout>
+
 ## Playground
 
 Change a prop and the component updates. Props marked live animate to the new value; the others rebuild the element.
@@ -31,7 +37,7 @@ Hosts as cards, each listing its services and the ports they listen on. Lines sh
 
 | Attribute | React prop | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `label` | `label` | `string` | `Innsbruck HQ · Production` | Title shown in the toolbar. Read once on first connect. |
+| `label` | `label` | `string` | `Main site · Production` | Title shown in the toolbar. Read once on first connect. |
 | `height` | `height` | `number` | `600` | Stage height in pixels. Without it the stage is 600 px tall in wide containers and sizes itself to the content under 640 px. Read once on first connect. |
 | `fill` | `fill` | `boolean` | `false` | Presence attribute. The map fills the height of its parent, with a stage of at least 360 px. Use it for `<sv-map slot="main" fill>` inside `sv-shell`. |
 

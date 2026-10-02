@@ -25,5 +25,9 @@
     "The meter signal is simulated. Mute fades the meter out but does not move the fader or fire an event.",
     "The host has a `data-clip` attribute for 0.9 seconds after the meter clips. The fader starts at about +0.3 dB.",
     "The mixer is a fixed 190px tall."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The meter signal is simulated; only the fader position is a real control."
+  }
 }

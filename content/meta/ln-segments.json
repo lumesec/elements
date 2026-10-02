@@ -32,5 +32,9 @@
     "Shows six built-in networks (Management, Staff, AIOP, Cameras, IoT, Guest) with a default policy and simulated demand. No attribute selects other data; Staff to AIOP is selected on load.",
     "Limit caps the flow at 10 Mb/s. Diagonal cells (a network to itself) cannot be changed.",
     "Uses a container query: below 470px cells show only a colour dot and headers use short names; each cell keeps its `aria-label`."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The six networks, the default policy and the traffic between them are invented and simulated; nothing can be set."
+  }
 }

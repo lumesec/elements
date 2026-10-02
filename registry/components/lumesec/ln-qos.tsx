@@ -15,13 +15,15 @@ export interface LnQosProps extends Omit<LumesecElementProps<LnQosElement>, "onC
 /**
  * Traffic shaping · `<ln-qos>` · LumeSec Elements, Network.
  * Strict-priority traffic shaping with guaranteed minimums and per-class ceilings; each lane shows what a class actually receives.
+ *
+ * Demo data: The traffic classes and their demand are invented and simulated; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/network/qos
  */
 export function LnQos({ onChange, ...props }: LnQosProps) {
   return useLumesecElement(
     "ln-qos",
     props,
-    {  },
+    {},
     { "change": onChange },
   );
 }

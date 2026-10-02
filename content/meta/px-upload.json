@@ -29,5 +29,9 @@
     "The two demo buttons start a 2.4 MB sample and a 48.2 MB file that exceeds the default limit. Only the first file of a drop is used.",
     "The host carries `data-state=\"uploading\"`, `\"error\"` or `\"done\"`, and returns to idle 2.6 seconds after an error and 2.8 seconds after success.",
     "The drop zone is 178px tall."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "Nothing is uploaded and the progress is simulated; the file name and size come from the chosen file and `limit-mb` can be set."
+  }
 }

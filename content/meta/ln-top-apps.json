@@ -22,5 +22,9 @@
   "notes": [
     "Shows eight built-in applications with simulated rates that update every 1.4 s while the element is on screen. No attribute selects other data.",
     "Uses a container query: below 460px the bar and percentage columns hide."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The applications, their sources and the changing rates are invented and simulated; nothing can be set."
+  }
 }

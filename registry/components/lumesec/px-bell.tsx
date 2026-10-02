@@ -19,6 +19,8 @@ export interface PxBellProps extends Omit<LumesecElementProps<PxBellElement>, "c
 /**
  * Notification bell · `<px-bell>` · LumeSec Elements, Pixel Lab.
  * Pixel notification bell that swings with a lagging clapper and pops its badge on new items; clicking it clears the badge in a spray of pixels.
+ *
+ * Data: Pass the unread count as `count` and call `notify()` or `clearAll()`. Without it the bell starts at 2 unread.
  * @see https://elements.lumesec.ai/components/pixel-lab/bell
  */
 export function PxBell({ count, onNotify, onRead, ...props }: PxBellProps) {

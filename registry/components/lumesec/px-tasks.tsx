@@ -17,6 +17,8 @@ export interface PxTasksProps extends Omit<LumesecElementProps<PxTasksElement>, 
 /**
  * Pixel checklist · `<px-tasks>` · LumeSec Elements, Pixel Lab.
  * Pixel checklist where checking fills the box from the centre and draws a fizzing strike-through; finishing the list runs a green wave.
+ *
+ * Data: Pass your tasks in `items`. Without it the list shows demo tasks.
  * @see https://elements.lumesec.ai/components/pixel-lab/tasks
  */
 export function PxTasks({ items, onChange, ...props }: PxTasksProps) {

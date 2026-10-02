@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./ln-path.tsx.
+ *
+ * Demo data: The hops and their latencies are invented and the trace is simulated; nothing can be set. It
+ * cannot show your own data yet; use it as a template and replace the invented data before it shows anything
+ * real.
  */
 import {
   LnBase,
@@ -38,8 +42,8 @@ interface Hop {
 
 const HOPS: readonly Hop[] = [
   { name: "Edge Gateway", ip: "10.0.0.1", ms: 0.4 },
-  { name: "ISP edge · Innsbruck", ip: "81.10.214.1", ms: 3.1 },
-  { name: "Vienna IX", ip: "193.203.0.42", ms: 6.8 },
+  { name: "ISP edge", ip: "81.10.214.1", ms: 3.1 },
+  { name: "Regional IX", ip: "193.203.0.42", ms: 6.8 },
   { name: "DE-CIX Frankfurt", ip: "80.81.192.17", ms: 11.6 },
   { name: "DC edge · Frankfurt", ip: "185.12.64.1", ms: 12.1 },
   { name: "AIOP Node · fra-01", ip: "10.8.0.11", ms: 12.6 },
@@ -87,7 +91,7 @@ class LnPath extends LnBase {
       li .bar i { background: var(--_fg3); }
       /* narrow: shorter bars leave the hop names room */
       @container (max-width: 440px) { li { grid-template-columns: minmax(0, 1fr) 44px 52px; } }
-      `, `<div class="card"><div class="hd"><div><span class="eb">Path</span><div class="ti">Innsbruck HQ → Frankfurt DC</div></div><button class="btn" type="button">${icon("refresh")}Trace again</button></div>
+      `, `<div class="card"><div class="hd"><div><span class="eb">Path</span><div class="ti">Main site → Frankfurt DC</div></div><button class="btn" type="button">${icon("refresh")}Trace again</button></div>
         <div class="list"><canvas class="fx" aria-hidden="true"></canvas><ol aria-live="polite">${HOPS.map((hop, k) => `<li><span><b>${k + 1} · ${esc(hop.name)}</b><small>${hop.ip}</small></span><span class="bar"><i style="width:0"></i></span><span class="ms">—</span></li>`).join("")}</ol></div></div>`);
   }
 

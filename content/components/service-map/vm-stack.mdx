@@ -7,6 +7,12 @@ updated: "2026-10-01"
 
 <ComponentPreview tag="sv-vm-stack" />
 
+<Callout title="Demo data" type="warning">
+
+The two hypervisors, their VMs and capacities are hard-coded and migration is simulated; nothing can be set. It cannot show your own data yet, so use it as a template: replace the invented data in its source before it shows anything real. See [Your data](/docs/data).
+
+</Callout>
+
 ## Installation
 
 <Install tag="sv-vm-stack" />
@@ -31,7 +37,7 @@ Events bubble and cross the shadow boundary unless the description says otherwis
 
 ## Accessibility
 
-- VMs are buttons with `aria-pressed` for the selection. The Migrate button is disabled until a VM is selected and while a migration runs.
+- VMs are buttons with `aria-pressed` for the selection. The Migrate button is disabled until a VM is selected. While a migration runs it is `aria-disabled` instead, so it keeps the focus; presses are ignored. Focus stays on a VM button when the cards are redrawn.
 - A polite live region reports copy progress and the result.
 - The traffic canvas is `aria-hidden`.
 - Reduced motion: a migration completes after 50 ms instead of 2.6 s plus 30 ms per GB, and no particles travel between the hypervisors.

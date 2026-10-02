@@ -17,13 +17,15 @@ export interface SvTraceProps extends Omit<LumesecElementProps<SvTraceElement>, 
 /**
  * Trace · `<sv-trace>` · LumeSec Elements, Service Map.
  * Waterfall of one request across demo services. Replay sweeps a cursor through time and lights each span while it runs.
+ *
+ * Demo data: The two traces and their spans are hard-coded; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/service-map/trace
  */
 export function SvTrace({ onSelect, onReplay, ...props }: SvTraceProps) {
   return useLumesecElement(
     "sv-trace",
     props,
-    {  },
+    {},
     { "select": onSelect, "replay": onReplay },
   );
 }

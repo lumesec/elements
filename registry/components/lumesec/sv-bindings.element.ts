@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-bindings.tsx.
+ *
+ * Demo data: The eight services, their hosts and listen addresses come from the demo inventory; nothing can be
+ * set. It cannot show your own data yet; use it as a template and replace the invented data before it shows
+ * anything real.
  */
 import {
   Base,
@@ -122,7 +126,7 @@ class SvBindings extends Base {
       const item: Binding | undefined = this.items[Number(row?.dataset.k)];
       if (!item) return;
       item.bind = bindFor(button.dataset.b, item.host.ip);
-      this.paint();
+      this.keepFocus(() => this.paint());
       this.emit<SvBindingsChangeDetail>("change", {
         action: "bind",
         service: item.service.name,
@@ -148,8 +152,10 @@ class SvBindings extends Base {
     const hostName = esc(item.host.name);
     // only the reverse proxy is meant to listen on every interface
     const risky = current === "Public" && item.service.type !== "proxy";
+    // data-k makes each button unique, so keepFocus finds the pressed one again after the rebuild
     const buttons = BIND_OPTIONS.map(
-      (o) => `<button type="button" data-b="${o.key}" aria-pressed="${o.exposure === current}">${o.label}</button>`,
+      (o) =>
+        `<button type="button" data-b="${o.key}" data-k="${k}" aria-pressed="${o.exposure === current}">${o.label}</button>`,
     ).join("");
     const warning = risky
       ? `<div class="w"><span class="ic">${icon("warn")}</span>Reachable on every interface of ${hostName}. ` +

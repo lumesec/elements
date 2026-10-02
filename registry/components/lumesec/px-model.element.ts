@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./px-model.tsx.
+ *
+ * Demo data: The three models and their speed, depth and cost scores are invented; nothing can be set. It
+ * cannot show your own data yet; use it as a template and replace the invented data before it shows anything
+ * real.
  */
 import { PxBase, css, define, mix, rand, reduced } from "@/lib/lumesec/pixel";
 

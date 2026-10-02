@@ -21,5 +21,9 @@
     "Data is built in: 270 seeded points in three groups labelled Opus, Sonnet and Haiku, on axes of 0–4 s latency and 0–4k output tokens.",
     "Hidden groups are left out of the summary and the selection count.",
     "The plot is 190px tall and fills the width."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The 270 runs in three model groups are seeded random points; only `label` can be set."
+  }
 }

@@ -15,13 +15,15 @@ export interface HfApproveProps extends Omit<LumesecElementProps<HfApproveElemen
 /**
  * Permission prompt · `<hf-approve>` · LumeSec Elements, Pixel HD.
  * Agent permission prompt: a scan runs over the command, a risk meter fills, and Allow once, Always allow or Deny settles it.
+ *
+ * Demo data: It starts on, and its Next request button cycles through, four built-in demo requests; `request()` shows your own. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-hd/approve
  */
 export function HfApprove({ onDecision, ...props }: HfApproveProps) {
   return useLumesecElement(
     "hf-approve",
     props,
-    {  },
+    {},
     { "decision": onDecision },
   );
 }

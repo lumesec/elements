@@ -19,7 +19,11 @@
   "motion": "Traffic pixels on the site links are not drawn; the line styles still show health.",
   "slots": [],
   "notes": [
-    "Shows four built-in sites around Innsbruck HQ: Frankfurt DC, Vienna Office, Zurich Partner (unreachable) and Munich Lab (degraded). No attribute selects other sites; rates and latency are simulated every 1.1 s while the element is on screen.",
+    "Shows four built-in sites around Main site: Frankfurt DC, Munich Office, Zurich Partner (unreachable) and Munich Lab (degraded). No attribute selects other sites; rates and latency are simulated every 1.1 s while the element is on screen.",
     "Uses a container query: below 480px the sites sit in two columns above and below headquarters."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The sites, their link state, rates and latency are invented and simulated; nothing can be set."
+  }
 }

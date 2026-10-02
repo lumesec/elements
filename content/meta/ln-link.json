@@ -21,5 +21,9 @@
   "notes": [
     "Shows a fixed demo link (Core Switch port 26 to Server Switch port 1, 10 Gb/s over a 3 m DAC). No attribute selects another link; rates are simulated and update every second while the element is on screen.",
     "Utilisation is the busier direction as a share of 10 Gb/s."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The link, its rates and the cable test result are invented and simulated; nothing can be set."
+  }
 }

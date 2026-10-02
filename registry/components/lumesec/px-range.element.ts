@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./px-range.tsx.
+ *
+ * Demo data: The response-time histogram and its run counts are invented; only the selected range is a real
+ * control. It cannot show your own data yet; use it as a template and replace the invented data before it
+ * shows anything real.
  */
 import { PxBase, clamp, css, define, fmtInt, hash, mix, reduced, rollText } from "@/lib/lumesec/pixel";
 

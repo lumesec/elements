@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./ln-top-apps.tsx.
+ *
+ * Demo data: The applications, their sources and the changing rates are invented and simulated; nothing can be
+ * set. It cannot show your own data yet; use it as a template and replace the invented data before it shows
+ * anything real.
  */
 import {
   LnBase,

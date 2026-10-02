@@ -21,5 +21,9 @@
   "notes": [
     "The three models and their scores are built-in demo data: Swift (speed 10, depth 3, cost 2), Balanced (7, 7, 5) and Deep (4, 10, 9). Balanced is selected initially.",
     "The canvas is 212px tall."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The three models and their speed, depth and cost scores are invented; nothing can be set."
+  }
 }

@@ -7,6 +7,12 @@ updated: "2026-10-01"
 
 <ComponentPreview tag="ln-path" />
 
+<Callout title="Demo data" type="warning">
+
+The hops and their latencies are invented and the trace is simulated; nothing can be set. It cannot show your own data yet, so use it as a template: replace the invented data in its source before it shows anything real. See [Your data](/docs/data).
+
+</Callout>
+
 ## Installation
 
 <Install tag="ln-path" />
@@ -54,7 +60,7 @@ To restyle only LumeSec elements, set the matching `--ui-*` overrides: `--ui-acc
 
 ## Notes
 
-- Shows a fixed demo path from Innsbruck HQ to an AIOP node in Frankfurt (6 hops); latencies are simulated with about 8% variation. No attribute selects the destination.
+- Shows a fixed demo path from Main site to an AIOP node in Frankfurt (6 hops); latencies are simulated with about 8% variation. No attribute selects the destination.
 - The first trace starts 600 ms after the element is first connected.
 - The React wrapper's `ref` is typed as the element class, so its methods can be called once the element is connected.
 

@@ -57,12 +57,12 @@ export function useAnimationLoop(ref: React.RefObject<Element | null>, step: Fra
     stepRef.current = step;
   });
 
-  const tick = React.useCallback((now: number) => {
+  const tick = React.useCallback(function frameTick(now: number) {
     frame.current = 0;
     const delta = Math.min(0.05, Math.max(0, (now - last.current) / 1000));
     last.current = now;
     if (stepRef.current(now / 1000, delta) && visible.current) {
-      frame.current = requestAnimationFrame(tick);
+      frame.current = requestAnimationFrame(frameTick);
     }
   }, []);
 

@@ -23,5 +23,9 @@
     "Shows two built-in access points (AP Office, AP Lobby) with channel, width, power and client data. No attribute selects the access point; airtime is simulated and updates every 1.5 s while the element is on screen.",
     "Switching the access point does not fire an event. 5 GHz is selected on load.",
     "Uses a container query: below 470px the rings stack above the radio list."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "Both access points, their radios, clients and simulated airtime are invented; nothing can be set."
+  }
 }

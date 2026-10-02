@@ -19,6 +19,8 @@ export interface PxLaunchProps extends Omit<LumesecElementProps<PxLaunchElement>
 /**
  * Release rocket · `<px-launch>` · LumeSec Elements, Pixel Lab.
  * Release animation with a pixel rocket: a three-second countdown, smoke on the pad, then liftoff while the stars streak past.
+ *
+ * Demo data: The countdown and the live state run on a timer, not on your release; only `version` can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-lab/launch
  */
 export function PxLaunch({ version, onLiftoff, onLaunched, ...props }: PxLaunchProps) {

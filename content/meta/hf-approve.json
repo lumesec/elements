@@ -27,5 +27,9 @@
     "Starts with the first of four built-in demo requests; call `request()` to show your own.",
     "The risk level appears 1.1 s after a request is shown. For risk 4 and 5, Always allow is disabled as soon as the request is shown, so it cannot be chosen during the scan.",
     "The component does not run or block anything; act on `decision`."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "It starts on, and its Next request button cycles through, four built-in demo requests; `request()` shows your own."
+  }
 }

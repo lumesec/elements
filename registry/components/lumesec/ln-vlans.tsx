@@ -15,13 +15,15 @@ export interface LnVlansProps extends Omit<LumesecElementProps<LnVlansElement>, 
 /**
  * VLANs and DHCP · `<ln-vlans>` · LumeSec Elements, Network.
  * Networks with VLAN ID, subnet, DHCP range and lease usage; each row opens an inline editor that validates IDs, subnets and ranges.
+ *
+ * Demo data: The six networks and their changing lease counts are invented; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/network/vlans
  */
 export function LnVlans({ onChange, ...props }: LnVlansProps) {
   return useLumesecElement(
     "ln-vlans",
     props,
-    {  },
+    {},
     { "change": onChange },
   );
 }

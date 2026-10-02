@@ -17,6 +17,8 @@ export interface HfTreeProps extends Omit<LumesecElementProps<HfTreeElement>, "p
 /**
  * Changed files · `<hf-tree>` · LumeSec Elements, Pixel HD.
  * Changed-files tree built from a path list with M, A and D markers; folders count their changes and arrow keys follow the tree pattern.
+ *
+ * Data: Pass your changed files as `paths` (`path:M`, `:A` or `:D`). Without it a demo path list is shown.
  * @see https://elements.lumesec.ai/components/pixel-hd/tree
  */
 export function HfTree({ paths, onSelect, ...props }: HfTreeProps) {

@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./px-agents.tsx.
+ *
+ * Demo data: The planner, the four agents and their run times are invented; nothing can be set. It cannot show
+ * your own data yet; use it as a template and replace the invented data before it shows anything real.
  */
 import {
   PxBase,

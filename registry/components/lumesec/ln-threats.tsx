@@ -15,13 +15,15 @@ export interface LnThreatsProps extends Omit<LumesecElementProps<LnThreatsElemen
 /**
  * Intrusion prevention · `<ln-threats>` · LumeSec Elements, Network.
  * Intrusion detections at the gateway by source; depending on the mode, attempts stop at the shield or are logged and let through.
+ *
+ * Demo data: The attack sources and detections are invented and simulated; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/network/threats
  */
 export function LnThreats({ onMode, ...props }: LnThreatsProps) {
   return useLumesecElement(
     "ln-threats",
     props,
-    {  },
+    {},
     { "mode": onMode },
   );
 }

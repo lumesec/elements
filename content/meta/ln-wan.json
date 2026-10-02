@@ -20,5 +20,9 @@
   "slots": [],
   "notes": [
     "Shows the built-in WAN 1 (fibre) and WAN 2 (LTE) uplinks of the demo site; no attribute selects other links. Rates and latency are simulated and update every second while the element is on screen."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The two uplinks, their rates, latency and the failover are invented and simulated; nothing can be set."
+  }
 }

@@ -7,9 +7,7 @@ import type * as ElementModule from "@/components/lumesec/px-clock.element";
 /** The `<px-clock>` element, with its properties and methods. */
 export type PxClockElement = ElementModule.Clock;
 
-export interface PxClockProps extends Omit<LumesecElementProps<PxClockElement>, never> {
-
-}
+export type PxClockProps = LumesecElementProps<PxClockElement>;
 
 /**
  * Morphing clock · `<px-clock>` · LumeSec Elements, Pixel Lab.
@@ -20,7 +18,7 @@ export function PxClock({ ...props }: PxClockProps) {
   return useLumesecElement(
     "px-clock",
     props,
-    {  },
-    {  },
+    {},
+    {},
   );
 }

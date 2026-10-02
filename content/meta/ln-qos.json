@@ -22,5 +22,9 @@
     "Shows five built-in classes on a 1 Gb/s WAN. No attribute selects other classes; demand is simulated and changes every 1.3 s while the element is on screen, and allocation is recalculated on every slider movement.",
     "Allocation gives each class its minimum (limited by demand and ceiling), then shares spare capacity among the High, Medium and Low tiers in that order.",
     "Uses a container query: below 480px the lanes hide and each slider moves under its class."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The traffic classes and their demand are invented and simulated; nothing can be set."
+  }
 }

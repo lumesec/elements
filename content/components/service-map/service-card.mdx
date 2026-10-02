@@ -7,6 +7,12 @@ updated: "2026-10-01"
 
 <ComponentPreview tag="sv-service-card" />
 
+<Callout title="Demo data" type="warning">
+
+The service, ports and counts come from the demo inventory and the request rate and latency are simulated; only `svc` (a demo service id) chooses which demo service is shown. It cannot show your own data yet, so use it as a template: replace the invented data in its source before it shows anything real. See [Your data](/docs/data).
+
+</Callout>
+
 ## Playground
 
 Change a prop and the component updates. Props marked live animate to the new value; the others rebuild the element.
@@ -53,7 +59,7 @@ Call them on the element, for example through a React ref.
 
 - A polite live region announces the restart and when the service is running again.
 - The sparkline is `aria-hidden`; the current rate and p95 latency are plain text.
-- The Restart button is disabled while the restart runs.
+- The Restart button is `aria-disabled` while the restart runs, so it keeps the focus; presses are ignored.
 - Reduced motion: the restart finishes after 50 ms instead of 2.2 s. The sparkline still updates every second.
 
 ## Theming

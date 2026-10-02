@@ -17,6 +17,8 @@ export interface PxMaterializeProps extends Omit<LumesecElementProps<PxMateriali
 /**
  * Materializing stream · `<px-materialize>` · LumeSec Elements, Pixel Lab.
  * Streams a sentence word by word, each word condensing from particles sampled from its own glyphs before resolving into crisp text.
+ *
+ * Data: Pass your sentence as `text`. Without it a sample sentence streams.
  * @see https://elements.lumesec.ai/components/pixel-lab/materialize
  */
 export function PxMaterialize({ text, onDone, ...props }: PxMaterializeProps) {

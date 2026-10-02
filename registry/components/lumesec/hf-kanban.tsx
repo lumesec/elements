@@ -15,13 +15,15 @@ export interface HfKanbanProps extends Omit<LumesecElementProps<HfKanbanElement>
 /**
  * Kanban board · `<hf-kanban>` · LumeSec Elements, Pixel HD.
  * Three-column kanban board: a dragged card leaves a dot trail, the target column lights up and a bar marks where it will land.
+ *
+ * Demo data: The three columns and six cards are invented; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-hd/kanban
  */
 export function HfKanban({ onMove, ...props }: HfKanbanProps) {
   return useLumesecElement(
     "hf-kanban",
     props,
-    {  },
+    {},
     { "move": onMove },
   );
 }

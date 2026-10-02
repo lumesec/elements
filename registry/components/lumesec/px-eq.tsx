@@ -15,13 +15,15 @@ export interface PxEqProps extends Omit<LumesecElementProps<PxEqElement>, "onCha
 /**
  * Equalizer · `<px-eq>` · LumeSec Elements, Pixel Lab.
  * Seven-band pixel equalizer with spring-loaded bands, a smooth curve and a live spectrum behind; presets cascade band by band.
+ *
+ * Demo data: The spectrum behind the bands is simulated; only the bands are a real control. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-lab/eq
  */
 export function PxEq({ onChange, ...props }: PxEqProps) {
   return useLumesecElement(
     "px-eq",
     props,
-    {  },
+    {},
     { "change": onChange },
   );
 }

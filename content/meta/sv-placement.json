@@ -12,7 +12,8 @@
   ],
   "accessibility": [
     "Services are focusable `role=\"button\"` chips labelled with name, host and port. The picked-up chip has `aria-grabbed=\"true\"`.",
-    "A polite live region reports each move and each port clash; a clash message contains a button that moves the service under the suggested port."
+    "A polite live region reports each move and each port clash; a clash message contains a button that moves the service under the suggested port.",
+    "Move it as :<port> in a port-clash message moves focus to the moved service."
   ],
   "motion": "The chip pop-in after a move and the column highlight transitions are switched off.",
   "slots": [],
@@ -21,5 +22,9 @@
     "Host CPU is an estimate: a base load plus 14% per API, 4% per web app, 9% per worker, 38% for inference and 5% otherwise. The bar turns amber above 70% and red above 85%.",
     "A clash means another service on the target host already uses the port, or the port is the target's node exporter port 9100.",
     "Container query: the host columns stack under 470 px."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The services, hosts, ports and CPU estimates come from the demo inventory; nothing can be set."
+  }
 }

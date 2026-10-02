@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./ln-ip-pool.tsx.
+ *
+ * Demo data: The three address pools, their leases and the live lease renewals are invented; nothing can be
+ * set. It cannot show your own data yet; use it as a template and replace the invented data before it shows
+ * anything real.
  */
 import { LnBase, clamp, define, esc, fmtDur, hash, icon, isoTime } from "@/lib/lumesec/network";
 

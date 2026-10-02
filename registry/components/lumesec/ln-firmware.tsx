@@ -15,13 +15,15 @@ export interface LnFirmwareProps extends Omit<LumesecElementProps<LnFirmwareElem
 /**
  * Firmware rollout · `<ln-firmware>` · LumeSec Elements, Network.
  * Staged firmware rollout: one canary, then two waves, each waiting for healthy telemetry before the next; Pause holds between steps.
+ *
+ * Demo data: The six devices, versions and the rollout itself are simulated; nothing can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/network/firmware
  */
 export function LnFirmware({ onRollout, ...props }: LnFirmwareProps) {
   return useLumesecElement(
     "ln-firmware",
     props,
-    {  },
+    {},
     { "rollout": onRollout },
   );
 }

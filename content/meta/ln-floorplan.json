@@ -33,5 +33,9 @@
     "Shows a built-in ground floor (600 by 360 plan units) with three access points, AP Lab offline, and 14 clients. No attribute selects another plan; 5 GHz is selected on load.",
     "Coverage radius depends on the band: 2.4 GHz reaches furthest and 6 GHz the least.",
     "The stage keeps a 600:360 aspect ratio and fills its container's width."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The floor plan, access points, clients and their rates are invented; nothing can be set."
+  }
 }

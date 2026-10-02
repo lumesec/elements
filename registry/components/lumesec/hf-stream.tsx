@@ -23,6 +23,8 @@ export interface HfStreamProps extends Omit<LumesecElementProps<HfStreamElement>
 /**
  * Streaming reply · `<hf-stream>` · LumeSec Elements, Pixel HD.
  * Streaming reply where each word resolves out of noise behind a glowing block caret, with a dotted tokens-per-second sparkline.
+ *
+ * Demo data: The streaming, its timing and the tokens-per-second figures are simulated; only the `text` can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-hd/stream
  */
 export function HfStream({ text, delay, loop, onStart, onDone, ...props }: HfStreamProps) {

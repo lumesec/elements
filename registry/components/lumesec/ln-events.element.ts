@@ -4,6 +4,9 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./ln-events.tsx.
+ *
+ * Demo data: Events are picked at random from a built-in pool of demo messages; nothing can be set. It cannot
+ * show your own data yet; use it as a template and replace the invented data before it shows anything real.
  */
 import { LnBase, define, esc, fmtInt, hash, icon, isoTime, type IconName } from "@/lib/lumesec/network";
 

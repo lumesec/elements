@@ -24,5 +24,9 @@
     "Drag a bar to move it, or drag within 10px of its right end to resize it. Bars snap to whole days.",
     "The today line is fixed at 25 October 2026, not the current date.",
     "Rows are 34px tall and the chart fills the width."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The six tasks, their dates and progress and the today line are invented; only `label` can be set."
+  }
 }

@@ -18,5 +18,9 @@
   "notes": [
     "The data is generated demo data, derived deterministically from each date, with weekdays busier than weekends. There is no attribute for real data.",
     "The grid ends at today and shows one 12px column per week, from 8 to 40 weeks depending on width. The canvas is 86px tall."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The daily activity counts are generated from each date; nothing can be set."
+  }
 }

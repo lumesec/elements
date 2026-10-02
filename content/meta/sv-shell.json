@@ -21,7 +21,7 @@
     "The sidebar is an `aside` labelled Main navigation; the current item has `aria-current=\"page\"`.",
     "The environment switch is a `role=\"group\"` labelled Environment with `aria-pressed` buttons.",
     "The search input has an `aria-label`. The drawer button is labelled Open navigation and does not expose `aria-expanded`.",
-    "Pending changes opens a `role=\"dialog\"` popover and has `aria-haspopup=\"dialog\"`. Apply is disabled while the queue is empty.",
+    "Pending changes opens a `role=\"dialog\"` popover and has `aria-haspopup=\"dialog\"`. Apply is disabled while the queue is empty and `aria-disabled` while it runs; when the queue empties with Apply focused, focus moves to Pending changes.",
     "A polite live region announces how many changes were applied. The progress bar is `aria-hidden`."
   ],
   "motion": "Apply completes after 30 ms instead of about 1.5 s, without the progress animation or pixel burst; the counter changes without rolling and the drawer and sync pulse do not animate.",
@@ -36,5 +36,9 @@
     "The navigation counts (9 hosts, 19 services, 22 ports, 6 routes, 5 certificates) and the agent sync label are fixed demo text.",
     "Container query: under 760 px the navigation becomes a drawer behind a menu button and the search field is hidden.",
     "A pointer press outside the pending-changes area closes the popover."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The navigation counts, the site name and the agent-sync clock are fixed demo values; the pending-changes queue lists the real `change` events of its children."
+  }
 }

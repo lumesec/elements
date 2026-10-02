@@ -22,5 +22,9 @@
     "Shows five built-in endpoints, one outside the EU (Unlisted endpoint, us-east-1). No attribute selects other endpoints; rates and counters are simulated and update every second while the element is on screen.",
     "EU-only routing is on by default; while it is on, Blocked today keeps counting.",
     "Uses a container query: below 470px the source box narrows and the stats wrap to two columns."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The model endpoints, their rates and the blocked-request counters are invented and simulated; nothing can be set."
+  }
 }

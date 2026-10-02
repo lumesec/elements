@@ -4,6 +4,10 @@
  *
  * A framework-free custom element. Importing this module registers the tag.
  * The React wrapper is ./sv-health.tsx.
+ *
+ * Demo data: The seven checks, their results and latencies are simulated, including random failures; nothing
+ * can be set. It cannot show your own data yet; use it as a template and replace the invented data before it
+ * shows anything real.
  */
 import { Base, define, esc, hostOf, icon, svcOf, walk, type Service } from "@/lib/lumesec/service";
 
@@ -146,7 +150,7 @@ class SvHealth extends Base {
       if (!button) return;
       const row = this.rows[Number(button.dataset.k)];
       this.probe(row);
-      this.paint();
+      this.keepFocus(() => this.paint());
       this.emit<SvHealthCheckDetail>("check", { service: row.s.name });
     });
     this.paint();
@@ -158,7 +162,8 @@ class SvHealth extends Base {
         // longer intervals probe less often; the rows are staggered over three seconds
         if (tick % Math.max(1, Math.round(row.interval / 5)) === k % 3) this.probe(row);
       });
-      this.paint();
+      // the list is rebuilt every second: a focused Run button gets focus back
+      this.keepFocus(() => this.paint());
     });
   }
 

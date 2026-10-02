@@ -28,6 +28,6 @@ export function HfCard({ hue, seed, tags, alt, ...props }: HfCardProps) {
     "hf-card",
     props,
     { "hue": hue, "seed": seed, "tags": tags, "alt": alt },
-    {  },
+    {},
   );
 }

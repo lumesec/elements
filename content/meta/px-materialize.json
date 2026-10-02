@@ -23,5 +23,9 @@
   "notes": [
     "The canvas is a fixed 128px tall with a 23px line height, which fits about five lines; longer text is clipped.",
     "Text is set in the host's font family at 15px, weight 500."
-  ]
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass your sentence as `text`. Without it a sample sentence streams."
+  }
 }

@@ -25,5 +25,9 @@
   "notes": [
     "The four scenes are generated in code and cannot be replaced.",
     "A horizontal swipe of more than 40px changes the slide. The image is 210px tall and fills the width."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The four slides, generated scenes with built-in captions, cannot be replaced; nothing can be set."
+  }
 }

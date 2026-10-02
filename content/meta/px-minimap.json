@@ -20,5 +20,9 @@
   "notes": [
     "The code is 140 lines of generated sample JavaScript; there is no attribute for your own source. The search box starts with `flush`.",
     "The code view and minimap are 220px tall; the minimap is 66px wide."
-  ]
+  ],
+  "data": {
+    "kind": "demo",
+    "note": "The code is generated sample JavaScript; only the search query can be set with `find()`."
+  }
 }

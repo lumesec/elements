@@ -27,6 +27,8 @@ export interface HfPricingProps extends Omit<LumesecElementProps<HfPricingElemen
 /**
  * Pricing · `<hf-pricing>` · LumeSec Elements, Pixel HD.
  * Pricing card with a monthly and yearly toggle; the price rolls to the new number while a bright edge wipes through the dot grid behind it.
+ *
+ * Demo data: The `−20%` badge on Yearly is fixed text, not computed; plan, prices, currency and features can be set. It cannot show your own data yet; use it as a template.
  * @see https://elements.lumesec.ai/components/pixel-hd/pricing
  */
 export function HfPricing({ plan, monthly, yearly, period, currency, features, onChange, ...props }: HfPricingProps) {

@@ -22,5 +22,9 @@
     "The board has 18 tiles. Messages are upper-cased, padded or cut to 18 characters, and any character outside A to Z, 0 to 9 and `. : - / · % + >` shows as a blank tile.",
     "The board advances every 5.6 seconds while it is on screen. Characters are drawn in the monospace font, digits in the accent colour.",
     "The canvas height is set from its width so the tiles keep their proportions."
-  ]
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass your messages in `messages` or call `show()`. Without them the board cycles demo messages."
+  }
 }
