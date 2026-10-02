@@ -90,9 +90,9 @@ export async function getStats(days: Range) {
   const notes = await db
     .select({ path: feedback.path, helpful: feedback.helpful, note: feedback.note, at: feedback.createdAt })
     .from(feedback)
-    .where(and(isNotNull(feedback.note), gte(feedback.createdAt, since)))
+    .where(gte(feedback.createdAt, since))
     .orderBy(desc(feedback.createdAt))
-    .limit(8);
+    .limit(25);
 
   const [users] = await db.select({ n: count() }).from(user);
   const [newUsers] = await db.select({ n: count() }).from(user).where(gte(user.createdAt, since));

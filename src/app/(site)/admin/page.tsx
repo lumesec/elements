@@ -153,7 +153,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                   <Link href={n.path} className="truncate font-mono text-[12px] text-muted-foreground hover:text-foreground">
                     {n.path}
                   </Link>
-                  <p className="text-[13.5px]">{n.note}</p>
+                  <p className={cn("text-[13.5px]", !n.note && "text-muted-foreground")}>{n.note ?? "No note"}</p>
                   <span className="font-mono text-[11px] text-muted-foreground">
                     {n.helpful ? "Helpful" : "Not helpful"} · {n.at.slice(0, 10)}
                   </span>
@@ -161,7 +161,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
               ))}
             </ul>
           ) : (
-            <p className="py-6 text-center font-mono text-[12px] text-muted-foreground">No written feedback in this range.</p>
+            <p className="py-6 text-center font-mono text-[12px] text-muted-foreground">No page feedback in this range.</p>
           )}
         </Panel>
       </section>

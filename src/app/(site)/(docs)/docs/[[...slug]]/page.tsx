@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { Feedback } from "@/components/docs/feedback";
 import { PageActions } from "@/components/docs/page-actions";
 import { PageHeader, PrevNext } from "@/components/docs/page-parts";
 import { DocsRail } from "@/components/docs/rail";
@@ -67,6 +68,8 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
           <div className="prose mt-8">
             <MDX components={getMDXComponents()} />
           </div>
+          {/* the rail holds the feedback on wide screens */}
+          <Feedback path={page.url} className="mt-12 border-t border-border pt-6 xl:hidden" />
           <PrevNext prev={prev ? { title: prev.title, href: prev.href, meta: prev.group } : null} next={next ? { title: next.title, href: next.href, meta: next.group } : null} />
         </div>
       </article>
