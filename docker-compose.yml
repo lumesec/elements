@@ -1,0 +1,26 @@
+# Coolify (Docker Compose build pack). Caddy proxies elements.lumesec.ai straight to port 7011 on the
+# Coolify host, so leave the service's domain empty in Coolify (no Traefik route) and set the variables
+# below under Environment Variables. Variables marked :? are required; the deploy stops when one is missing.
+#
+# Docker publishes ports past ufw. Bind to the address Caddy connects to (BIND_ADDRESS) or restrict 7011
+# in the DOCKER-USER chain, so clients cannot bypass Caddy and send their own X-Forwarded-For.
+services:
+  elements:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://elements.lumesec.ai}
+    restart: unless-stopped
+    ports:
+      - "${BIND_ADDRESS:-0.0.0.0}:${HOST_PORT:-7011}:3000"
+    environment:
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://elements.lumesec.ai}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-https://elements.lumesec.ai}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?}
+      DATABASE_URL: ${DATABASE_URL:?}
+      DATABASE_POOL_MAX: ${DATABASE_POOL_MAX:-10}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:?}
+      EMAIL_FROM: ${EMAIL_FROM:?}
+      # proxies in front of the app outside the private ranges (Caddy, if it has a public address)
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}

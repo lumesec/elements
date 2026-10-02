@@ -192,11 +192,31 @@ shell environment, not from `.env.local`.
 
 ### Deployment
 
-Vercel or any Node host:
+The `Dockerfile` builds a Next.js standalone server; `docker-compose.yml` runs it, for example with Coolify's
+Docker Compose build pack, and publishes it on host port 7011 (`HOST_PORT`) for a reverse proxy such as Caddy:
 
-- Build command `pnpm build` (catalog, registry and CDN modules, then Next.js).
-- Set `NEXT_PUBLIC_SITE_URL`, `DATABASE_URL` (Postgres), `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`,
-  `ADMIN_EMAILS`, `RESEND_API_KEY` and `EMAIL_FROM`. Migrations in `drizzle/` run on first database access.
+```
+elements.lumesec.ai {
+	encode zstd gzip
+	reverse_proxy <coolify-host>:7011
+}
+```
+
+- Only the proxy may reach the published port: Docker bypasses ufw, so bind it to the proxy-facing address
+  (`BIND_ADDRESS`) or filter it in the `DOCKER-USER` chain. Otherwise clients can skip the proxy and forge
+  `X-Forwarded-For`.
+
+- `NEXT_PUBLIC_SITE_URL` is compiled into the bundles and the registry, so it is a build argument as well as a
+  runtime variable.
+- Set `DATABASE_URL` (Postgres, `?sslmode=require` across hosts), `BETTER_AUTH_SECRET`
+  (`openssl rand -base64 32`), `BETTER_AUTH_URL`, `ADMIN_EMAILS`, `RESEND_API_KEY` and `EMAIL_FROM`. Production
+  refuses to start without a database and refuses to send sign-in links without Resend.
+- Create the database as UTF8 from `template0`, owned by the application role, which needs `CREATE` on
+  schema `public`. Migrations in `drizzle/` run on the first database access; the container healthcheck
+  (`/api/health`) makes that happen right after start.
+- Rate limits use the client address from `X-Forwarded-For`, skipping proxies in private ranges. Every proxy
+  in front of the app must pass the header on (Caddy does by default; Traefik needs
+  `forwardedHeaders.trustedIPs`); list proxies outside the private ranges in `TRUSTED_PROXIES`.
 
 ## Quality gates
 

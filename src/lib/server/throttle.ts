@@ -39,5 +39,34 @@ export function claimEmailSlot(address: string) {
   return true;
 }
 
+type Window = { start: number; count: number; ms: number };
+
+const w = globalThis as unknown as { __elementsRateLimit?: Map<string, Window> };
+
+function windows() {
+  w.__elementsRateLimit ??= new Map();
+  return w.__elementsRateLimit;
+}
+
+/**
+ * Counts one request against `key` (a bucket name plus the client address) and returns false
+ * once `max` requests arrived within `ms`. Fixed windows, in memory and per process.
+ */
+export function withinLimit(key: string, max: number, ms: number) {
+  const now = Date.now();
+  const map = windows();
+  if (map.size > 5000) {
+    for (const [k, v] of map) if (now - v.start >= v.ms) map.delete(k);
+  }
+  const current = map.get(key);
+  if (!current || now - current.start >= current.ms) {
+    map.set(key, { start: now, count: 1, ms });
+    return true;
+  }
+  if (current.count >= max) return false;
+  current.count += 1;
+  return true;
+}
+
 /** Message shown when an address hits the throttle. Does not reveal whether an account exists. */
 export const THROTTLE_MESSAGE = `An email went to this address less than ${RESEND_SECONDS} seconds ago. Wait a moment, then try again.`;

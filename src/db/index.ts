@@ -51,9 +51,12 @@ async function connect(): Promise<Database> {
   if (process.env.DATABASE_URL) {
     const { default: postgres } = await import("postgres");
     const { drizzle } = await import("drizzle-orm/postgres-js");
-    const client = postgres(process.env.DATABASE_URL, { max: 5, prepare: false });
+    const max = Number(process.env.DATABASE_POOL_MAX) || 5;
+    const client = postgres(process.env.DATABASE_URL, { max, prepare: false });
     db = drizzle(client, { schema }) as unknown as Database;
   } else {
+    // a database inside the container would be wiped on every deploy
+    if (process.env.NODE_ENV === "production") throw new Error("DATABASE_URL is not set. Production needs a Postgres connection string.");
     const { PGlite } = await import("@electric-sql/pglite");
     const { drizzle } = await import("drizzle-orm/pglite");
     const client = new PGlite(join(process.cwd(), ".data/pglite"));

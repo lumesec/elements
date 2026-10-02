@@ -12,6 +12,7 @@ import { getDb, schema } from "@/db";
 import { LINK_MINUTES } from "@/lib/account-fields";
 import { type EmailMessage, sendEmail } from "@/lib/email";
 import { companySchema, nameSchema } from "@/lib/server/account-schema";
+import { ipAddressOptions } from "@/lib/server/client-ip";
 import { activationEmail, noAccountEmail, signInEmail } from "@/lib/server/auth-emails";
 import { claimEmailSlot, THROTTLE_MESSAGE } from "@/lib/server/throttle";
 
@@ -68,9 +69,15 @@ async function create() {
       },
     },
     session: { expiresIn: 60 * 60 * 24 * 30, updateAge: 60 * 60 * 24, cookieCache: { enabled: true, maxAge: 300 } },
-    // no IP addresses in the session table
-    advanced: { cookiePrefix: "elements", ipAddress: { disableIpTracking: true } },
+    // the client address drives rate limiting; the session hook below keeps it out of the database
+    advanced: { cookiePrefix: "elements", ipAddress: ipAddressOptions },
     databaseHooks: {
+      session: {
+        create: {
+          // no IP addresses in the session table
+          before: async (s) => ({ data: { ...s, ipAddress: null } }),
+        },
+      },
       user: {
         create: {
           // the allow-list in ADMIN_EMAILS decides who sees /admin

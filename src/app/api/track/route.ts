@@ -1,8 +1,13 @@
 import { after } from "next/server";
 
+import { clientIp } from "@/lib/server/client-ip";
 import { recordEvent } from "@/lib/server/events";
+import { withinLimit } from "@/lib/server/throttle";
 
 export async function POST(req: Request) {
+  const ip = clientIp(req.headers);
+  // dropped quietly: the client never retries an event
+  if (ip && !withinLimit(`track:${ip}`, 300, 10 * 60 * 1000)) return new Response(null, { status: 204 });
   const text = await req.text();
   if (text.length > 4000) return new Response(null, { status: 413 });
   let body: { type?: string; item?: unknown; path?: unknown; ref?: unknown; meta?: unknown };

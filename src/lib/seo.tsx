@@ -7,7 +7,7 @@ type Json = Record<string, unknown>;
 /** Serialises JSON-LD safely into a script tag. */
 export function JsonLd({ data }: { data: Json | Json[] }) {
   const graph = Array.isArray(data) ? { "@context": "https://schema.org", "@graph": data } : { "@context": "https://schema.org", ...data };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\u003c") }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\\u003c") }} />;
 }
 
 export const organizationJsonLd = (): Json => ({

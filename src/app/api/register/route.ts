@@ -4,13 +4,17 @@ import { headers } from "next/headers";
 import { RESEND_SECONDS } from "@/lib/account-fields";
 import { getAuth } from "@/lib/auth";
 import { registrationSchema } from "@/lib/server/account-schema";
-import { secondsUntilNextEmail, THROTTLE_MESSAGE } from "@/lib/server/throttle";
+import { clientIp } from "@/lib/server/client-ip";
+import { secondsUntilNextEmail, THROTTLE_MESSAGE, withinLimit } from "@/lib/server/throttle";
 
 /** Where the link in the email leads after it signs the user in. */
 const WELCOME_URL = "/account?welcome=1";
 const RETURNING_URL = "/account";
 /** Where an expired or used link leads; the sign-in page explains the `error` it receives. */
 const ERROR_URL = "/sign-in";
+/** Registrations per client address, so the form cannot be used to mail many addresses. */
+const IP_MAX = 5;
+const IP_WINDOW_MS = 10 * 60 * 1000;
 
 function json(body: unknown, status: number, init?: HeadersInit) {
   return Response.json(body, { status, headers: init });
@@ -37,6 +41,11 @@ export async function POST(request: Request) {
   // Browsers always send Origin on POST; refuse cross-site form posts.
   const origin = request.headers.get("origin");
   if (origin && !ctx.isTrustedOrigin(origin)) return json({ error: "This origin is not allowed." }, 403);
+
+  // without a resolvable address every such request shares one bucket
+  if (!withinLimit(`register:${clientIp(request.headers) ?? "unknown"}`, IP_MAX, IP_WINDOW_MS)) {
+    return json({ error: "Too many registrations from this network. Try again in a few minutes." }, 429, { "Retry-After": String(IP_WINDOW_MS / 1000) });
+  }
 
   let body: unknown;
   try {

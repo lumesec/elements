@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 
 import { LegalPage } from "@/components/site/legal-page";
+import { site } from "@/config/site";
+import { ogImage } from "@/lib/seo";
+
+const description = "What LumeSec Elements stores: anonymous, cookieless statistics, and for account holders their email address, name, optional company and session.";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "What LumeSec Elements stores: anonymous, cookieless statistics, and for account holders their email address, name, optional company and session.",
+  description,
   alternates: { canonical: "/privacy" },
+  openGraph: { type: "website", siteName: site.name, locale: "en_US", title: "Privacy", description, url: "/privacy", images: ogImage("/", site.title) },
+  twitter: { card: "summary_large_image", title: "Privacy", description, images: ogImage("/", site.title) },
 };
 
 export default function PrivacyPage() {
