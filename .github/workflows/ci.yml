@@ -22,7 +22,7 @@ jobs:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - name: Check out
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       # pnpm version comes from "packageManager" in package.json
       - name: Set up pnpm
