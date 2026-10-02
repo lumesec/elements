@@ -1,0 +1,31 @@
+{
+  "summary": "Speed test that measures latency, then download and upload against a test server, and keeps the three latest results for comparison.",
+  "attributes": [],
+  "events": [
+    {
+      "name": "result",
+      "detail": "{ ping: number, down: number, up: number }",
+      "description": "Fires when a run finishes. `ping` is in ms; `down` and `up` are in Mb/s."
+    }
+  ],
+  "methods": [
+    {
+      "signature": "run()",
+      "description": "Runs a test and returns a promise that resolves when it finishes. Same as Run test. Calling it during a run starts a second, overlapping run."
+    }
+  ],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "Run test is a native button, disabled while a test runs.",
+    "The phase line (Measuring latency, Testing download, Testing upload, Done) is `aria-live=\"polite\"`.",
+    "The large figure changes many times per second during a run and is not a live region.",
+    "The traffic lane canvas is `aria-hidden`."
+  ],
+  "motion": "Traffic pixels are not drawn and each measurement step waits 20 ms, so a run takes about 1.4 s instead of about 6 s.",
+  "slots": [],
+  "notes": [
+    "Results are simulated against a fixed Vienna test server (about 7 to 9 ms ping, 930 to 950 Mb/s down, 905 to 925 Mb/s up); nothing is measured over the network. Two earlier results are shown on load.",
+    "The React wrapper's `ref` is typed as the element class, so its methods can be called once the element is connected."
+  ]
+}

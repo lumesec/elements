@@ -1,0 +1,45 @@
+{
+  "summary": "Map of all 256 addresses in a /24 where lease renewals flash live; select or search an address to reserve, release or make it static.",
+  "attributes": [],
+  "events": [
+    {
+      "name": "change",
+      "detail": "{ address: string, state: \"free\" | \"res\" | \"static\" }",
+      "description": "Fires after an action on the selected address. `state` is the new state: `res` (reserved), `free` or `static`."
+    }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [
+    {
+      "keys": "ArrowLeft / ArrowRight",
+      "action": "On the map: select the previous or next address."
+    },
+    {
+      "keys": "ArrowUp / ArrowDown",
+      "action": "On the map: move one row (16 addresses)."
+    },
+    {
+      "keys": "Home / End",
+      "action": "On the map: jump to .0 or .255."
+    },
+    {
+      "keys": "Enter",
+      "action": "In the search field: select the matching address or the first host whose name contains the text."
+    }
+  ],
+  "accessibility": [
+    "The map is one focusable `role=\"application\"` element labelled \"Address map. Arrow keys move between addresses.\"; individual cells are not focusable.",
+    "The detail panel is `aria-live=\"polite\"` and reads out the selected address, its state and host.",
+    "The network switcher is a `role=\"group\"` labelled Network with `aria-pressed` buttons. The search field has an `aria-label`.",
+    "The renewal log is `aria-hidden`. When a search finds nothing, a visually hidden polite live region announces it."
+  ],
+  "motion": "Colour transitions are removed; the 380 ms renewal flash on an address still shows.",
+  "slots": [],
+  "notes": [
+    "Shows three built-in pools: Staff (10.0.10.0/24, with an address conflict at .47), AIOP (10.0.20.0/24, static addresses only) and IoT (10.0.50.0/24). No attribute selects the pool; a random lease renews every 900 ms while the element is on screen.",
+    "Actions depend on the state: Reserve for free addresses; Make static or Release lease for leases; Remove reservation; Release for static addresses; Clear conflict.",
+    "Search by address uses only the last octet.",
+    "Uses a container query: below 520px the map and the side panel stack."
+  ]
+}

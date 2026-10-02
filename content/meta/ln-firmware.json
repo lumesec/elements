@@ -1,0 +1,32 @@
+{
+  "summary": "Staged firmware rollout: one canary, then two waves, each waiting for healthy telemetry before the next; Pause holds between steps.",
+  "attributes": [],
+  "events": [
+    {
+      "name": "rollout",
+      "detail": "{ state: \"started\" | \"done\", version: string }",
+      "description": "Fires when the rollout starts and when every device runs the target version (`\"7.2.0\"`)."
+    }
+  ],
+  "methods": [
+    {
+      "signature": "run()",
+      "description": "Starts the rollout and returns a promise that resolves when it finishes. Same as Start rollout; ignored while a rollout runs."
+    }
+  ],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "Start rollout and Pause are native buttons. Pause changes its label to Resume and has no `aria-pressed`.",
+    "Progress messages are written to an `aria-live=\"polite\"` line.",
+    "Each device's state (Waiting, Downloading with a percentage, Rebooting, Up to date) is text; the lane canvas is `aria-hidden`."
+  ],
+  "motion": "Traffic pixels are not drawn and each wait is cut to about 60 ms, so the rollout takes about 4 s instead of about 14 s.",
+  "slots": [],
+  "notes": [
+    "Shows six built-in devices in three rings (Canary, Wave 1, Wave 2) moving to 7.2.0. No attribute selects devices or version; the rollout is simulated.",
+    "After a rollout finishes, Start rollout is enabled again; another run repeats the rollout for every ring.",
+    "Uses a container query: below 460px the version column hides.",
+    "The React wrapper's `ref` is typed as the element (`LnFirmwareElement`), so `run()` can be called on it once the element is connected."
+  ]
+}

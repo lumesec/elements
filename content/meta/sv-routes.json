@@ -1,0 +1,26 @@
+{
+  "summary": "Reverse-proxy routes in priority order, reordered by drag or Alt and arrow keys. A route that a broader one above always catches is shadowed.",
+  "attributes": [],
+  "events": [
+    { "name": "reorder", "detail": "{ route: string, position: number }", "description": "Fires when a route moves. `route` is host plus path, `position` the new 1-based position." },
+    { "name": "change", "detail": "{ action: 'add-route', host: string }", "description": "Fires when a route is added. `host` includes the path when it is not `/`." }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [
+    { "keys": "Alt + ArrowUp / Alt + ArrowDown", "action": "On a drag handle: move the route up or down one position. Focus follows the handle." }
+  ],
+  "accessibility": [
+    "Routes are a `role=\"list\"`. Each drag handle is a button whose `aria-label` names the route and the Alt and arrow keys.",
+    "A polite live region announces the new position after a move.",
+    "On an invalid new route the field gets `aria-invalid=\"true\"` and focus, and the message is in an assertive live region."
+  ],
+  "motion": "No animation; with reduced motion only the shared button transitions are switched off.",
+  "slots": [],
+  "notes": [
+    "Built-in demo data: the six routes from `INFRA`, with api.lumesec.local/v1/infer placed below its catch-all so it starts shadowed. No attribute selects a record.",
+    "A route is shadowed when an earlier route has the same host and a shorter path that is a prefix of its path.",
+    "A new route needs a host like `docs.lumesec.local`, a path that starts with `/`, and a host and path that are not taken. It starts as Planned with TLS and points at one upstream: AIOP API, Admin UI, Identity, Grafana, Object store or Prometheus.",
+    "Container query: compact rows and a two-column form under 480 px."
+  ]
+}

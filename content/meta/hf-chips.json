@@ -1,0 +1,34 @@
+{
+  "summary": "Multi-select filter chips: selecting floods a chip with dots from the click point and draws a check. Submits one value per chip.",
+  "attributes": [
+    { "name": "options", "type": "string", "default": "TypeScript:128,Python:96,Rust:41,Go:37,SQL:22,Shell:18,Swift:9", "description": "Comma-separated chips as `Label:count`. The count is optional and shown after the label. Read once on connect." },
+    { "name": "value", "type": "string", "default": "TypeScript,Rust", "description": "Comma-separated labels of the selected chips, matched exactly. Observed: a change updates the selection. Reflects the current selection." },
+    { "name": "label", "type": "string", "default": "Languages", "description": "Heading text. Read once on connect." },
+    { "name": "name", "type": "string", "description": "Form field name used when the element is inside a form." }
+  ],
+  "events": [
+    { "name": "change", "detail": "{ value: string[] }", "description": "Fires when the user toggles a chip or presses Clear. `value` lists the selected labels in option order." }
+  ],
+  "methods": [],
+  "properties": [
+    { "name": "value", "type": "string[]", "readonly": false, "description": "Selected labels. Setting accepts an array or a comma-separated string and writes the `value` attribute." },
+    { "name": "options", "type": "{ label: string; count?: string }[]", "readonly": true, "description": "The parsed `options`." },
+    { "name": "form", "type": "HTMLFormElement | null", "readonly": true, "description": "The owning form, from `ElementInternals`." },
+    { "name": "name", "type": "string | null", "readonly": true, "description": "The `name` attribute. There is no setter; set the attribute instead." }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "Each chip is a native `<button>` with `aria-pressed` reflecting its state, inside a `role=\"group\"` container that has no label.",
+    "The Clear button shows the selected count and is disabled when nothing is selected.",
+    "The fill and check are drawn on an `aria-hidden` canvas.",
+    "Form-associated through `ElementInternals`."
+  ],
+  "motion": "With reduced motion, a chip fills and draws its check at once instead of flooding from the click point; the hover tint still eases.",
+  "form": "With `name`, submits one entry per selected chip under that name; without a name the internal value is the comma-joined labels. There is no validation, and form reset and `disabled` are not handled.",
+  "slots": [],
+  "notes": [
+    "Setting `value` through the attribute or the property does not fire `change`.",
+    "Omitting `value` selects TypeScript and Rust; `value=\"\"` starts with nothing selected.",
+    "Chips wrap to the host's width."
+  ]
+}

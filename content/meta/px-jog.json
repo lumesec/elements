@@ -1,0 +1,24 @@
+{
+  "summary": "Pixel jog wheel that keeps spinning with inertia after release, driving a running timecode and a filmstrip that scrubs underneath.",
+  "attributes": [],
+  "events": [],
+  "methods": [],
+  "properties": [],
+  "keyboard": [
+    { "keys": "ArrowRight / ArrowUp", "action": "Step forward one frame." },
+    { "keys": "ArrowLeft / ArrowDown", "action": "Step back one frame." },
+    { "keys": "Shift + Arrow keys", "action": "Step 24 frames (one second)." }
+  ],
+  "accessibility": [
+    "The canvas is focusable with `role=\"slider\"` and `aria-label=\"Jog wheel. Arrow keys step one frame, Shift steps one second.\"`.",
+    "`aria-valuetext` carries the current timecode; `aria-valuenow`, `aria-valuemin` and `aria-valuemax` are not set.",
+    "The speed label (\"Paused\", \"Scrub 1.2×\", \"Rewind 2.0×\") is an `aria-live=\"polite\"` region."
+  ],
+  "motion": "With reduced motion, the wheel stops as soon as it is released instead of coasting, and fast spins leave no ghosted teeth.",
+  "slots": [],
+  "notes": [
+    "The filmstrip is generated demo footage: two minutes at 24 fps (2,880 frames), 48 frames per wheel revolution, starting at frame 60. The wheel bounces softly off either end.",
+    "The timecode reads `00:MM:SS:FF`. The component fires no events.",
+    "The canvas is 268px tall."
+  ]
+}

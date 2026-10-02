@@ -1,0 +1,25 @@
+{
+  "summary": "Move demo services between three hosts by drag or keyboard and watch the CPU estimates. A port clash asks for another port first.",
+  "attributes": [],
+  "events": [
+    { "name": "change", "detail": "{ action: 'move-service', service: string, from: string, to: string, port: number }", "description": "Fires when a service moves. `service` is the display name, `from` and `to` are host ids, `port` is the port it uses on the new host." }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [
+    { "keys": "Enter / Space", "action": "On a service: pick it up or put it down." },
+    { "keys": "ArrowLeft / ArrowRight", "action": "While a service is picked up: move it to the neighbouring host." }
+  ],
+  "accessibility": [
+    "Services are focusable `role=\"button\"` chips labelled with name, host and port. The picked-up chip has `aria-grabbed=\"true\"`.",
+    "A polite live region reports each move and each port clash; a clash message contains a button that moves the service under the suggested port."
+  ],
+  "motion": "The chip pop-in after a move and the column highlight transitions are switched off.",
+  "slots": [],
+  "notes": [
+    "Built-in demo data: AIOP API (two instances), Admin UI, Job worker and Inference on app-01, app-02 and gpu-01, from `INFRA` with exporters left out. No attribute selects a record.",
+    "Host CPU is an estimate: a base load plus 14% per API, 4% per web app, 9% per worker, 38% for inference and 5% otherwise. The bar turns amber above 70% and red above 85%.",
+    "A clash means another service on the target host already uses the port, or the port is the target's node exporter port 9100.",
+    "Container query: the host columns stack under 470 px."
+  ]
+}

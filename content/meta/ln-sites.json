@@ -1,0 +1,25 @@
+{
+  "summary": "Every site around headquarters; each link shows health as solid, dashed or red, and selecting a site shows its rates and state.",
+  "attributes": [],
+  "events": [
+    {
+      "name": "open",
+      "detail": "{ site: string }",
+      "description": "Fires when Open site is pressed for the selected site. Selecting a site does not fire it."
+    }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "Sites are buttons with `aria-pressed` and an `aria-label` with name, status, device count and client count.",
+    "The detail line is `aria-live=\"polite\"` and refreshes every 1.1 s; the Open site button inside it is re-rendered on each refresh and keeps keyboard focus.",
+    "The link canvas is `aria-hidden`; each site's status is also text."
+  ],
+  "motion": "Traffic pixels on the site links are not drawn; the line styles still show health.",
+  "slots": [],
+  "notes": [
+    "Shows four built-in sites around Innsbruck HQ: Frankfurt DC, Vienna Office, Zurich Partner (unreachable) and Munich Lab (degraded). No attribute selects other sites; rates and latency are simulated every 1.1 s while the element is on screen.",
+    "Uses a container query: below 480px the sites sit in two columns above and below headquarters."
+  ]
+}

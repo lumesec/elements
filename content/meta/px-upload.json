@@ -1,0 +1,33 @@
+{
+  "summary": "Upload drop zone where the file icon dissolves pixel by pixel into the progress bar, which regroups into a check; oversized files shake red.",
+  "attributes": [
+    { "name": "limit-mb", "type": "number", "default": "30", "description": "Size limit in megabytes (1 MB = 1,000,000 bytes). Read each time a file is started." }
+  ],
+  "events": [
+    { "name": "error", "detail": "{ name: string, size: number }", "description": "Fires when a file is over the limit. `size` is in bytes." },
+    { "name": "uploaded", "detail": "{ name: string, size: number }", "description": "Fires when the simulated upload completes. `size` is in bytes." }
+  ],
+  "methods": [
+    { "signature": "start(name: string, size: number)", "description": "Runs the upload animation for a file of `size` bytes. Ignored unless the component is idle." },
+    { "signature": "reset()", "description": "Returns to the idle drop zone." }
+  ],
+  "properties": [
+    { "name": "limit", "type": "number", "readonly": true, "description": "The size limit in bytes, from `limit-mb`." }
+  ],
+  "keyboard": [
+    { "keys": "Enter / Space (on the drop zone)", "action": "Open the file picker while idle." }
+  ],
+  "accessibility": [
+    "The drop zone is focusable with `role=\"button\"` and `aria-label=\"Upload a file: click or drop\"`.",
+    "The status line (\"Uploading …\", \"Uploaded\", \"Over the 30 MB limit\") is an `aria-live=\"polite\"` region.",
+    "\"Use a sample file\" and \"Try a 48 MB file\" are native buttons."
+  ],
+  "motion": "With reduced motion, the icon does not bob, the border does not march, an error does not shake and pixels jump to the bar and the check instead of arcing.",
+  "slots": [],
+  "notes": [
+    "Nothing is sent over the network. A chosen or dropped file is used only for its name and size, and progress is simulated over 1.6 to 3.4 seconds depending on size.",
+    "The two demo buttons start a 2.4 MB sample and a 48.2 MB file that exceeds the default limit. Only the first file of a drop is used.",
+    "The host carries `data-state=\"uploading\"`, `\"error\"` or `\"done\"`, and returns to idle 2.6 seconds after an error and 2.8 seconds after success.",
+    "The drop zone is 178px tall."
+  ]
+}

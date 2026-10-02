@@ -1,0 +1,36 @@
+{
+  "summary": "Ordered firewall rules with live hit counters; the first match wins, and rows reorder by dragging or with Alt and the arrow keys.",
+  "attributes": [],
+  "events": [
+    {
+      "name": "change",
+      "detail": "{ rule: string, enabled: boolean }",
+      "description": "Fires when a rule's switch is toggled. `rule` is the rule name."
+    },
+    {
+      "name": "reorder",
+      "detail": "{ rule: string, position: number }",
+      "description": "Fires after a rule moves, by drag or keyboard. `position` is its new 1-based position."
+    }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [
+    {
+      "keys": "Alt + ArrowUp / Alt + ArrowDown",
+      "action": "On a rule's drag handle: move the rule one position up or down. Focus stays on the handle."
+    }
+  ],
+  "accessibility": [
+    "Each drag handle is a button labelled \"Move rule N\". Each enable control is a `role=\"switch\"` with `aria-checked` and an `aria-label` such as \"Enable Guest Wi-Fi to internal\".",
+    "Moves are announced in a polite live region (\"… moved to position N\").",
+    "After the list re-renders, focus returns to the toggled switch or the moved handle."
+  ],
+  "motion": "CSS transitions are removed, including the row shift while dragging; hit counters still update every 700 ms.",
+  "slots": [],
+  "notes": [
+    "Shows six built-in demo rules. No attribute selects other rules; hit counters are simulated and only count while a rule is enabled.",
+    "Order and state are display only; the element does not evaluate traffic against the rules.",
+    "Uses a container query: below 470px the position numbers and hit counters hide."
+  ]
+}

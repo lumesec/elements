@@ -1,0 +1,53 @@
+---
+title: "Containers"
+description: "Containers on the demo container host with images, port mappings and start/stop switches. New host ports are checked for clashes."
+tag: sv-containers
+updated: "2026-10-01"
+---
+
+<ComponentPreview tag="sv-containers" />
+
+## Installation
+
+<Install tag="sv-containers" />
+
+## Usage
+
+<Usage tag="sv-containers" />
+
+## Behaviour
+
+Containers on a container host with their images and port mappings. A new mapping is checked against every host port already taken.
+
+## API reference
+
+### Events
+
+Events bubble and cross the shadow boundary unless the description says otherwise.
+
+| Event | React prop | Detail | Description |
+| --- | --- | --- | --- |
+| `change` | `onChange` | `{ action: 'start-container' \| 'stop-container', container: string } \| { action: 'map-port', container: string, port: number }` | Fires when a container is switched on or off, or when a port mapping is added. `port` is the host port. |
+
+## Accessibility
+
+- Containers are a `role="list"`. Each start/stop control is a `role="switch"` with `aria-checked` and a label such as Stop redis.
+- Every form field has a visible label. On a validation error the field gets `aria-invalid="true"` and focus, and the message is in an assertive live region.
+- Reduced motion: no animation of its own; with reduced motion the switch transition is off. CPU values still update every 1.5 s.
+
+## Theming
+
+The element reads your shadcn theme tokens through its shadow root, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+This component reads `--border`, `--muted` and `--muted-foreground`.
+
+To restyle only LumeSec elements, set the matching `--ui-*` overrides: `--ui-border`, `--ui-mono`, `--ui-muted` and `--ui-raised`.
+
+## Notes
+
+- Built-in demo data: four containers on cache-01 (redis, redis-sentinel, redis-exporter and a stopped redis-insight). No attribute selects a record.
+- The host port must be 1 to 65535 and not mapped by another container in the list; the error offers the next free port. The container port must be 1 to 65535.
+- Mappings and switches change only the element's own copy of the data. CPU is simulated.
+- Container query: compact rows and a two-column form under 470 px.
+
+<RelatedComponents tag="sv-containers" />

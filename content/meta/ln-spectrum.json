@@ -1,0 +1,27 @@
+{
+  "summary": "Channel scan per band showing each network by width and signal; one button moves your network to the channel with the least overlap.",
+  "attributes": [],
+  "events": [
+    {
+      "name": "channel",
+      "detail": "{ band: \"2.4\" | \"5\" | \"6\", channel: number }",
+      "description": "Fires after the network has moved to a cleaner channel. Not fired when the current channel is already the cleanest."
+    }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "The plot has `role=\"img\"` and an `aria-label` that names the band, the number of networks and the current channel; the SVG inside is `aria-hidden`.",
+    "Network names and details appear in a tooltip on pointer hover only.",
+    "The band control is a `role=\"group\"` labelled Band with `aria-pressed` buttons. The result line is `aria-live=\"polite\"`.",
+    "Find a cleaner channel is a native button, disabled while the move runs."
+  ],
+  "motion": "The move to a cleaner channel is instant instead of taking 0.9 s; neighbour shapes still shift by up to 1 px every 1.2 s.",
+  "slots": [],
+  "notes": [
+    "Shows built-in scan data for 2.4, 5 and 6 GHz; your network is LumeSec Staff. No attribute selects other data; 5 GHz is selected on load.",
+    "Candidates are channels 1, 6 and 11 on 2.4 GHz and fixed lists on 5 and 6 GHz. Overlap is weighted by each neighbour's signal strength. Switching band resets the network to its default channel.",
+    "The plot is 190 px tall and redraws when the element is resized."
+  ]
+}

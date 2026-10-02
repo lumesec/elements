@@ -1,0 +1,25 @@
+{
+  "summary": "Card for one demo host with kind, address, live CPU and memory, and each service with its ports and request rate.",
+  "attributes": [
+    { "name": "host", "type": "string", "default": "db-01", "description": "Host id from the demo inventory: `edge-01`, `app-01`, `app-02`, `auth-01`, `mon-01`, `db-01`, `cache-01`, `gpu-01` or `store-01`. Unknown ids fall back to `db-01`. Read once on first connect." }
+  ],
+  "events": [
+    { "name": "restart", "detail": "{ host: string }", "description": "Fires when a restart finishes, with the host id." }
+  ],
+  "methods": [
+    { "signature": "restart()", "description": "Simulates a restart: meters and rates show a dash for 2.4 s, then the host reports back and `restart` fires." }
+  ],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "Services are a `role=\"list\"` of `role=\"listitem\"` rows.",
+    "A polite live region announces the restart and when the host is back.",
+    "The Restart host button is disabled while the restart runs."
+  ],
+  "motion": "The restart finishes after 50 ms instead of 2.4 s, and the meter bars change without a width transition.",
+  "slots": [],
+  "notes": [
+    "Reads the shared demo infrastructure `INFRA`; `host=\"db-01\"` selects the record.",
+    "CPU, memory and request rates are simulated and drift every 1.2 s. A service's rate is the sum of its inbound demo edges; services without any show idle."
+  ]
+}

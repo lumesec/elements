@@ -1,0 +1,27 @@
+{
+  "summary": "Live network event log with severity filters; Pause holds the list, and selecting an event shows its ID, device and time.",
+  "attributes": [],
+  "events": [
+    {
+      "name": "event",
+      "detail": "{ sev: \"info\" | \"warn\" | \"sec\", ic: string, m: string, d: string, t: string, id: string, fresh: boolean }",
+      "description": "Fires for each new event, every 2.6 s unless paused. `m` is the message, `d` the device, `t` the time (HH:MM:SS) and `id` the event ID; `ic` and `fresh` are internal."
+    }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "The list has `role=\"log\"` with `aria-live=\"off\"`, so new events are not announced.",
+    "Each event is a button with `aria-expanded` that shows or hides its details.",
+    "The filter is a `role=\"group\"` labelled Filter. Pause is a toggle with `aria-pressed` whose label changes to Resume.",
+    "The list re-renders on every new event; keyboard focus stays on the focused event while it is still among the seven shown."
+  ],
+  "motion": "Colour transitions are removed and new rows appear without sliding in.",
+  "slots": [],
+  "notes": [
+    "Events are picked at random from a built-in pool of 13 demo messages, never the same message twice in a row; no attribute supplies events. The log keeps 40 events and shows the latest 7 that match the filter.",
+    "While paused, no events are generated and `event` does not fire.",
+    "Uses a container query: below 460px the device column hides."
+  ]
+}

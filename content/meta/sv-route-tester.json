@@ -1,0 +1,23 @@
+{
+  "summary": "Enter a URL and follow it through TLS, host and path matching, middleware and upstream choice to the demo service that answers.",
+  "attributes": [],
+  "events": [
+    { "name": "route", "detail": "{ status: number | string, upstream: string | null }", "description": "Fires when the walkthrough ends. `status` is 200, 302 (sign-in redirect), 404 (no route), 400 (invalid URL) or `'TLS'` for a failed handshake; `upstream` is the answering service id or null." }
+  ],
+  "methods": [
+    { "signature": "send()", "description": "Routes the URL currently in the field and plays the steps, as Send does." }
+  ],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "The URL field is labelled Request URL and sits in a form, so Enter sends it.",
+    "The result line is a polite live region: Routing, then the status.",
+    "The step canvas is `aria-hidden`."
+  ],
+  "motion": "Each step resolves in 0.01 s instead of 0.42 s and no particle travels down the pipeline.",
+  "slots": [],
+  "notes": [
+    "Routes against the demo routes in `INFRA`: hosts outside `*.lumesec.local` fail TLS, unknown hosts get 404, the longest matching path wins, routes with SSO required redirect, and the upstream is picked at random from the route's backends.",
+    "The field starts with https://api.lumesec.local/v1/infer; no attribute sets it. Example buttons fill in and send sample URLs, including docs.lumesec.local, which has no route."
+  ]
+}

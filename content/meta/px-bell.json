@@ -1,0 +1,26 @@
+{
+  "summary": "Pixel notification bell that swings with a lagging clapper and pops its badge on new items; clicking it clears the badge in a spray of pixels.",
+  "attributes": [
+    { "name": "count", "type": "number", "default": "2", "description": "Starting unread count. Read once on first connect." }
+  ],
+  "events": [
+    { "name": "notify", "detail": "{ unread: number }", "description": "Fires on each new notification with the new unread count." },
+    { "name": "read", "detail": "{}", "description": "Fires when the bell is clicked while there are unread notifications." }
+  ],
+  "methods": [
+    { "signature": "notify()", "description": "Adds one unread notification, rings the bell and fires `notify`." },
+    { "signature": "clearAll()", "description": "Marks everything as read and fires `read`. Does nothing when the count is already zero." }
+  ],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "The bell is a native button with `aria-label=\"Notifications. Click to mark all as read.\"`; the label does not include the count.",
+    "The \"N unread\" / \"All caught up\" text is an `aria-live=\"polite\"` region.",
+    "\"Notify\" is a native button."
+  ],
+  "motion": "With reduced motion, the bell and clapper do not swing and the clearing sparks are skipped; the sound waves and badge pop still play.",
+  "slots": [],
+  "notes": [
+    "The badge count is drawn in the monospace font and shows `9+` above nine. The bell canvas is a fixed 180 by 116px."
+  ]
+}

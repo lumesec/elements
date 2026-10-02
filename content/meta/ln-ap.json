@@ -1,0 +1,27 @@
+{
+  "summary": "One access point's three radios: clients sit on a ring per band, and each bar splits airtime between this AP and its neighbours.",
+  "attributes": [],
+  "events": [
+    {
+      "name": "band",
+      "detail": "{ band: \"6 GHz\" | \"5 GHz\" | \"2.4 GHz\" }",
+      "description": "Fires when a radio is selected."
+    }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "The access point switcher is a `role=\"group\"` labelled Access point; the radio list is a `role=\"group\"` labelled Radios.",
+    "Each radio is a button with `aria-pressed` and an `aria-label` that gives band, channel, client count and this access point's airtime share.",
+    "Selecting a radio re-renders the radio buttons and returns focus to the pressed one.",
+    "The client ring canvas is `aria-hidden`."
+  ],
+  "motion": "Client traffic pixels are not drawn, the rings are redrawn once after an access point or radio change, and the airtime bars change without transition.",
+  "slots": [],
+  "notes": [
+    "Shows two built-in access points (AP Office, AP Lobby) with channel, width, power and client data. No attribute selects the access point; airtime is simulated and updates every 1.5 s while the element is on screen.",
+    "Switching the access point does not fire an event. 5 GHz is selected on load.",
+    "Uses a container query: below 470px the rings stack above the radio list."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "summary": "Applications ranked by traffic and re-sorted as rates change, with traffic pixels on each bar; select a row for its top sources.",
+  "attributes": [],
+  "events": [
+    {
+      "name": "select",
+      "detail": "{ app: string }",
+      "description": "Fires when a row is clicked. `app` is the application name."
+    }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "Rows are `button` elements with `role=\"listitem\"` inside a `role=\"list\"`. Each has `aria-pressed` and an `aria-label` with the name and current rate.",
+    "The direction control is a `role=\"group\"` labelled Direction (Total, Down, Up) with `aria-pressed` buttons.",
+    "The top-sources panel is `aria-live=\"polite\"` and refreshes every 1.4 s.",
+    "Rows are repositioned visually when the ranking changes; their DOM order stays fixed."
+  ],
+  "motion": "Traffic pixels are not drawn and rows jump to their new position instead of sliding.",
+  "slots": [],
+  "notes": [
+    "Shows eight built-in applications with simulated rates that update every 1.4 s while the element is on screen. No attribute selects other data.",
+    "Uses a container query: below 460px the bar and percentage columns hide."
+  ]
+}

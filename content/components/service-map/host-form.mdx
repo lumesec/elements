@@ -1,0 +1,57 @@
+---
+title: "Register a host"
+description: "Form that registers a host after checking the name is unique and the IPv4 address sits in the chosen network and is not in use."
+tag: sv-host-form
+updated: "2026-10-01"
+---
+
+<ComponentPreview tag="sv-host-form" />
+
+## Installation
+
+<Install tag="sv-host-form" />
+
+## Usage
+
+<Usage tag="sv-host-form" />
+
+## Behaviour
+
+Adds a host to the inventory. The name must be unique, and the address must sit inside the chosen network and not be in use already.
+
+## API reference
+
+### Events
+
+Events bubble and cross the shadow boundary unless the description says otherwise.
+
+| Event | React prop | Detail | Description |
+| --- | --- | --- | --- |
+| `change` | `onChange` | `{ action: 'add-host', host: string, ip: string, kind: 'physical' \| 'vm' \| 'container' }` | Fires when a host passes validation. The element does not store the host elsewhere; handle the event to persist it. |
+
+## Accessibility
+
+- Kind is a `role="radiogroup"` of `role="radio"` buttons with `aria-checked`. Arrow-key movement is not implemented; each option is its own Tab stop.
+- Every input has a visible label.
+- On a validation error the field gets `aria-invalid="true"` and focus, and the message is in an assertive live region.
+- The success message has `role="status"`.
+- Reduced motion: the pixel burst on success is skipped and CSS transitions are switched off.
+
+## Theming
+
+The element reads your shadcn theme tokens through its shadow root, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+This component reads `--lumesec-success` and `--muted-foreground`.
+
+To restyle only LumeSec elements, set the matching `--ui-*` overrides: `--ui-muted` and `--ui-ok`.
+
+## Notes
+
+- Validation: the name has 2 to 30 lowercase letters, digits or dashes, starts with a letter or digit and is not taken; the IPv4 address lies in the selected /24 network, does not end in .0, .1 or .255, and is not used by another host.
+- Names and addresses are checked against the demo inventory `INFRA` plus hosts registered earlier in the same element.
+- Networks: Edge 10.0.10.0/24, Servers 10.0.20.0/24 (default), Data 10.0.30.0/24, Monitoring 10.0.40.0/24. Kind defaults to VM; the Runs on field (hv-01 or hv-02) is hidden for physical hosts.
+- vCPU and memory are neither validated nor included in the event.
+- Not form-associated: the element wraps its own `<form>` and does not submit with a surrounding form.
+- Container query: single column under 420 px.
+
+<RelatedComponents tag="sv-host-form" />

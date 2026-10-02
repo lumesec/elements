@@ -1,0 +1,52 @@
+---
+title: "Listen addresses"
+description: "Listen address of each demo service, switchable between all interfaces, the host address and localhost. Public non-proxy listeners are flagged."
+tag: sv-bindings
+updated: "2026-10-01"
+---
+
+<ComponentPreview tag="sv-bindings" />
+
+## Installation
+
+<Install tag="sv-bindings" />
+
+## Usage
+
+<Usage tag="sv-bindings" />
+
+## Behaviour
+
+Where each service listens: on all interfaces, on the host address or only locally. Public listeners outside the reverse proxy are flagged.
+
+## API reference
+
+### Events
+
+Events bubble and cross the shadow boundary unless the description says otherwise.
+
+| Event | React prop | Detail | Description |
+| --- | --- | --- | --- |
+| `change` | `onChange` | `{ action: 'bind', service: string, port: number, bind: string }` | Fires when a listen address is chosen. `service` is the display name, for example `Redis`; `bind` is `0.0.0.0`, `127.0.0.1` or the host address. |
+
+## Accessibility
+
+- Each row's choice is a `role="group"` labelled Listen address for the service, with `aria-pressed` buttons.
+- Rows are a `role="list"`. The summary counts are a polite live region.
+- Reduced motion: no animation; with reduced motion only the shared button transitions are switched off.
+
+## Theming
+
+The element reads your shadcn theme tokens through its shadow root, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+This component reads `--border`, `--lumesec-success`, `--lumesec-warning` and `--muted-foreground`.
+
+To restyle only LumeSec elements, set the matching `--ui-*` overrides: `--ui-border`, `--ui-muted`, `--ui-ok` and `--ui-warn`.
+
+## Notes
+
+- Built-in demo data: eight services from `INFRA` (Reverse proxy, AIOP API on app-01, Admin UI, Job worker, Identity, PostgreSQL, Redis, Grafana). Redis starts on 0.0.0.0 to show the warning. No attribute selects a record.
+- Public on any service other than the reverse proxy shows a warning that suggests binding to the host address and routing through the proxy.
+- Only the first port of each service is shown. The event carries the service name, not its id.
+
+<RelatedComponents tag="sv-bindings" />

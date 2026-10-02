@@ -1,0 +1,22 @@
+{
+  "summary": "Two hypervisors with their VMs and allocated cores and memory. Live migration shows the memory copy as traffic between the hosts.",
+  "attributes": [],
+  "events": [
+    { "name": "change", "detail": "{ action: 'migrate', vm: string, to: string }", "description": "Fires when a migration finishes. `vm` is the VM's host id, `to` the target hypervisor (`hv-01` or `hv-02`)." }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "VMs are buttons with `aria-pressed` for the selection. The Migrate button is disabled until a VM is selected and while a migration runs.",
+    "A polite live region reports copy progress and the result.",
+    "The traffic canvas is `aria-hidden`."
+  ],
+  "motion": "A migration completes after 50 ms instead of 2.6 s plus 30 ms per GB, and no particles travel between the hypervisors.",
+  "slots": [],
+  "notes": [
+    "Built-in demo data: hv-01 (64 cores, 512 GB) and hv-02 (64 cores, 384 GB) with the VMs edge-01, app-01, mon-01, app-02, auth-01 and cache-01, placed as in `INFRA`. No attribute selects a record.",
+    "Capacity is not checked before a migration. The reported downtime of 38 ms is fixed demo text.",
+    "Container query: under 470 px the hypervisors stack vertically."
+  ]
+}

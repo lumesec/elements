@@ -1,0 +1,41 @@
+{
+  "summary": "Front panel of a 24-port PoE switch with two SFP+ cages and blinking activity LEDs; select a port for its device, speed and PoE draw.",
+  "attributes": [],
+  "events": [
+    {
+      "name": "port",
+      "detail": "{ port: number, enabled: boolean }",
+      "description": "Fires when Disable or Enable is pressed for the selected port. `enabled` is the new state."
+    },
+    {
+      "name": "powercycle",
+      "detail": "{ port: number }",
+      "description": "Fires when Power-cycle is pressed. PoE power is off for 1.8 s. Only ports that draw PoE offer this action."
+    }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [
+    {
+      "keys": "ArrowLeft / ArrowRight",
+      "action": "On a port: move to the port two numbers lower or higher (the neighbouring column) and select it."
+    },
+    {
+      "keys": "ArrowUp / ArrowDown",
+      "action": "On a port: move to the port one number lower or higher (the other row) and select it."
+    }
+  ],
+  "accessibility": [
+    "Ports are buttons inside an element with `role=\"group\"` and `aria-label=\"Switch ports\"`; the selected port has `aria-pressed=\"true\"`.",
+    "Each port's `aria-label` gives its number and connected device with link speed, or \"link down\" or \"empty\".",
+    "The details panel below the face is `aria-live=\"polite\"`.",
+    "After Disable, Enable or Power-cycle the port button is rebuilt and focused, and keeps its arrow-key handling. When PoE power returns 1.8 s after a power cycle, the button is rebuilt again and keeps focus only if it still had it; focus is not taken from elsewhere."
+  ],
+  "motion": "CSS transitions are removed; the activity LEDs keep blinking because a timer drives them.",
+  "slots": [],
+  "notes": [
+    "Shows the built-in Core Switch (SW-24 PoE) demo: 16 ports with a connected device, port 5 with its link down, and a 400 W PoE budget. No attribute selects other data.",
+    "Port 3 is selected on load. Activity LEDs update every 160 ms while the element is on screen.",
+    "The face scrolls horizontally when its container is narrower than the panel."
+  ]
+}

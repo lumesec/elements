@@ -1,0 +1,37 @@
+{
+  "summary": "Networks with VLAN ID, subnet, DHCP range and lease usage; each row opens an inline editor that validates IDs, subnets and ranges.",
+  "attributes": [],
+  "events": [
+    {
+      "name": "change",
+      "detail": "{ action: \"create\" | \"update\", network: { n: string, v: number, net: string, dhcp: boolean, lo: number, hi: number, used: number, iso: boolean } } | { action: \"delete\", vlan: number }",
+      "description": "Fires when a network is created, saved or deleted. In `network`, `n` is the name, `v` the VLAN ID, `net` the subnet, `lo` and `hi` the DHCP range, `used` the active leases and `iso` client isolation."
+    }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [
+    {
+      "keys": "Enter",
+      "action": "In an editor field: save the network."
+    },
+    {
+      "keys": "Escape",
+      "action": "While a row is open: cancel editing and discard an unsaved new network."
+    }
+  ],
+  "accessibility": [
+    "Rows are buttons with `aria-expanded`. The editor is a `role=\"group\"` labelled \"Edit …\" with the network name.",
+    "Fields have visible labels. DHCP server and Isolate clients are `role=\"switch\"` buttons with `aria-checked`.",
+    "On a validation error the field gets `aria-invalid=\"true\"` and focus, and the message is written to an `aria-live=\"assertive\"` region.",
+    "Saves and deletions are announced in a polite live region. After save or cancel, focus returns to the row."
+  ],
+  "motion": "The row and chevron transitions are removed; there is no other animation.",
+  "slots": [],
+  "notes": [
+    "Starts with six built-in demo networks. No attribute loads other data; lease counts are simulated and change every 2.2 s while the element is on screen. Changes are not persisted.",
+    "Validation: a name of 1 to 24 characters; a unique VLAN ID from 1 to 4094; a subnet in CIDR form with a prefix from /16 to /30; with DHCP on, a range that starts at 2 or higher, ends above its start and fits the subnet.",
+    "Create network adds one draft at a time with the next free VLAN ID from 70 upward in steps of 10. VLAN 1 (Management) cannot be deleted.",
+    "Uses a container query: below 500px the lease and isolation columns hide."
+  ]
+}

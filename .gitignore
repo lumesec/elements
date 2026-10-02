@@ -1,0 +1,17 @@
+node_modules
+.next
+.source
+.data
+out
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
+/public/r
+/public/cdn
+.vercel
+.registry
+
+# local tooling and internal material that is not part of the project
+.claude/
+.local/

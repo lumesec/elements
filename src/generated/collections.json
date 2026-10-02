@@ -1,0 +1,133 @@
+[
+  {
+    "slug": "interaction",
+    "title": "Interaction",
+    "prefix": "ui-",
+    "summary": "Micro-interactions on everyday controls: send buttons, toggles, dials, meters.",
+    "description": "Ordinary controls with one considered motion each. The effect switches on for the state that matters and stays out of the way for the rest.",
+    "count": 11,
+    "kind": "react",
+    "kits": [
+      "effort-slider",
+      "interaction-kit"
+    ],
+    "family": "interaction",
+    "groups": [
+      "Controls",
+      "Feedback",
+      "Data"
+    ],
+    "updated": "2026-09-25"
+  },
+  {
+    "slug": "pixel-lab",
+    "title": "Pixel Lab",
+    "prefix": "px-",
+    "summary": "Components that live in a pixel lattice: meters, gauges, orbs, radars, AI moments.",
+    "description": "The visual is the data. Meters, gauges, clocks and model moments drawn on a 4 px lattice, with shine near the active edge.",
+    "count": 50,
+    "kind": "element",
+    "kits": [
+      "pixel-lab",
+      "pixel-lab-2"
+    ],
+    "family": "pixel",
+    "groups": [
+      "Model & agent",
+      "Data, in pixels",
+      "Moments",
+      "Controls you can feel"
+    ],
+    "updated": "2026-09-27"
+  },
+  {
+    "slug": "pixel-ui",
+    "title": "Pixel UI",
+    "prefix": "px-",
+    "summary": "Form controls you can ship, each with one pixel detail.",
+    "description": "Text fields, selects, date pickers, toasts, tabs and charts as React components on your Tailwind theme. They submit with native forms and are keyboard complete, with a single pixel detail each.",
+    "count": 30,
+    "kind": "react",
+    "kits": [
+      "pixel-ui"
+    ],
+    "family": "pixel",
+    "groups": [
+      "Forms",
+      "Actions & feedback",
+      "Navigation & data"
+    ],
+    "updated": "2026-09-28"
+  },
+  {
+    "slug": "pixel-hd",
+    "title": "Pixel HD",
+    "prefix": "hf-",
+    "summary": "Regular controls on a high-fidelity dot field with bloom and ordered dither.",
+    "description": "A fine dot grid with bloom and ordered dither behind regular controls. Numerals and labels are real text; the field reacts around them.",
+    "count": 60,
+    "kind": "element",
+    "kits": [
+      "pixel-hd",
+      "pixel-hd-2"
+    ],
+    "family": "pixel",
+    "groups": [
+      "Controls",
+      "Feedback",
+      "Ultracode",
+      "Data",
+      "Surfaces",
+      "Inputs",
+      "Agent"
+    ],
+    "updated": "2026-09-30"
+  },
+  {
+    "slug": "network",
+    "title": "Network",
+    "prefix": "ln-",
+    "summary": "Topology, devices, traffic and security, with the traffic as the only pixels.",
+    "description": "Thirty components for running a site network. Devices, links and labels are regular interface. The pixels are traffic, and their density follows the measured rate.",
+    "count": 30,
+    "kind": "element",
+    "kits": [
+      "network"
+    ],
+    "family": "network",
+    "groups": [
+      "Topology",
+      "Devices",
+      "Traffic",
+      "Internet",
+      "Security",
+      "Addressing",
+      "Wireless",
+      "Overview"
+    ],
+    "updated": "2026-10-01"
+  },
+  {
+    "slug": "service-map",
+    "title": "Service Map",
+    "prefix": "sv-",
+    "summary": "Hosts, ports, services and routes on one map, with requests as pixels.",
+    "description": "An application layout and thirty components for servers: hosts, virtual machines, containers, ports, dependencies and reverse-proxy routes.",
+    "count": 30,
+    "kind": "element",
+    "kits": [
+      "service-map"
+    ],
+    "family": "service",
+    "groups": [
+      "Application",
+      "Hosts",
+      "Ports",
+      "Services",
+      "Dependencies",
+      "Reverse proxy",
+      "Operate"
+    ],
+    "updated": "2026-10-01"
+  }
+]

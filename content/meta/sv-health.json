@@ -1,0 +1,22 @@
+{
+  "summary": "Health checks of demo services with probe, interval, latency and the last 30 results. New results slide in from the right.",
+  "attributes": [],
+  "events": [
+    { "name": "check", "detail": "{ service: string }", "description": "Fires when a Run check button is pressed. `service` is the display name, so both AIOP API rows report `AIOP API`." }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "Checks are a `role=\"list\"`. Each result strip is `role=\"img\"` with an `aria-label` that counts the passed results out of the last 30.",
+    "Each run button has an `aria-label` that names the service, for example Run Redis check now.",
+    "The passing and degraded summary is a polite live region."
+  ],
+  "motion": "The newest result appears without the accent flash and scale. Checks still run every second.",
+  "slots": [],
+  "notes": [
+    "Built-in demo data: seven checks (AIOP API on app-01 and app-02, PostgreSQL, Redis, Identity, Inference, Loki). No attribute selects a record.",
+    "Results are simulated: Inference degrades when its latency passes 1.5 s, the other checks fail at random about 1.5% of the time.",
+    "Container query: under 440 px the result strip moves to its own line."
+  ]
+}

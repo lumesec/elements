@@ -1,0 +1,24 @@
+{
+  "summary": "Site-to-site VPN tunnels with protocol, rates, latency and uptime; switching a tunnel off drains its traffic at once.",
+  "attributes": [],
+  "events": [
+    {
+      "name": "tunnel",
+      "detail": "{ site: string, up: boolean }",
+      "description": "Fires with `up: false` as soon as a tunnel is switched off, and with `up: true` when a tunnel switched on has finished key negotiation (1.8 s)."
+    }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "Each tunnel has a `role=\"switch\"` button with `aria-checked` and an `aria-label` such as \"Tunnel to Vienna Office\".",
+    "Tunnel state (Up, Negotiating keys…, Down) and rates are text; there is no live region.",
+    "The tunnel canvas is `aria-hidden`."
+  ],
+  "motion": "Traffic pixels are not drawn, the dashed line during key negotiation does not move, the links are redrawn once after each change, and a tunnel comes up after 50 ms instead of 1.8 s.",
+  "slots": [],
+  "notes": [
+    "Shows three built-in tunnels: Frankfurt DC (IPsec), Vienna Office (WireGuard) and Zurich · Partner (IPsec, off). No attribute selects other tunnels; rates are simulated and update every second while the element is on screen."
+  ]
+}

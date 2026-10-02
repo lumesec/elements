@@ -1,0 +1,36 @@
+{
+  "summary": "Inter-VLAN policy matrix: select a cell to see its traffic, select it again to cycle Allow, Limit and Block; blocked traffic stops at the gate.",
+  "attributes": [],
+  "events": [
+    {
+      "name": "change",
+      "detail": "{ from: string, to: string, policy: \"allow\" | \"limit\" | \"block\" }",
+      "description": "Fires when a cell's policy changes. `from` is the source network (row) and `to` the destination (column)."
+    }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [
+    {
+      "keys": "ArrowLeft / ArrowRight / ArrowUp / ArrowDown",
+      "action": "Move the selected cell, skipping the diagonal."
+    },
+    {
+      "keys": "Enter / Space",
+      "action": "Cycle the selected cell: Allow, Limit, Block."
+    }
+  ],
+  "accessibility": [
+    "The matrix has `role=\"grid\"` with `columnheader` and `rowheader` labels and `gridcell` buttons. It uses a roving `tabindex`, so only the selected cell is in the tab order.",
+    "Each cell has `aria-selected` and an `aria-label` such as \"Staff to AIOP: Allow\".",
+    "The summary line under the lane is `aria-live=\"polite\"` and refreshes its rate every second.",
+    "The lane canvas is `aria-hidden`."
+  ],
+  "motion": "Traffic pixels and the red flash at the gate are not drawn, and colour transitions in the matrix are removed.",
+  "slots": [],
+  "notes": [
+    "Shows six built-in networks (Management, Staff, AIOP, Cameras, IoT, Guest) with a default policy and simulated demand. No attribute selects other data; Staff to AIOP is selected on load.",
+    "Limit caps the flow at 10 Mb/s. Diagonal cells (a network to itself) cannot be changed.",
+    "Uses a container query: below 470px cells show only a colour dot and headers use short names; each cell keeps its `aria-label`."
+  ]
+}

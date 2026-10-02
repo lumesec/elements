@@ -1,0 +1,22 @@
+{
+  "summary": "Middleware chain of one demo proxy route with switchable steps. Above 200 req/s the rate limiter answers the excess with 429.",
+  "attributes": [],
+  "events": [
+    { "name": "change", "detail": "{ action: 'enable-middleware' | 'disable-middleware', middleware: string }", "description": "Fires when a step is switched on or off. `middleware` is the step name, for example `Rate limit`." }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "Each step has a `role=\"switch\"` with `aria-checked`, labelled with the step name. The TLS switch cannot be turned off and stays checked.",
+    "The incoming-rate slider is labelled Incoming requests per second. The outcome sentence is a polite live region.",
+    "Step details are only in `title` tooltips. The canvas is `aria-hidden`."
+  ],
+  "motion": "No request particles are drawn and the pulsing outline on the rate limiter does not animate.",
+  "slots": [],
+  "notes": [
+    "Built-in demo chain for api.lumesec.local: TLS, IP allowlist, Rate limit (200 req/s), Auth, Headers and Compress. The incoming rate ranges from 20 to 600 req/s, default 160. No attribute selects a record.",
+    "Only the rate limiter changes how much traffic passes; switching other steps changes their state and fires `change`.",
+    "Container query: three steps per row under 520 px."
+  ]
+}

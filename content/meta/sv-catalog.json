@@ -1,0 +1,21 @@
+{
+  "summary": "Searchable catalog of the demo services grouped by role, with every host each one runs on and the ports it uses.",
+  "attributes": [],
+  "events": [
+    { "name": "select", "detail": "{ service: string }", "description": "Fires when a service is clicked. `service` is the display name, for example `AIOP API`, because one entry can cover several instances." }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "Groups are native `details` and `summary` elements, open by default.",
+    "Each service is a button with `aria-pressed` for the selection.",
+    "The search field is labelled Search services."
+  ],
+  "motion": "Only the group chevron rotates; with reduced motion it switches without a transition.",
+  "slots": [],
+  "notes": [
+    "Built-in demo data from `INFRA`, grouped as Edge, Applications, Data, Identity and Monitoring. Instances with the same name and type are merged, for example AIOP API on app-01 and app-02. No attribute selects a record.",
+    "Search matches part of the service name or of a host id, or a port prefix. At most two ports are shown per entry."
+  ]
+}

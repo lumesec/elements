@@ -1,0 +1,25 @@
+{
+  "summary": "Form that plans a service deployment from a template: host, free port, listen address, dependencies and an optional proxy domain.",
+  "attributes": [],
+  "events": [
+    { "name": "change", "detail": "{ action: 'add-service', service: string, host: string, port: number, consumes: Array<'pgb' | 'redis' | 'idp' | 's3' | 'infer'>, domain: string | null }", "description": "Fires when the plan passes validation. `service` is the name, `host` a host id, `consumes` a list of service ids (`pgb`, `redis`, `idp`, `s3`, `infer`); `domain` is null unless reverse-proxy exposure is on. The listen address is not included." }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [
+    { "keys": "ArrowLeft / ArrowRight", "action": "In the template group: select the previous or next template and move focus to it, wrapping at the ends." }
+  ],
+  "accessibility": [
+    "Templates are a `role=\"radiogroup\"` of `role=\"radio\"` buttons with `aria-checked`.",
+    "Consumes is a `role=\"group\"` of `aria-pressed` toggle buttons. Reverse-proxy exposure is a labelled `role=\"switch\"`.",
+    "On a validation error the field gets `aria-invalid=\"true\"` and focus, and the message is in an assertive live region. `aria-invalid` is removed once the field is valid: the port is re-checked as it is typed, the name and domain on the next submit. The success message has `role=\"status\"`."
+  ],
+  "motion": "The pixel burst on success is skipped and CSS transitions are switched off.",
+  "slots": [],
+  "notes": [
+    "Templates: PostgreSQL, Redis, HTTP API, Web app, Node exporter, Object store, Reverse proxy and Custom service. Choosing one fills the name and the next free port on the selected host, using `INFRA`. Changing the host re-checks the port but does not change it.",
+    "Validation: the port is a whole number from 1 to 65535 (text such as `80abc` is rejected) and free on the host (the error offers the next free one); the name is required; with exposure on, the domain must look like `reports.lumesec.local` and must not already have a `/` route.",
+    "Not form-associated: the element wraps its own `<form>` and does not submit with a surrounding form.",
+    "Container query: single column under 460 px."
+  ]
+}

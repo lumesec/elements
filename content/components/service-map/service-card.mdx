@@ -1,0 +1,72 @@
+---
+title: "Service card"
+description: "Card for one demo service with ports, exposure, a 60-second request-rate sparkline, consumer and dependency counts, and a restart."
+tag: sv-service-card
+updated: "2026-10-01"
+---
+
+<ComponentPreview tag="sv-service-card" />
+
+## Playground
+
+Change a prop and the component updates. Props marked live animate to the new value; the others rebuild the element.
+
+<Playground tag="sv-service-card" />
+
+## Installation
+
+<Install tag="sv-service-card" />
+
+## Usage
+
+<Usage tag="sv-service-card" />
+
+## Behaviour
+
+One service with its ports, exposure, request rate over the last minute, consumers and dependencies.
+
+## API reference
+
+### Attributes
+
+| Attribute | React prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `svc` | `svc` | `string` | `api-1` | Service id from the demo inventory, for example `api-1`, `pg`, `redis` or `infer`. Unknown ids fall back to `api-1`. Read once on first connect. |
+
+### Events
+
+Events bubble and cross the shadow boundary unless the description says otherwise.
+
+| Event | React prop | Detail | Description |
+| --- | --- | --- | --- |
+| `restart` | `onRestart` | `{ service: string }` | Fires when a restart finishes, with the service id. |
+
+### Methods
+
+Call them on the element, for example through a React ref.
+
+| Method | Description |
+| --- | --- |
+| `restart()` | Simulates a restart: the status shows Restarting and the rate drops to zero for 2.2 s, then `restart` fires. |
+
+## Accessibility
+
+- A polite live region announces the restart and when the service is running again.
+- The sparkline is `aria-hidden`; the current rate and p95 latency are plain text.
+- The Restart button is disabled while the restart runs.
+- Reduced motion: the restart finishes after 50 ms instead of 2.2 s. The sparkline still updates every second.
+
+## Theming
+
+The element reads your shadcn theme tokens through its shadow root, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+This component reads `--border`, `--foreground`, `--lumesec` and `--muted-foreground`.
+
+To restyle only LumeSec elements, set the matching `--ui-*` overrides: `--ui-accent`, `--ui-border`, `--ui-fg2`, `--ui-mono` and `--ui-muted`.
+
+## Notes
+
+- Reads the shared demo infrastructure `INFRA`; `svc="api-1"` selects the record. Service ids: `proxy`, `nx-edge`, `api-1`, `admin`, `nx-app1`, `api-2`, `worker`, `nx-app2`, `idp`, `ldap`, `prom`, `grafana`, `loki`, `pgb`, `pg`, `nx-db`, `redis`, `infer`, `s3`.
+- Consumers and Depends on count the demo edges into and out of the service. Rate and p95 latency are simulated; a service without inbound edges idles around 5 req/s.
+
+<RelatedComponents tag="sv-service-card" />

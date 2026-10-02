@@ -1,0 +1,24 @@
+{
+  "summary": "One demo connection from consumer to provider with protocol, encryption, authentication, pool use and a masked connection string.",
+  "attributes": [
+    { "name": "from", "type": "string", "default": "api-1", "description": "Consumer service id. Together with `to` it selects a direct dependency from the demo data, for example `from=\"api-1\" to=\"redis\"`. Read once on first connect." },
+    { "name": "to", "type": "string", "default": "pgb", "description": "Provider service id. If the pair is not a direct dependency, the first one (AIOP API on app-01 to PgBouncer) is shown. Read once on first connect." }
+  ],
+  "events": [
+    { "name": "copy", "detail": "{ connection: string }", "description": "Fires when Copy is pressed. `connection` is the string as displayed: masked unless Reveal is on." }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "The connection menu is labelled Connection. Reveal is a toggle with `aria-pressed` whose text changes to Hide.",
+    "Details are a description list. The connection string is focusable so it can be scrolled with the keyboard.",
+    "A polite live region announces that the string was copied, and says so when its secret is masked. The traffic canvas is `aria-hidden`."
+  ],
+  "motion": "No request particles are drawn, and the Copy and Copied labels swap without rolling.",
+  "slots": [],
+  "notes": [
+    "Built-in demo data: every direct dependency (`dep` edge) in `INFRA`. Protocol, authentication and pool size follow the provider type; rate, pool use and p95 latency are simulated.",
+    "Copy writes the string as displayed: the secret stays masked unless Reveal is on. The secret is a fixed placeholder."
+  ]
+}

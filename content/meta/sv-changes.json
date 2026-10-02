@@ -1,0 +1,22 @@
+{
+  "summary": "Planned changes as a diff. Apply runs them one at a time with progress, and each one can be discarded before the run.",
+  "attributes": [],
+  "events": [
+    { "name": "apply", "detail": "{ count: number }", "description": "Fires when every pending change has been applied, with their number." }
+  ],
+  "methods": [
+    { "signature": "apply(): Promise<void>", "description": "Applies the pending changes in order and resolves when done. Does nothing when none are pending." }
+  ],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "Changes are a `role=\"list\"`; each sign carries an `aria-label` (Add, Change or Remove).",
+    "A polite live region reports each step and the final result. The progress bar is `aria-hidden`.",
+    "Apply plan is disabled during a run and when nothing is pending; Discard links are replaced by Queued during a run."
+  ],
+  "motion": "Each step takes 20 ms instead of 850 ms, and the counter roll, progress bar transition and pixel burst are skipped.",
+  "slots": [],
+  "notes": [
+    "Built-in demo plan of four changes: add Reports API, move the /v1/infer route, rebind Redis, remove app-01:5005. It does not read the queue of `sv-shell`. No attribute selects a record."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "summary": "One demo service in the centre with its consumers on the left and dependencies on the right. Moving pixels show live requests.",
+  "attributes": [
+    { "name": "svc", "type": "string", "default": "pgb", "description": "Id of the service to centre, for example `pgb` or `api-1`. Exporters and the Internet clients are not in the menu; an id that is not in the menu falls back to the first entry (Reverse proxy on edge-01). Read once on first connect." }
+  ],
+  "events": [
+    { "name": "select", "detail": "{ service: string }", "description": "Fires when a consumer or dependency is clicked; that service moves to the centre. `service` is its id. The Internet clients node is not in the menu, so clicking it centres the first entry (Reverse proxy). Choosing from the menu does not fire it." }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "The service menu is labelled Service. Consumers and dependencies are buttons that show their host and request rate as text.",
+    "The traffic canvas and the column headings are `aria-hidden`."
+  ],
+  "motion": "No request particles are drawn and the connecting lines are static.",
+  "slots": [],
+  "notes": [
+    "Reads the shared demo infrastructure `INFRA`, without monitoring scrapes; `svc=\"pgb\"` selects the record.",
+    "Rates are simulated around the demo values and update every second.",
+    "Container query: under 480 px the icons and column headings are hidden."
+  ]
+}

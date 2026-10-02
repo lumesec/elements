@@ -1,0 +1,33 @@
+{
+  "summary": "Area chart with a bright line over a dithered fill; ranges morph into each other and hover adds a crosshair and the value.",
+  "attributes": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Tokens per day",
+      "description": "Header label and start of the chart `aria-label`. Also seeds the generated data."
+    },
+    {
+      "name": "days",
+      "type": "number",
+      "default": "30",
+      "description": "Initial range in days. The range buttons offer 7, 30 and 90."
+    }
+  ],
+  "events": [],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "The canvas has `role=\"img\"` and an `aria-label` of the form `<label>, last <n> days, <first> to <last>`.",
+    "The range buttons are native buttons in a `role=\"group\"` labelled `Range`, with `aria-pressed`.",
+    "Hovered values and dates are pointer-only."
+  ],
+  "motion": "With reduced motion the line is drawn in full at once, range changes swap without morphing, the header value changes without rolling and the canvas redraws only on input.",
+  "slots": [],
+  "notes": [
+    "Data is generated demo data seeded from `label`; there is no attribute for real values.",
+    "The header shows the latest value, or the hovered day, and the change from the first to the last day of the range.",
+    "Attributes are read once on connect and are not observed."
+  ]
+}

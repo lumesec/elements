@@ -1,0 +1,27 @@
+{
+  "summary": "All 65,536 ports of a demo host as 1,024 cells of 64, with occupied cells lit and a field that checks whether a port is free.",
+  "attributes": [],
+  "events": [],
+  "methods": [],
+  "properties": [
+    { "name": "used", "type": "Map<number, { name: string }>", "readonly": true, "description": "Occupied ports of the selected host, each mapped to the service record that uses it. Includes SSH on port 22." }
+  ],
+  "keyboard": [
+    { "keys": "ArrowLeft / ArrowRight", "action": "With the grid focused: move the cursor one cell (64 ports)." },
+    { "keys": "ArrowUp / ArrowDown", "action": "With the grid focused: move the cursor one row (4,096 ports)." }
+  ],
+  "accessibility": [
+    "The grid is a focusable `role=\"application\"` region whose `aria-label` names the arrow keys.",
+    "The range and occupants of the current cell are in a polite live region, as is the result of the port check.",
+    "The host switch is a `role=\"group\"` labelled Host with `aria-pressed` buttons; the check field is labelled Port to check.",
+    "The zone legend is `aria-hidden`."
+  ],
+  "motion": "The highlight on a checked cell is not animated, and the canvas redraws only on interaction.",
+  "slots": [],
+  "notes": [
+    "Built-in host choice: app-01 (default), db-01, mon-01 and edge-01, with ports from `INFRA` plus SSH on 22. No attribute selects the host.",
+    "Cells run left to right in 16 rows: system ports 0 to 1023 are the first 16 cells, ephemeral ports from 49152 the last four rows.",
+    "The free-port check names the usual service of well-known ports and warns about the ephemeral range.",
+    "Hovering or clicking the canvas moves the cursor."
+  ]
+}

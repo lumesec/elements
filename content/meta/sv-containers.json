@@ -1,0 +1,22 @@
+{
+  "summary": "Containers on the demo container host with images, port mappings and start/stop switches. New host ports are checked for clashes.",
+  "attributes": [],
+  "events": [
+    { "name": "change", "detail": "{ action: 'start-container' | 'stop-container', container: string } | { action: 'map-port', container: string, port: number }", "description": "Fires when a container is switched on or off, or when a port mapping is added. `port` is the host port." }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "Containers are a `role=\"list\"`. Each start/stop control is a `role=\"switch\"` with `aria-checked` and a label such as Stop redis.",
+    "Every form field has a visible label. On a validation error the field gets `aria-invalid=\"true\"` and focus, and the message is in an assertive live region."
+  ],
+  "motion": "No animation of its own; with reduced motion the switch transition is off. CPU values still update every 1.5 s.",
+  "slots": [],
+  "notes": [
+    "Built-in demo data: four containers on cache-01 (redis, redis-sentinel, redis-exporter and a stopped redis-insight). No attribute selects a record.",
+    "The host port must be 1 to 65535 and not mapped by another container in the list; the error offers the next free port. The container port must be 1 to 65535.",
+    "Mappings and switches change only the element's own copy of the data. CPU is simulated.",
+    "Container query: compact rows and a two-column form under 470 px."
+  ]
+}

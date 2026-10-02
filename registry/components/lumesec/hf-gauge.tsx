@@ -1,0 +1,39 @@
+"use client";
+
+import { useLumesecElement, type LumesecElementProps } from "@/lib/lumesec/react";
+import "@/components/lumesec/hf-gauge.element";
+import type * as ElementModule from "@/components/lumesec/hf-gauge.element";
+
+/** The `<hf-gauge>` element, with its properties and methods. */
+export type HfGaugeElement = ElementModule.HGauge;
+
+export interface HfGaugeProps extends Omit<LumesecElementProps<HfGaugeElement>, "value" | "min" | "max" | "zones" | "decimals" | "label" | "unit"> {
+  /** Current value, clamped to `min`–`max`. Observed. Default: `42`. */
+  value?: number;
+  /** Lower bound. Not observed; read when `value` changes. Default: `0`. */
+  min?: number;
+  /** Upper bound. Not observed; read when `value` changes. Default: `100`. */
+  max?: number;
+  /** Two thresholds in value units, comma-separated: `Elevated` from the first, `Critical` from the second. Default: `60,85`. */
+  zones?: string;
+  /** Decimal places in the displayed number. Default: `0`. */
+  decimals?: number;
+  /** Text under the gauge and the start of the `aria-label`. Default: `Rate limit`. */
+  label?: string;
+  /** Text after the number. An empty value hides it. Default: `%`. */
+  unit?: string;
+}
+
+/**
+ * Gauge · `<hf-gauge>` · LumeSec Elements, Pixel HD.
+ * Semicircular gauge of green, amber and red cells with a sprung pointer; the zone word rolls when the value crosses a threshold.
+ * @see https://elements.lumesec.ai/components/pixel-hd/gauge
+ */
+export function HfGauge({ value, min, max, zones, decimals, label, unit, ...props }: HfGaugeProps) {
+  return useLumesecElement(
+    "hf-gauge",
+    props,
+    { "value": value, "min": min, "max": max, "zones": zones, "decimals": decimals, "label": label, "unit": unit },
+    {  },
+  );
+}

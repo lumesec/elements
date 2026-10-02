@@ -1,0 +1,25 @@
+{
+  "summary": "One cable between two switch ports with speed, duplex, live rates in both directions and utilisation, plus a test of all four pairs.",
+  "attributes": [],
+  "events": [
+    {
+      "name": "cabletest",
+      "detail": "{ ok: boolean }",
+      "description": "Fires when the cable test finishes. The demo always reports `ok: true`."
+    }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "Run cable test is a native button, disabled while the test runs.",
+    "The test status line is `aria-live=\"polite\"` and announces the start and the result.",
+    "The cable canvas is `aria-hidden`; rates and utilisation are text."
+  ],
+  "motion": "Traffic pixels on the cable are not drawn, and the test fills in all four pairs after 10 ms instead of over about 1.9 s.",
+  "slots": [],
+  "notes": [
+    "Shows a fixed demo link (Core Switch port 26 to Server Switch port 1, 10 Gb/s over a 3 m DAC). No attribute selects another link; rates are simulated and update every second while the element is on screen.",
+    "Utilisation is the busier direction as a share of 10 Gb/s."
+  ]
+}

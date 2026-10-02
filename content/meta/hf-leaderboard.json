@@ -1,0 +1,22 @@
+{
+  "summary": "Live leaderboard: scores tick up, overtaking rows slide past each other with trails, ranks roll and the leader gets a ring.",
+  "attributes": [
+    { "name": "label", "type": "string", "default": "Merged PRs this quarter", "description": "Heading text. Read once on connect." }
+  ],
+  "events": [],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "Rows are `role=\"listitem\"` elements in a `role=\"list\"`, each with an `aria-label` such as `1. Platform, 182`.",
+    "Rank changes are not announced; there is no live region.",
+    "The Live button is a toggle with `aria-pressed`, and its text switches between Live and Paused.",
+    "Bars, trails and the leader ring are drawn on an `aria-hidden` canvas."
+  ],
+  "motion": "With reduced motion scores and ranks keep updating, but rows move without sliding, ranks and scores change without rolling, bars resize without easing, and there are no trails, sheen or leader ring.",
+  "slots": [],
+  "notes": [
+    "Six built-in demo teams receive random score increases every 1.7 s. Updates pause while the element is off-screen or Live is off.",
+    "Rows are 40px apart and the list fills the width."
+  ]
+}

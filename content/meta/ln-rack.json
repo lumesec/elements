@@ -1,0 +1,25 @@
+{
+  "summary": "Rack elevation with each device in its units and its traffic on the faceplate port strip, plus totals for power, space and temperature.",
+  "attributes": [],
+  "events": [
+    {
+      "name": "locate",
+      "detail": "{ device: string }",
+      "description": "Fires when Locate is pressed for the selected device. `device` is the device id from the demo network. The device LED blinks for 4 s."
+    }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "Each mounted item is a button with `aria-pressed`; its name and model form the accessible name.",
+    "The detail panel is `aria-live=\"polite\"` and refreshes every 1.3 s, re-rendering its Locate button; keyboard focus on Locate is kept.",
+    "Empty units and the traffic canvas are `aria-hidden`."
+  ],
+  "motion": "Traffic pixels on the faceplates are not drawn, and the Locate LED stays lit for 4 s instead of blinking.",
+  "slots": [],
+  "notes": [
+    "Shows a built-in 16U rack (Rack A1) filled from the shared demo devices plus a patch panel and a UPS. No attribute selects other equipment; traffic, power and temperature are simulated every 1.3 s while the element is on screen.",
+    "Uses a container query: below 480px the detail panel moves under the rack."
+  ]
+}

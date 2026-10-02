@@ -1,0 +1,26 @@
+{
+  "summary": "Sortable table of the demo hosts with kind, address, occupied ports and live CPU, filtered by kind or by name, address or port.",
+  "attributes": [],
+  "events": [
+    { "name": "select", "detail": "{ host: string }", "description": "Fires when a row is chosen by click, Enter or Space, with the host id." }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [
+    { "keys": "Enter / Space", "action": "On a focused row: select the host." },
+    { "keys": "ArrowDown / ArrowUp", "action": "On a focused row: move focus to the next or previous row." }
+  ],
+  "accessibility": [
+    "Rows are focusable (`tabindex=\"0\"`) and carry `aria-selected`.",
+    "The Host and CPU headers contain sort buttons; the active column has `aria-sort` (`ascending` for Host, `descending` for CPU).",
+    "The search field is labelled Filter hosts. The kind filter is a `role=\"group\"` labelled Kind with `aria-pressed` buttons."
+  ],
+  "motion": "No animation of its own; with reduced motion the CPU bar width transition is switched off. Values still update every 1.5 s.",
+  "slots": [],
+  "notes": [
+    "Shows the 9 hosts of the shared demo infrastructure `INFRA`; the Internet node is left out. No attribute selects a subset.",
+    "Search matches host names and addresses by substring and ports by prefix, so `91` finds hosts with port 9100. Up to three ports are shown per row, then a +N chip.",
+    "CPU values are simulated.",
+    "The table is at least 560 px wide and scrolls horizontally in narrower containers."
+  ]
+}

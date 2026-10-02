@@ -1,0 +1,28 @@
+{
+  "summary": "Temperature slider drawn as a pixel fire simulation: low values leave embers, high values burn tall and Wild throws sparks.",
+  "attributes": [
+    { "name": "value", "type": "number", "default": "0.9", "description": "Starting temperature from 0 to 2. Read once on first connect." }
+  ],
+  "events": [
+    { "name": "change", "detail": "{ value: number }", "description": "Fires when a drag ends and on each arrow-key step, with the temperature in steps of 0.1." }
+  ],
+  "methods": [
+    { "signature": "set(value: number)", "description": "Sets the temperature and updates the readout and ARIA values without firing `change`. The value is not clamped." }
+  ],
+  "properties": [],
+  "keyboard": [
+    { "keys": "ArrowRight / ArrowUp", "action": "Raise the temperature by 0.1." },
+    { "keys": "ArrowLeft / ArrowDown", "action": "Lower the temperature by 0.1." }
+  ],
+  "accessibility": [
+    "The canvas is focusable with `role=\"slider\"`, `aria-label=\"Temperature\"`, `aria-valuemin=\"0\"` and `aria-valuemax=\"2\"`.",
+    "`aria-valuenow` and `aria-valuetext` (for example \"0.9, Balanced\") follow the value.",
+    "The readout above the fire is an `aria-live=\"polite\"` region."
+  ],
+  "motion": "With reduced motion, the flying embers at high values are skipped and the readout changes without the roll; the fire simulation keeps running.",
+  "slots": [],
+  "notes": [
+    "Labels: up to 0.35 Precise, up to 0.85 Balanced, up to 1.35 Creative, above that Wild. Embers start at 1.4.",
+    "Pointer input snaps to 0.1. The canvas is 190px tall and animates continuously while on screen."
+  ]
+}

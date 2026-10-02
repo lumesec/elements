@@ -1,0 +1,116 @@
+{
+  "summary": "Form-associated rotary knob drawn as a dithered sphere with an arc of lit cells; set it by drag, scroll wheel or arrow keys.",
+  "attributes": [
+    {
+      "name": "value",
+      "type": "number",
+      "default": "50",
+      "description": "Initial value, clamped to `min`–`max` and snapped to `step`. Read once on connect."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "default": "0",
+      "description": "Lower bound."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "100",
+      "description": "Upper bound."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "default": "1",
+      "description": "Step size for drag, wheel and keys. Its decimal places also set the displayed precision."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "description": "Text after the displayed value, for example ` dB`."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Gain",
+      "description": "Text under the value; also the slider `aria-label`."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Form field name."
+    }
+  ],
+  "events": [
+    {
+      "name": "input",
+      "detail": "{ value: number }",
+      "description": "Fires on every value change from drag, wheel or keys."
+    },
+    {
+      "name": "change",
+      "detail": "{ value: number }",
+      "description": "Fires on pointer release and on each wheel step or key press."
+    }
+  ],
+  "methods": [],
+  "properties": [
+    {
+      "name": "value",
+      "type": "number",
+      "readonly": false,
+      "description": "Current value. Setting it clamps and snaps without firing events; it is not reflected to the attribute."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "readonly": true,
+      "description": "Parsed `min`."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "readonly": true,
+      "description": "Parsed `max`."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "readonly": true,
+      "description": "Parsed `step`."
+    }
+  ],
+  "keyboard": [
+    {
+      "keys": "ArrowUp / ArrowRight",
+      "action": "Increase by one step."
+    },
+    {
+      "keys": "ArrowDown / ArrowLeft",
+      "action": "Decrease by one step."
+    },
+    {
+      "keys": "PageUp / PageDown",
+      "action": "Change by five steps."
+    },
+    {
+      "keys": "Home / End",
+      "action": "Jump to `min` or `max`."
+    }
+  ],
+  "accessibility": [
+    "The canvas has `role=\"slider\"`, `tabindex=\"0\"` and `aria-label` from `label`.",
+    "Sets `aria-valuenow`, `aria-valuemin`, `aria-valuemax` and `aria-valuetext` (value with `unit`) on every change.",
+    "The visible value text is `aria-hidden`.",
+    "Pressing on the dial focuses it."
+  ],
+  "motion": "With reduced motion the indicator and arc jump to the value without the spring and the value text swaps without rolling.",
+  "form": "Submits the current value as a string under `name`. No validation; form reset does not change the value.",
+  "slots": [],
+  "notes": [
+    "Dragging sets the value from the pointer angle around the centre over a 270° sweep; it is not a vertical drag.",
+    "The wheel handler calls `preventDefault()`, so scrolling over the knob does not scroll the page.",
+    "The dial is fixed at 200 × 200 px. Attributes are not observed."
+  ]
+}

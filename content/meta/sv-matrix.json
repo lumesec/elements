@@ -1,0 +1,24 @@
+{
+  "summary": "Consumer-by-provider grid of every direct demo connection, shaded by request rate, with arrow-key movement between cells.",
+  "attributes": [],
+  "events": [
+    { "name": "select", "detail": "{ from: string, to: string }", "description": "Fires when a non-empty cell is chosen, with the consumer and provider service ids." }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [
+    { "keys": "ArrowLeft / ArrowRight / ArrowUp / ArrowDown", "action": "Move focus to the neighbouring cell, empty cells included." }
+  ],
+  "accessibility": [
+    "The table has `role=\"grid\"` and an `aria-label` that explains rows and columns; headers use `scope`.",
+    "Each cell is a button whose `aria-label` names consumer, provider and requests per second. Empty cells are labelled none and have `tabindex=\"-1\"`.",
+    "The connection detail under the grid is a polite live region."
+  ],
+  "motion": "No animation; values update every 1.5 s regardless of the setting.",
+  "slots": [],
+  "notes": [
+    "Built-in demo data: 8 consumers by 10 providers from the `INFRA` edges, monitoring scrapes excluded. No attribute selects a record.",
+    "Shading follows the square root of each rate relative to the busiest connection. Rates are simulated.",
+    "The grid scrolls horizontally in narrow containers."
+  ]
+}

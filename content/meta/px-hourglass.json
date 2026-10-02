@@ -1,0 +1,31 @@
+{
+  "summary": "Falling-sand hourglass that counts down to a usage reset; the remaining time is derived from the sand left in the top chamber.",
+  "attributes": [
+    { "name": "duration", "type": "number", "default": "30", "description": "Countdown length in seconds for a full top chamber. Read once when the element first connects; later changes have no effect." }
+  ],
+  "events": [
+    { "name": "flip", "detail": "{}", "description": "Fires after the hourglass has turned over." },
+    { "name": "reset", "detail": "{}", "description": "Fires once when the top chamber runs empty, meaning the limit has reset." }
+  ],
+  "methods": [
+    { "signature": "flip()", "description": "Turns the hourglass over so the sand runs back. Ignored while a flip is animating." }
+  ],
+  "properties": [
+    { "name": "duration", "type": "number", "readonly": true, "description": "Parsed `duration` attribute, `30` when missing or invalid." }
+  ],
+  "keyboard": [
+    { "keys": "Enter / Space (on the glass)", "action": "Flip the hourglass." }
+  ],
+  "accessibility": [
+    "The glass is focusable (`tabindex=\"0\"`) with `role=\"button\"` and `aria-label=\"Flip the hourglass\"`.",
+    "A native \"Flip\" button performs the same action.",
+    "The countdown and status text are plain text without a live region; the canvas itself has no role."
+  ],
+  "motion": "With reduced motion, the flip happens instantly without the rotation, text swaps without the roll and the completion sparks are skipped; the sand simulation still runs.",
+  "slots": [],
+  "notes": [
+    "The host gets a `data-done` attribute while the top chamber is empty, which turns the time green; it is cleared on the next flip.",
+    "Flipping part-way through inverts the current sand, so the remaining time becomes the elapsed time.",
+    "The glass canvas is a fixed 120 by 168px."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "summary": "Intrusion detections at the gateway by source; depending on the mode, attempts stop at the shield or are logged and let through.",
+  "attributes": [],
+  "events": [
+    {
+      "name": "mode",
+      "detail": "{ mode: \"detect\" | \"high\" | \"all\" }",
+      "description": "Fires when the mode changes: Detect only, Block high or Block all."
+    }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "The mode control is a `role=\"group\"` labelled Mode with `aria-pressed` buttons.",
+    "The table of recent detections is `aria-live=\"polite\"` and updates every 1.1 s.",
+    "Each detection shows Blocked or Logged as text; the canvas is `aria-hidden`."
+  ],
+  "motion": "Traffic pixels and the red flash at the shield are not drawn.",
+  "slots": [],
+  "notes": [
+    "Shows three built-in attack sources (a port scan, an SSH brute force and a VPN exploit attempt). No attribute selects other data; detections are simulated every 1.1 s while the element is on screen.",
+    "Block high is the default: it blocks the two high-severity sources and logs the port scan.",
+    "Uses a container query: below 480px the time and address columns hide."
+  ]
+}

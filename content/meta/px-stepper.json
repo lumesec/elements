@@ -1,0 +1,24 @@
+{
+  "summary": "Five-step onboarding progress drawn as a pixel snake that circles the current step, slithers to the next, eats it and grows.",
+  "attributes": [],
+  "events": [
+    { "name": "change", "detail": "{ step: number }", "description": "Fires when the snake arrives at a step. `step` is 1-based." },
+    { "name": "complete", "detail": "{}", "description": "Fires when Finish is pressed on the last step." }
+  ],
+  "methods": [
+    { "signature": "go(direction: 1 | -1)", "description": "Moves to the next or previous step; on the last step, `go(1)` completes onboarding. Ignored while the snake is moving." }
+  ],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "The canvas has `role=\"img\"` with an `aria-label` such as \"Onboarding progress, step 2 of 5, Workspace\".",
+    "The step title is an `aria-live=\"polite\"` region; the subtitle is plain text.",
+    "Back and Next are native buttons. Back is disabled on the first step and while the snake moves; Next reads Finish on the last step."
+  ],
+  "motion": "With reduced motion, the snake jumps straight to the next step instead of slithering and sparks are skipped; it still circles the current step.",
+  "slots": [],
+  "notes": [
+    "The steps are built-in demo content: Account, Workspace, Connect, Invite and Launch, each with a fixed subtitle.",
+    "The canvas is 104px tall and animates continuously while on screen. On narrow layouts the step names shrink (down to 7px) so neighbours do not overlap."
+  ]
+}

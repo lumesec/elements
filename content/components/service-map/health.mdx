@@ -1,0 +1,53 @@
+---
+title: "Health checks"
+description: "Health checks of demo services with probe, interval, latency and the last 30 results. New results slide in from the right."
+tag: sv-health
+updated: "2026-10-01"
+---
+
+<ComponentPreview tag="sv-health" />
+
+## Installation
+
+<Install tag="sv-health" />
+
+## Usage
+
+<Usage tag="sv-health" />
+
+## Behaviour
+
+Each check with its probe, interval and the last 30 results. New results slide in from the right.
+
+## API reference
+
+### Events
+
+Events bubble and cross the shadow boundary unless the description says otherwise.
+
+| Event | React prop | Detail | Description |
+| --- | --- | --- | --- |
+| `check` | `onCheck` | `{ service: string }` | Fires when a Run check button is pressed. `service` is the display name, so both AIOP API rows report `AIOP API`. |
+
+## Accessibility
+
+- Checks are a `role="list"`. Each result strip is `role="img"` with an `aria-label` that counts the passed results out of the last 30.
+- Each run button has an `aria-label` that names the service, for example Run Redis check now.
+- The passing and degraded summary is a polite live region.
+- Reduced motion: the newest result appears without the accent flash and scale. Checks still run every second.
+
+## Theming
+
+The element reads your shadcn theme tokens through its shadow root, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+This component reads `--border`, `--card`, `--destructive`, `--foreground`, `--lumesec`, `--lumesec-success`, `--lumesec-warning` and `--muted-foreground`.
+
+To restyle only LumeSec elements, set the matching `--ui-*` overrides: `--ui-accent`, `--ui-border`, `--ui-danger`, `--ui-fg`, `--ui-fg2`, `--ui-mono`, `--ui-muted`, `--ui-ok`, `--ui-surface` and `--ui-warn`.
+
+## Notes
+
+- Built-in demo data: seven checks (AIOP API on app-01 and app-02, PostgreSQL, Redis, Identity, Inference, Loki). No attribute selects a record.
+- Results are simulated: Inference degrades when its latency passes 1.5 s, the other checks fail at random about 1.5% of the time.
+- Container query: under 440 px the result strip moves to its own line.
+
+<RelatedComponents tag="sv-health" />

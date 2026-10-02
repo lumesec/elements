@@ -1,0 +1,40 @@
+{
+  "summary": "Application shell with navigation, environment switch, search and a queue that collects planned changes from the components inside it.",
+  "attributes": [
+    { "name": "height", "type": "number", "default": "780", "description": "Shell height in pixels. Read once on first connect." }
+  ],
+  "events": [
+    { "name": "navigate", "detail": "{ view: string }", "description": "Fires when a navigation item is clicked. `view` is `overview`, `map`, `hosts`, `services`, `ports`, `proxy`, `certs`, `changes` or `settings`. The shell marks the item current and updates the breadcrumb; swapping the content is up to you." },
+    { "name": "environment", "detail": "{ env: string }", "description": "Fires when an environment button is clicked. `env` is `Production` or `Staging`." },
+    { "name": "search", "detail": "{ query: string }", "description": "Fires when Enter is pressed in the search field." },
+    { "name": "apply", "detail": "{ count: number }", "description": "Fires when Apply finishes, with the number of changes applied." }
+  ],
+  "methods": [
+    { "signature": "apply()", "description": "Applies the queued changes: runs the progress bar, empties the queue, calls `applyPlanned()` on every descendant that has it and fires `apply`. Does nothing when the queue is empty." }
+  ],
+  "properties": [],
+  "keyboard": [
+    { "keys": "/", "action": "Focus the search field. Ignored while focus is in an input, textarea or select, or when the shell is outside the viewport." },
+    { "keys": "Enter", "action": "In the search field: fire `search`." }
+  ],
+  "accessibility": [
+    "The sidebar is an `aside` labelled Main navigation; the current item has `aria-current=\"page\"`.",
+    "The environment switch is a `role=\"group\"` labelled Environment with `aria-pressed` buttons.",
+    "The search input has an `aria-label`. The drawer button is labelled Open navigation and does not expose `aria-expanded`.",
+    "Pending changes opens a `role=\"dialog\"` popover and has `aria-haspopup=\"dialog\"`. Apply is disabled while the queue is empty.",
+    "A polite live region announces how many changes were applied. The progress bar is `aria-hidden`."
+  ],
+  "motion": "Apply completes after 30 ms instead of about 1.5 s, without the progress animation or pixel burst; the counter changes without rolling and the drawer and sync pulse do not animate.",
+  "slots": [
+    { "name": "brand", "description": "Logo at the top of the sidebar, shown 22 px high." },
+    { "name": "toolbar", "description": "Content of the bar under the header. Defaults to a sentence about planned changes. Hidden under 760 px." },
+    { "name": "main", "description": "Main content, for example `<sv-map slot=\"main\" fill>`." },
+    { "name": "(default)", "description": "Unslotted children are also placed in the content area." }
+  ],
+  "notes": [
+    "Any bubbling `change` event from a descendant whose `detail` has an `action` is added to the pending queue and listed in the popover with a time stamp, for example `add-service`, `migrate` or `renew-cert`. Entries are not deduplicated.",
+    "The navigation counts (9 hosts, 19 services, 22 ports, 6 routes, 5 certificates) and the agent sync label are fixed demo text.",
+    "Container query: under 760 px the navigation becomes a drawer behind a menu button and the search field is hidden.",
+    "A pointer press outside the pending-changes area closes the popover."
+  ]
+}

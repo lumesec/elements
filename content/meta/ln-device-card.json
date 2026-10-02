@@ -1,0 +1,48 @@
+{
+  "summary": "Card for one network device with live rates on its uplink, a rate sparkline, CPU and memory, and a Restart that shows its progress.",
+  "attributes": [
+    {
+      "name": "device",
+      "type": "string",
+      "default": "gw",
+      "description": "Id of a device in the built-in demo network: `wan1`, `wan2`, `gw`, `core`, `srv`, `aiop1`, `aiop2`, `gpu`, `nas`, `ap1`, `ap2`, `ap3` or `cam`. Unknown ids fall back to `gw`. Read once when the element connects; later changes are ignored."
+    }
+  ],
+  "events": [
+    {
+      "name": "locate",
+      "detail": "{ device: string }",
+      "description": "Fires when Locate is pressed. The card also flashes a ring twice."
+    },
+    {
+      "name": "open",
+      "detail": "{ device: string }",
+      "description": "Fires when Open is pressed. The card does not navigate on its own."
+    },
+    {
+      "name": "restart",
+      "detail": "{ device: string }",
+      "description": "Fires when a restart begins. Restart only acts while the device is online."
+    },
+    {
+      "name": "restarted",
+      "detail": "{ device: string }",
+      "description": "Fires when the restart completes, about 2.8 s later, and uptime starts again from zero."
+    }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "Locate, Restart and Open are native `button` elements. Restart is disabled while a restart runs.",
+    "The uplink canvas and the sparkline are `aria-hidden`; rates, details, CPU and memory are text.",
+    "There is no live region, so status changes are not announced."
+  ],
+  "motion": "Traffic pixels on the uplink are not drawn, the status pulse stops, and restart progress completes in 0.3 s instead of 2.8 s; the Locate flash still plays.",
+  "slots": [],
+  "notes": [
+    "Shows one record from the built-in demo network, selected with `device` (for example `device=\"aiop1\"`). Rates are simulated and update every second while the element is on screen.",
+    "To show another device, render a new element (in React, change its `key`), because `device` is not observed.",
+    "The internet uplink records (`wan1`, `wan2`) carry no MAC, firmware, CPU, memory or uptime values; the card shows a dash for each."
+  ]
+}

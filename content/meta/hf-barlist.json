@@ -1,0 +1,45 @@
+{
+  "summary": "Ranked bar list with dithered bars behind the labels that grow in one after another; hover or focus runs a sheen along a bar.",
+  "attributes": [
+    {
+      "name": "data",
+      "type": "string",
+      "default": "src/auth/session.ts:184,src/api/client.ts:121,src/ui/composer.tsx:96,tests/auth.spec.ts:58,README.md:21",
+      "description": "Comma-separated `label:value` rows, split at the last colon. Rows are sorted by value, highest first."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Most edited files",
+      "description": "Header text on the left."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "default": "Edits",
+      "description": "Header text on the right, above the values."
+    }
+  ],
+  "events": [],
+  "methods": [],
+  "properties": [
+    {
+      "name": "items",
+      "type": "Array<{ label: string, v: number }>",
+      "readonly": true,
+      "description": "Rows parsed from `data`, sorted by value, highest first."
+    }
+  ],
+  "keyboard": [],
+  "accessibility": [
+    "Each row has `tabindex=\"0\"` and an `aria-label` of the form `label: value`; rows have no role.",
+    "The canvas is `aria-hidden`.",
+    "Focusing a row runs the same sheen as hover."
+  ],
+  "motion": "With reduced motion the bars appear at full width without growing and no sheen runs; the hover highlight still fades.",
+  "slots": [],
+  "notes": [
+    "Bar lengths are relative to the largest value.",
+    "Rows are built once on connect; attributes are not observed."
+  ]
+}

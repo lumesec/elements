@@ -1,0 +1,22 @@
+{
+  "summary": "Backends behind the demo api.lumesec.local route with weights, open connections and balancing method. Draining lets connections finish.",
+  "attributes": [],
+  "events": [
+    { "name": "change", "detail": "{ action: 'lb-method', method: string } | { action: 'weight', backend: string, weight: number } | { action: 'enable-backend' | 'drain-backend', backend: string }", "description": "Fires when the method changes (`Round robin`, `Least connections` or `IP hash`), when a weight slider is released, or when a backend is drained or enabled. `backend` is `api-1`, `api-2` or `api-3`." }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "The balancing method is a `role=\"group\"` labelled Balancing method with `aria-pressed` buttons.",
+    "Each backend has a `role=\"switch\"` labelled Drain or Enable plus the backend, and a native range input (0 to 100, step 5) with an `aria-label`. The switch state and label follow the backend, also when raising a weight enables it.",
+    "A polite live region explains the chosen method and the drain state. The traffic canvas is `aria-hidden`."
+  ],
+  "motion": "No request particles are drawn. Shares and connection counts still update every second.",
+  "slots": [],
+  "notes": [
+    "Built-in demo data: AIOP API on app-01 and app-02 at weight 50 and a planned third backend on app-03 at weight 0, sharing 1,700 req/s. Raising the planned backend's weight enables it. No attribute selects a record.",
+    "Traffic shares follow the weights of enabled backends; the balancing method changes only the explanation.",
+    "A drained backend's open connections fall by about half each second."
+  ]
+}

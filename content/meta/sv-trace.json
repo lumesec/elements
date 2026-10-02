@@ -1,0 +1,22 @@
+{
+  "summary": "Waterfall of one request across demo services. Replay sweeps a cursor through time and lights each span while it runs.",
+  "attributes": [],
+  "events": [
+    { "name": "select", "detail": "{ span: string }", "description": "Fires when a span row is clicked. `span` is the service id of that span; the same id can occur more than once in a trace." },
+    { "name": "replay", "detail": "{ trace: string }", "description": "Fires when a replay finishes, with the trace label, for example `GET api.lumesec.local/v1/projects`." }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "The trace switch is a `role=\"group\"` labelled Trace with `aria-pressed` buttons.",
+    "Span rows are buttons with `aria-pressed` for the selection. The selected span's details are in a polite live region.",
+    "The time axis is `aria-hidden`."
+  ],
+  "motion": "Replay completes in 0.01 s instead of 2.4 s, so the bars fill almost at once.",
+  "slots": [],
+  "notes": [
+    "Built-in demo data: two traces with seven spans each, Projects (GET /v1/projects, 46 ms) and Inference (POST /v1/infer, 1.34 s), over services from `INFRA`. No attribute selects a trace.",
+    "Indentation shows call depth."
+  ]
+}

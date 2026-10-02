@@ -1,0 +1,105 @@
+{
+  "summary": "Editable site topology graph: traffic pixels on each link follow its measured rate, and devices or links open an inspector when selected.",
+  "attributes": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "Innsbruck HQ",
+      "description": "Title shown in the toolbar. Read once when the element connects; later changes are ignored."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "default": "560",
+      "description": "Stage height in pixels. Read once when the element connects. When it is not set, stages narrower than 640px size their height to fit the graph."
+    }
+  ],
+  "events": [
+    {
+      "name": "select",
+      "detail": "{ device: string } | { link: [string, string] }",
+      "description": "Fires when a device or a link is selected by pointer, keyboard or the inspector's connection list, and after a device or link is added. `link` holds the ids of both ends. Not fired when the selection is cleared."
+    },
+    {
+      "name": "restart",
+      "detail": "{ device: string }",
+      "description": "Fires when Restart is pressed in the inspector. The device shows Restarting for about 2.6 s."
+    },
+    {
+      "name": "change",
+      "detail": "{ added: string } | { removed: string } | { linked: [string, string] } | { unlinked: [string, string] }",
+      "description": "Fires when the graph changes: a device is added or removed, or a link is drawn or removed. Removing a device drops its links without separate `unlinked` events."
+    },
+    {
+      "name": "move",
+      "detail": "{ device: string, x: number, y: number }",
+      "description": "Fires when a pointer drag of a device card ends. `x` and `y` are rounded graph coordinates. Arrow-key moves do not fire it."
+    }
+  ],
+  "methods": [
+    {
+      "signature": "fit(anim?: boolean)",
+      "description": "Scales and centres the view so every device fits. Animates unless `anim` is false or reduced motion is on. Same as the Fit to view button."
+    },
+    {
+      "signature": "tidy()",
+      "description": "Arranges the devices as a tree from the uplinks down, then fits the view. Same as the Tidy button."
+    },
+    {
+      "signature": "addDevice(type: \"switch\" | \"ap\" | \"server\" | \"camera\" | \"storage\")",
+      "description": "Adds a device near the centre of the view, selects it and fires `change` with `added`. The device shows Adopting for 2.4 s. Works with edit mode off."
+    }
+  ],
+  "properties": [],
+  "keyboard": [
+    {
+      "keys": "Enter / Space",
+      "action": "On a focused device card: select it and open the inspector."
+    },
+    {
+      "keys": "ArrowLeft / ArrowRight / ArrowUp / ArrowDown",
+      "action": "On a focused device card: move it 10 px, or 40 px with Shift."
+    },
+    {
+      "keys": "Delete / Backspace",
+      "action": "In edit mode: remove the focused device (internet uplinks excepted), or the selected link when no card has focus."
+    },
+    {
+      "keys": "+ / =",
+      "action": "Zoom in, when focus is in the stage but not on a device card."
+    },
+    {
+      "keys": "-",
+      "action": "Zoom out, when focus is in the stage but not on a device card."
+    },
+    {
+      "keys": "0",
+      "action": "Fit the graph to the view, when focus is in the stage but not on a device card."
+    },
+    {
+      "keys": "Escape",
+      "action": "In the stage: clear the selection and close the Add device menu. In the menu: close it and return focus to Add device."
+    },
+    {
+      "keys": "ArrowDown / ArrowUp",
+      "action": "In the Add device menu: move to the next or previous item, wrapping around."
+    }
+  ],
+  "accessibility": [
+    "The stage is a focusable `role=\"application\"` region whose `aria-label` describes the keyboard controls.",
+    "Each device card is a `role=\"button\"` with `tabindex=\"0\"` and an `aria-label` of name, status and IP address.",
+    "Edit, Traffic and Rates are toggle buttons with `aria-pressed`. Add device has `aria-haspopup=\"menu\"` and opens a `role=\"menu\"` of `menuitem` buttons; the first item receives focus.",
+    "The zoom buttons are labelled Zoom out, Zoom in and Fit to view.",
+    "Selections are announced in a polite live region (\"Selected …\"). The inspector is `aria-live=\"polite\"` and its rates refresh every second.",
+    "Links are drawn on a canvas and can be selected with a pointer only. The canvas and the legend are `aria-hidden`.",
+    "Closing the inspector returns focus to the stage."
+  ],
+  "motion": "Traffic pixels are not drawn, fit, zoom and Tidy jump without animation, and the card and inspector entrance animations are switched off; centring on a device still eases.",
+  "slots": [],
+  "notes": [
+    "Shows built-in demo data for one site: the shared device set from the network engine (ids such as `gw`, `core`, `aiop1`) plus a Frankfurt DC site and three client groups. No attribute selects other data; link rates are simulated and update every second while the element is on screen.",
+    "Edits (moved devices, new devices and links) exist only inside the element and are lost when it is recreated.",
+    "Ctrl or ⌘ with the mouse wheel zooms between 30% and 220%, two pointers pinch-zoom, and dragging the background pans.",
+    "The React wrapper's `ref` is typed as the element class, so its methods can be called once the element is connected."
+  ]
+}

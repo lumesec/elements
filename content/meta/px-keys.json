@@ -1,0 +1,25 @@
+{
+  "summary": "Typing test over a pixel keyboard where each key flashes, ripples to its neighbours, builds heat with use and turns red on a miss.",
+  "attributes": [],
+  "events": [
+    { "name": "done", "detail": "{ wpm: number, accuracy: number }", "description": "Fires when the typed text matches the target line. `accuracy` is a whole percentage." }
+  ],
+  "methods": [
+    { "signature": "reset()", "description": "Clears the input, the timer, the score and the key heat, re-enables the field and focuses it." }
+  ],
+  "properties": [],
+  "keyboard": [
+    { "keys": "Printable characters (in the input)", "action": "Flash the matching key and count the keystroke; a wrong character flashes red and lowers accuracy." }
+  ],
+  "accessibility": [
+    "The target line has `aria-label=\"Type this: pixels glow when you type them\"`; the input has `aria-label=\"Typing test\"`.",
+    "The keyboard canvas has `role=\"img\"` and `aria-label=\"Keyboard heatmap\"`.",
+    "The WPM and accuracy line is an `aria-live=\"polite\"` region. The input is disabled once the line is complete; Reset is a native button."
+  ],
+  "motion": "With reduced motion, only the completion sparks and the rolling status text are suppressed; key flashes and ripples still play.",
+  "slots": [],
+  "notes": [
+    "The target sentence is fixed demo content. WPM counts correct keystrokes divided by five per minute from the first key.",
+    "The heatmap covers letters and the space bar; the key letters are drawn in the page font. Reset also clears the key heat. The canvas is 104px tall."
+  ]
+}

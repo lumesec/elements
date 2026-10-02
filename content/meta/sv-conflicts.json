@@ -1,0 +1,21 @@
+{
+  "summary": "Conflicts in a planned change set, such as taken ports, shadowed routes and public listeners, each with a one-click fix.",
+  "attributes": [],
+  "events": [
+    { "name": "change", "detail": "{ action: string, service?: string, port?: number, bind?: string, host?: string, from?: string, to?: string }", "description": "Fires when a fix is applied, with the change it plans: `move-port` (`service`, `port`), `bind` (`service`, `port`, `bind`), `add-route` (`host`) or `add-dependency` (`from`, `to`, `port`)." }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "Conflicts are a `role=\"list\"`. Each fix is a button that is disabled once pressed.",
+    "A polite live region announces each resolved conflict and how many are left.",
+    "When none are left, a `role=\"status\"` message says the plan can be applied."
+  ],
+  "motion": "Resolved items disappear without sliding out, the counter changes without rolling, and the final pixel burst is skipped.",
+  "slots": [],
+  "notes": [
+    "Built-in demo data: four fixed conflicts (port 3000 on app-01, the shadowed /v1/infer route, Redis on 0.0.0.0, a missing firewall rule from app-02 to store-01:9000). It does not inspect other components. No attribute selects a record.",
+    "The Redis fix (Bind to 10.0.30.20) emits `{ action: 'bind', service: 'Redis', port: 6379, bind: '10.0.30.20' }`, the same shape as the `change` event of `sv-bindings`."
+  ]
+}

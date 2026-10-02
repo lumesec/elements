@@ -1,0 +1,36 @@
+{
+  "summary": "Sortable, searchable table of every device at the demo site, with a status filter and a live throughput sparkline on each row.",
+  "attributes": [],
+  "events": [
+    {
+      "name": "select",
+      "detail": "{ device: string }",
+      "description": "Fires when a row is clicked or Enter is pressed on a focused row. `device` is the device id."
+    }
+  ],
+  "methods": [],
+  "properties": [],
+  "keyboard": [
+    {
+      "keys": "Enter",
+      "action": "On a focused row: fire `select` for that device."
+    },
+    {
+      "keys": "ArrowDown / ArrowUp",
+      "action": "On a focused row: move focus to the next or previous row."
+    }
+  ],
+  "accessibility": [
+    "The search field is a `type=\"search\"` input labelled \"Search devices\".",
+    "The status filter is a `role=\"group\"` labelled Status with `aria-pressed` buttons (All, Online, Offline).",
+    "Sortable column headers contain buttons; the active column carries `aria-sort` (`ascending` or `descending`).",
+    "Rows are focusable with `tabindex=\"0\"`. Sparklines are `aria-hidden`."
+  ],
+  "motion": "There is no animation beyond hover transitions, which reduced motion removes.",
+  "slots": [],
+  "notes": [
+    "Lists the built-in demo devices of the network engine without the two internet uplinks (11 devices). No attribute selects other data; throughput is simulated and refreshes every 1.5 s while the element is on screen.",
+    "Search matches name, IP address and model. Sorting by Uptime or Throughput starts descending; other columns start ascending, and a second click reverses the order.",
+    "Uses a container query: below 640px the MAC and Uptime columns hide, below 470px the IP column and the sparklines hide."
+  ]
+}

@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+
+      # pnpm version comes from "packageManager" in package.json
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # postinstall runs fumadocs-mdx, which generates .source
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate catalog
+        run: pnpm catalog
+
+      # escape-hatch scan, SSR import and render, strict type-check, usage snippets; no database or network
+      - name: Quality gates
+        run: pnpm verify
+
+      # catalog, registry and CDN modules, then next build; without DATABASE_URL the site uses embedded PGlite
+      - name: Build
+        run: pnpm build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://elements.lumesec.ai
+          BETTER_AUTH_SECRET: ci-build-placeholder-not-a-real-secret-0000

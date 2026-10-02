@@ -1,0 +1,23 @@
+{
+  "summary": "Simulates stopping one demo service and lists what depends on it hop by hop, plus the proxy routes that go down or lose an upstream.",
+  "attributes": [],
+  "events": [
+    { "name": "simulate", "detail": "{ service: string, affected: string[] }", "description": "Fires after each simulation with the stopped service id and the ids of every affected service." }
+  ],
+  "methods": [
+    { "signature": "run()", "description": "Simulates stopping the service selected in the menu, as Simulate stop does." }
+  ],
+  "properties": [],
+  "keyboard": [],
+  "accessibility": [
+    "The service menu is labelled Service to stop.",
+    "Results are rendered into a polite live region."
+  ],
+  "motion": "Result chips appear at once instead of fading in one after another, and the count changes without rolling.",
+  "slots": [],
+  "notes": [
+    "Built-in choices from `INFRA`: PgBouncer (default), Redis, Identity, AIOP API on app-01, Inference, Directory and Object store. No attribute selects a record.",
+    "The cascade walks the demo edges from provider to consumer, proxy routes included, monitoring scrapes and Internet clients excluded. An AIOP API instance counts as degraded while its twin is still up; a route that keeps one upstream is marked one upstream left.",
+    "Choosing another service clears the previous result."
+  ]
+}

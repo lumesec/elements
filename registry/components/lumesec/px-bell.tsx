@@ -1,0 +1,31 @@
+"use client";
+
+import { useLumesecElement, type LumesecElementProps } from "@/lib/lumesec/react";
+import "@/components/lumesec/px-bell.element";
+import type * as ElementModule from "@/components/lumesec/px-bell.element";
+
+/** The `<px-bell>` element, with its properties and methods. */
+export type PxBellElement = ElementModule.Bell;
+
+export interface PxBellProps extends Omit<LumesecElementProps<PxBellElement>, "count" | "onNotify" | "onRead"> {
+  /** Starting unread count. Read once on first connect. Default: `2`. */
+  count?: number;
+  /** Fires on each new notification with the new unread count. */
+  onNotify?: (event: ElementModule.BellEventMap["notify"]) => void;
+  /** Fires when the bell is clicked while there are unread notifications. */
+  onRead?: (event: ElementModule.BellEventMap["read"]) => void;
+}
+
+/**
+ * Notification bell · `<px-bell>` · LumeSec Elements, Pixel Lab.
+ * Pixel notification bell that swings with a lagging clapper and pops its badge on new items; clicking it clears the badge in a spray of pixels.
+ * @see https://elements.lumesec.ai/components/pixel-lab/bell
+ */
+export function PxBell({ count, onNotify, onRead, ...props }: PxBellProps) {
+  return useLumesecElement(
+    "px-bell",
+    props,
+    { "count": count },
+    { "notify": onNotify, "read": onRead },
+  );
+}
