@@ -1,0 +1,34 @@
+---
+title: "Particle assembly"
+description: "Thousands of particles, one per cell of the image, fly in from a scattered cloud and settle into the picture."
+tag: img-particles
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="img-particles" />
+
+## Installation
+
+<Install tag="img-particles" />
+
+## Usage
+
+<Usage tag="img-particles" />
+
+## Behaviour
+
+Thousands of particles, one per cell of the image, fly in from a scattered cloud and settle into the picture. Each takes its colour from the pixel it lands on and arrives on a spring with a small overshoot, near the origin first.
+
+Changing the image re-routes the same particles to the new one, matched by brightness, so the old picture flows into the new. The pointer pushes particles aside and they spring back.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="img-particles" />

@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Thousands of ink dots placed by darkness and then relaxed into an even stipple.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgStipple } from \"@/components/lumesec/img-stipple\";\n\nexport function Example() {\n  return <ImgStipple />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "An image with a placeholder it computes itself.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgPlaceholder } from \"@/components/lumesec/img-placeholder\";\n\nexport function Example() {\n  return <ImgPlaceholder />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

@@ -1,0 +1,34 @@
+---
+title: "Generation queue"
+description: "A strip of generation jobs."
+tag: img-queue
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="img-queue" />
+
+## Installation
+
+<Install tag="img-queue" />
+
+## Usage
+
+<Usage tag="img-queue" />
+
+## Behaviour
+
+A strip of generation jobs. Queued jobs wait behind a dashed outline with their position, running jobs show a live preview with step dots around the frame, finished ones pop in with a small burst, and failed ones show static with a retry button.
+
+Jobs are typed data you control. The strip is a listbox: arrow keys move, Delete cancels, Enter opens a finished job, and new jobs slide in from the right.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="img-queue" />

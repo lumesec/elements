@@ -22,6 +22,10 @@ const SIGNATURE: Record<string, string> = {
   "pixel-lab": "px-orb",
   "pixel-ui": "px-otp",
   "pixel-hd": "hf-gauge",
+  location: "geo-globe",
+  "image-generation": "img-mosaic",
+  "tasks-notes": "tn-task-row",
+  "smart-home": "home-lamp",
 };
 
 export default function CollectionsPage() {

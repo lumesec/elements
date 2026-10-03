@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A floor plan with the devices in each room and three layers.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { HomeFloorplan } from \"@/components/lumesec/home-floorplan\";\n\nexport function Example() {\n  return <HomeFloorplan />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

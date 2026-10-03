@@ -1,0 +1,75 @@
+{
+  "kind": "react",
+  "summary": "A garden from above with its watering zones: water runs along the main line, sprinklers sweep their arcs and the soil darkens where it lands.",
+  "props": [
+    { "name": "zones", "type": "readonly IrrigationZone[]", "default": "five sample zones", "description": "The zones in queue order: `{ id: string; label: string; kind: \"rotor\" | \"spray\" | \"drip\"; polygon: Point[]; heads?: SprinklerHead[]; dripLine?: Point[]; minutes: number; flow: number; moisture?: number }` in plan units of 100 x 75, y down, with the house along the top (y 0 to 8). `SprinklerHead` is `{ at: Point; radius: number; arc?: [number, number] }`, the arc in degrees from north, clockwise, a full circle when omitted. Rotor and spray zones use `heads`, drip zones `dripLine`. `minutes` is the run time, `flow` the flow rate in L/min, `moisture` the starting soil moisture in percent (default 30). An empty array shows an empty garden and queue." },
+    { "name": "value", "type": "readonly string[]", "default": "-", "description": "Controlled ids of the zones included in Run all. Use with `onValueChange`." },
+    { "name": "defaultValue", "type": "readonly string[]", "default": "every zone", "description": "Ids of the zones included in Run all when uncontrolled." },
+    { "name": "onValueChange", "type": "(ids: string[]) => void", "default": "-", "description": "Called with the new ids, in queue order, when a zone's checkbox changes." },
+    { "name": "running", "type": "string | null", "default": "-", "description": "Controlled id of the zone that is watering, or `null`. Use with `onRunningChange`. A zone set from outside runs from the start of its time, and the run continues through the included zones after it." },
+    { "name": "defaultRunning", "type": "string | null", "default": "null", "description": "Zone that starts watering on mount when uncontrolled; the run then continues through the included zones after it." },
+    { "name": "onRunningChange", "type": "(id: string | null) => void", "default": "-", "description": "Called when a zone starts, and with `null` when the run ends, is skipped past its last zone or is stopped." },
+    { "name": "onRunComplete", "type": "() => void", "default": "-", "description": "Called when Run all has watered its last zone, also when the last zone is skipped. Not called on Stop or at the end of a single zone." },
+    { "name": "rainDelay", "type": "string | null", "default": "null", "description": "Reason to hold the run, shown in the rain notice, for example `6 mm rain expected`. While set, a running zone is held and Run all becomes Run anyway. `null` or an empty string: no hold." },
+    { "name": "usedToday", "type": "number", "default": "0", "description": "Litres already used today before this run. The Today readout adds the litres of this run." },
+    { "name": "timeScale", "type": "number", "default": "30", "description": "Speed of the simulated run: 30 means one minute every 2 seconds, 1 is real time. Clamped to 0.1-3600." },
+    { "name": "label", "type": "string", "default": "\"Garden\"", "description": "Heading of the card and the group's accessible name." },
+    { "name": "locale", "type": "string", "default": "\"en-US\"", "description": "Locale for numbers." }
+  ],
+  "extends": "div",
+  "ref": { "type": "HTMLDivElement", "methods": [] },
+  "subcomponents": [],
+  "keyboard": [
+    { "keys": "Tab / Shift+Tab", "action": "Moves through each zone's checkbox and its Run or Skip button, then the footer buttons." },
+    { "keys": "Space", "action": "On a checkbox: includes or leaves out the zone in Run all." },
+    { "keys": "Enter / Space", "action": "On a button: runs the zone on its own, skips the running zone, or runs, pauses, resumes or stops the run." }
+  ],
+  "accessibility": [
+    "The card is a `role=\"group\"` labelled by its heading, the `label`.",
+    "The garden is a `role=\"img\"` whose name says what it does, such as \"Lawn front watering, 4 min 12 s left, 14.0 L/min\" or \"Garden: 5 zones, idle\". Its canvases, plan, zone labels and valve box are `aria-hidden`.",
+    "The queue is an ordered list named \"Zones\". Each row has a native checkbox labelled with the zone name and described by its kind and flow rate, and a button named \"Run Lawn front only\" or, on the running row, \"Skip Lawn front\". The running row has `aria-current=\"step\"`.",
+    "The status, the flow and the litres are text in a description list; the rolling digits carry a visually hidden copy of the value.",
+    "A visually hidden polite live region announces zone starts (\"Lawn front watering, 12 min.\"), pauses, skips, the end of a single zone and the end of the run (\"Run complete. 450 L used today.\").",
+    "The rain notice is a `role=\"status\"` chip, such as \"Held · 6 mm rain expected\".",
+    "The footer's first button keeps its place while its label changes between Run all, Run anyway, Pause and Resume, so focus stays on it; after Stop, focus moves to it.",
+    "Focus rings are a 2px `--lumesec` outline on keyboard focus only."
+  ],
+  "motion": "With reduced motion there are no jets, droplets, splashes or moving water: the heads of the open zone show their arcs as static dotted wedges, the main line to it shows static chevrons pointing toward the zone, drip emitters hold still, the soil darkens in 10 % steps of the zone's progress, valves switch without draining, and text swaps without rolling.",
+  "notes": [
+    "The plan is 100 x 75 units at a fixed 4:3 ratio, with a hatched house band along the top. Zone outlines are hairlines with their names at the centroid on a small backdrop. Heads are small rings and drip lines are hairlines with an emitter dot every 6 units. Hovering or focusing a row in the queue strengthens its zone's outline.",
+    "The valve box sits on the house wall at (8, 11) with one 4px LED per zone, lit in `--lumesec-info` while that valve is open. The main line runs in right angles from it along the house (y 12), then either straight down to the zone's inlet or, when the middle of the plan (x 50) is nearer, down the middle and across. The inlet is the first head, the start of the drip line, or the zone's centroid. It is drawn as a dashed hairline.",
+    "The soil is a lattice of 1.75px dots at a 4px pitch, masked to the zones. Each dot holds a moisture value that starts at the zone's `moisture` with ±8 % noise. Dry dots are `--muted-foreground` at 14 %; wet dots are `--lumesec-info` at 20-70 % and appear in 4x4 ordered-dither order as the soil gets wetter. Moisture is kept after the run and through resizes.",
+    "When a zone starts, its valve opens and water runs along the main line at 140 px/s as 2px dots 7px apart, led by three brighter dots. When it reaches the zone, the heads spit a few droplets that may fly past the garden's edge, and the jets reach out on a slightly under-damped spring.",
+    "Rotor heads sweep one jet of 14 droplets back and forth over their arc at 40°/s (round and round for a full circle), shedding falling droplets along it; dots within 4° of the jet get wet, so the wet area grows sweep by sweep. Spray heads show radial jets that pulse ±10 % at 3 Hz and wet their whole circle. Drip emitters pulse slowly and wet a band along the tubing that widens over the run. Wetting rates are calibrated so a full run adds about 45 % moisture on average at any `timeScale`, with an uneven front from noise.",
+    "Switching zones, pausing or a rain hold pulls the jets back in 300 ms. A paused or held zone keeps the water in its line; moving to another zone drains the line first, then the next valve opens.",
+    "Run all waters the included zones in queue order, skipping zones with 0 minutes. Run on a row stops the current run and waters that zone alone. Skip moves to the next included zone, or ends the run. While a zone runs, its row counts down (`4:12 left`) with a 2px `--lumesec` progress line, and the footer shows its place in the run and the time left.",
+    "Time advances at `timeScale` while a zone waters and stands while it is paused or held. The countdown, the flow and the litres follow it once a second; litres add up as flow times minutes, including the part of a zone that was skipped or stopped. The run keeps time while the card is off screen; the animation does not.",
+    "With `rainDelay` set, an info chip shows the reason and holds the run: a running zone pauses, and Run all becomes Run anyway. Run anyway, or Run on a row, overrides that notice until it is cleared. Clearing `rainDelay` resumes a held zone.",
+    "From 560px of card width the garden takes 58 % beside the queue; below that they stack, garden first. The card is at most 660px wide. The animation runs only while the garden is on screen and stops when no water moves."
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass your zones as `zones`, with their outlines, heads or drip lines, run times, flow rates and starting moisture. The sample garden and its paths are shown only while `zones` is undefined; with real zones nothing invented is added, and an empty array shows an empty garden and queue."
+  },
+  "tokens": [
+    "--lumesec",
+    "--lumesec-foreground",
+    "--lumesec-info",
+    "--foreground",
+    "--muted-foreground",
+    "--card",
+    "--card-foreground",
+    "--border"
+  ],
+  "usage": "import { HomeIrrigation, type IrrigationZone } from \"@/components/lumesec/home-irrigation\";\n\nconst zones: IrrigationZone[] = [\n  {\n    id: \"lawn\",\n    label: \"Lawn\",\n    kind: \"rotor\",\n    polygon: [\n      { x: 10, y: 15 },\n      { x: 60, y: 15 },\n      { x: 60, y: 50 },\n      { x: 10, y: 50 },\n    ],\n    heads: [\n      { at: { x: 11, y: 16 }, radius: 30, arc: [90, 180] },\n      { at: { x: 59, y: 49 }, radius: 30, arc: [270, 360] },\n    ],\n    minutes: 15,\n    flow: 16,\n    moisture: 30,\n  },\n  {\n    id: \"border\",\n    label: \"Border\",\n    kind: \"drip\",\n    polygon: [\n      { x: 66, y: 15 },\n      { x: 90, y: 15 },\n      { x: 90, y: 70 },\n      { x: 66, y: 70 },\n    ],\n    dripLine: [\n      { x: 78, y: 17 },\n      { x: 78, y: 68 },\n    ],\n    minutes: 20,\n    flow: 4,\n  },\n];\n\nexport function Example() {\n  return <HomeIrrigation zones={zones} usedToday={60} onRunComplete={() => console.log(\"Run complete\")} />;\n}\n",
+  "playground": {
+    "props": { "defaultRunning": "lawn-front", "timeScale": 60 },
+    "controls": [
+      { "name": "defaultRunning", "kind": "enum", "options": ["lawn-front", "lawn-back", "beds", "hedge", "vegetables"], "default": "lawn-front" },
+      { "name": "timeScale", "kind": "number", "options": null, "default": "60" },
+      { "name": "rainDelay", "kind": "string", "options": null, "default": "" },
+      { "name": "usedToday", "kind": "number", "options": null, "default": "0" },
+      { "name": "label", "kind": "string", "options": null, "default": "Garden" }
+    ]
+  }
+}

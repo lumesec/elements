@@ -13,16 +13,25 @@ export interface CanvasSurface {
   width: number;
   /** CSS height in pixels. */
   height: number;
-  /** Device pixel ratio used for the backing store (capped at 3). */
+  /** Device pixel ratio used for the backing store (capped at 3, or at `maxDpr`). */
   dpr: number;
 }
 
+/** Options of sizeCanvas and useCanvas. */
+export interface CanvasOptions {
+  /**
+   * Highest device pixel ratio for the backing store. Default 3. Large maps and globes pass 2, which keeps them sharp
+   * while drawing up to 2.25 times fewer pixels on 3x screens.
+   */
+  maxDpr?: number;
+}
+
 /** Size a canvas's backing store to its CSS box at the device pixel ratio. Returns null when hidden. */
-export function sizeCanvas(canvas: HTMLCanvasElement): CanvasSurface | null {
+export function sizeCanvas(canvas: HTMLCanvasElement, options: CanvasOptions = {}): CanvasSurface | null {
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
   if (!width || !height) return null;
-  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  const dpr = Math.min(window.devicePixelRatio || 1, options.maxDpr ?? 3);
   const pixelWidth = Math.round(width * dpr);
   const pixelHeight = Math.round(height * dpr);
   if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
@@ -37,9 +46,14 @@ export function sizeCanvas(canvas: HTMLCanvasElement): CanvasSurface | null {
 
 /**
  * Keeps a canvas sized to its box. Returns a ref to the current surface (null until mounted and laid
- * out). `onResize` runs after every resize, for layout that depends on the size.
+ * out). `onResize` runs after every resize, for layout that depends on the size. `options.maxDpr` caps the pixel ratio.
  */
-export function useCanvas(ref: React.RefObject<HTMLCanvasElement | null>, onResize?: (surface: CanvasSurface) => void) {
+export function useCanvas(
+  ref: React.RefObject<HTMLCanvasElement | null>,
+  onResize?: (surface: CanvasSurface) => void,
+  options: CanvasOptions = {},
+) {
+  const maxDpr = options.maxDpr ?? 3;
   const surface = React.useRef<CanvasSurface | null>(null);
   const resized = React.useRef(onResize);
   React.useEffect(() => {
@@ -49,14 +63,14 @@ export function useCanvas(ref: React.RefObject<HTMLCanvasElement | null>, onResi
     const canvas = ref.current;
     if (!canvas) return;
     const update = () => {
-      surface.current = sizeCanvas(canvas);
+      surface.current = sizeCanvas(canvas, { maxDpr });
       if (surface.current) resized.current?.(surface.current);
     };
     update();
     const observer = new ResizeObserver(update);
     observer.observe(canvas);
     return () => observer.disconnect();
-  }, [ref]);
+  }, [ref, maxDpr]);
   return surface;
 }
 

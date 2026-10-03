@@ -1,0 +1,34 @@
+---
+title: "Dither ramp"
+description: "A 1-bit dither that builds up threshold by threshold."
+tag: img-dither
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="img-dither" />
+
+## Installation
+
+<Install tag="img-dither" />
+
+## Usage
+
+<Usage tag="img-dither" />
+
+## Behaviour
+
+A 1-bit dither that builds up threshold by threshold. With ordered dither the 64 ranks of the 8x8 matrix switch on in order, so the cross-hatch weave appears before the picture does; then the tone levels increase from two to full.
+
+Switch between Bayer, blue noise, Floyd-Steinberg and Atkinson, and every pixel changes to the new pattern at its own moment. A loupe shows the pattern up close.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="img-dither" />

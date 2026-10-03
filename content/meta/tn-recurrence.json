@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Set how a task repeats: frequency, interval, weekdays, a day of the month or its second Tuesday, and when it ends.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnRecurrence } from \"@/components/lumesec/tn-recurrence\";\n\nexport function Example() {\n  return <TnRecurrence />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

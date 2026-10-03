@@ -1,0 +1,74 @@
+{
+  "kind": "react",
+  "summary": "A tunable-white slider on the black-body scale, spaced in mireds, with a dithered sky where the sun climbs as the light gets cooler.",
+  "props": [
+    { "name": "value", "type": "number", "default": "-", "description": "Controlled colour temperature in kelvin. Use with `onValueChange`. Snapped to `step` and clamped to `min`-`max`." },
+    { "name": "defaultValue", "type": "number", "default": "2700", "description": "Initial value in kelvin when uncontrolled. A form reset returns to it." },
+    { "name": "min", "type": "number", "default": "2200", "description": "Warmest value in kelvin, 1500 to 6400." },
+    { "name": "max", "type": "number", "default": "6500", "description": "Coolest value in kelvin, at least 100 K above `min` and at most 6500." },
+    { "name": "step", "type": "number", "default": "50", "description": "Step in kelvin for dragging and the arrow keys. Values snap to multiples of it." },
+    { "name": "presets", "type": "WhitePreset[]", "default": "WHITE_PRESETS", "description": "Preset buttons, `{ kelvin: number; label: string }`, at most five; the rest are ignored. The default is Candle 2200, Warm 2700, Neutral 4000, Cool 5000 and Daylight 6500, exported as `WHITE_PRESETS`. Pass an empty array to hide the row and the tick marks." },
+    { "name": "showSky", "type": "boolean", "default": "true", "description": "Shows the sky above the track." },
+    { "name": "label", "type": "string", "default": "\"Colour temperature\"", "description": "Heading above the readout and the slider's accessible name." },
+    { "name": "name", "type": "string", "default": "-", "description": "Submits the kelvin value with a form through a hidden input." },
+    { "name": "disabled", "type": "boolean", "default": "false", "description": "Dims the control and ignores pointer and keyboard input. The slider leaves the tab order and the presets are disabled." },
+    { "name": "onValueChange", "type": "(value: number) => void", "default": "-", "description": "Called once per gesture: on release, on a preset and on each key press that changes the value." },
+    { "name": "onValueInput", "type": "(value: number) => void", "default": "-", "description": "Called while dragging, each time the snapped value under the pointer changes, and with the old value when Escape cancels the drag." }
+  ],
+  "extends": "div",
+  "ref": { "type": "HTMLDivElement", "methods": [] },
+  "subcomponents": [],
+  "keyboard": [
+    { "keys": "ArrowLeft / ArrowDown", "action": "Warmer by `step`." },
+    { "keys": "ArrowRight / ArrowUp", "action": "Cooler by `step`." },
+    { "keys": "PageDown / PageUp", "action": "Warmer or cooler by 500 K." },
+    { "keys": "Home / End", "action": "The warm end (`min`) or the cool end (`max`)." },
+    { "keys": "Escape", "action": "While dragging: cancels the drag and returns to the value it started at." }
+  ],
+  "accessibility": [
+    "The track is a `role=\"slider\"` with `aria-valuemin` and `aria-valuemax` in kelvin, `aria-valuenow` and an `aria-valuetext` such as \"2700 K, Warm white\". The heading is its accessible name through `aria-labelledby`.",
+    "While dragging, the value attributes follow the value under the pointer; otherwise they show the committed value.",
+    "The readout and the name above the track repeat the value and are `aria-hidden`. The sky and all canvases are `aria-hidden`.",
+    "Presets are buttons in a group labelled \"Presets\", with `aria-pressed` on the one that matches the value and an accessible name such as \"Warm, 2700 K\".",
+    "The track's focus ring is a 2px `--lumesec` ring outside a 2px `--card` gap; preset buttons get a 2px `--lumesec` outline. Both show on keyboard focus only. A press focuses the slider without scrolling.",
+    "Only the track has `touch-action: none`, so the page still scrolls when a touch starts on the sky or the presets."
+  ],
+  "motion": "With reduced motion the thumb and the sun jump to their positions, the sky changes colour at once and appears without its reveal, presets land without the pop and the sparks, and the readout and name swap without rolling.",
+  "form": "With `name`, a hidden input submits the committed value in kelvin, such as `2700`. It is disabled, and so not submitted, while the control is disabled. A form reset returns to `defaultValue`.",
+  "notes": [
+    "The root is a card up to 380 px wide: the heading with the kelvin readout and the name of the white, the 96 px sky, the 34 px track with tick marks for the presets under it, and the preset row. At 375 px the five presets are about 60 px wide each.",
+    "The scale is linear in mireds (1,000,000 / K), not in kelvin, so equal distances on the track look like equal changes of colour: the warm half of the range takes more room than the cool half.",
+    "The track is a swatch of the black-body colour: one column of seven 3 px dots every 4 px, mixed in OKLab from colour stops every 250 K, with the gaps tinted faintly. It uses the raw colour in both themes. The thumb is a 26 px circle that takes the colour at its position as it moves, with a ring in the card colour.",
+    "Pressing the track glides the thumb to the press point on a spring, dragging follows the pointer, and the release springs it to the snapped value. The thumb shrinks slightly while dragging.",
+    "The name next to the readout is `whiteName` of the value: Candle below 2400 K, Warm white below 3000, Soft white below 3600, Neutral white below 4600, Cool white below 5600, else Daylight. The default preset labels follow the same names. The kelvin digits and the name roll up toward cool and down toward warm.",
+    "The sky is a dot lattice on a 4 px pitch, from the light's colour at the horizon to a zenith mixed toward `--lumesec-info` as the light gets cooler. Dots show by a 4 x 4 ordered dither whose density rises toward the sun and with cooler light. At the warm end the top of the sky thins out and a band in the colour of `min` lies along the horizon; toward the cool end the sky fills in evenly.",
+    "The sun is a disc of dots on a quadratic Bézier from low on the left to high on the right, with a hotter core and a glow (additive on dark themes). It moves on a softer spring than the thumb, and the sky's colours ease toward the value with a 120 ms half-life.",
+    "On light themes the sky and the sun are drawn with `lightInk`, which deepens and saturates light colours so cool whites stay visible on the muted panel. The track and the preset swatches use the raw colours.",
+    "The first time the sky is on screen its dots come up outward from the sun with an uneven front, in 0.9 s, while the sun grows out of its centre.",
+    "Picking a preset glides the thumb to it; when it lands, the thumb pops and sparks in the new light fly out past the edge of the card.",
+    "Preset kelvin values are snapped to `step` and clamped to the range like the value. The animation runs only while the slider is on screen and stops when everything has settled. Colours follow the theme and are re-read when it changes."
+  ],
+  "tokens": [
+    "--lumesec",
+    "--lumesec-glint",
+    "--lumesec-info",
+    "--foreground",
+    "--muted-foreground",
+    "--muted",
+    "--card",
+    "--border"
+  ],
+  "usage": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { HomeColorTemp } from \"@/components/lumesec/home-color-temp\";\n\nexport function Example() {\n  const [kelvin, setKelvin] = React.useState(2700);\n  return <HomeColorTemp value={kelvin} onValueChange={setKelvin} />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": [
+      { "name": "defaultValue", "kind": "number", "options": null, "default": "2700" },
+      { "name": "min", "kind": "number", "options": null, "default": "2200" },
+      { "name": "max", "kind": "number", "options": null, "default": "6500" },
+      { "name": "step", "kind": "number", "options": null, "default": "50" },
+      { "name": "showSky", "kind": "boolean", "options": null, "default": "true" },
+      { "name": "label", "kind": "string", "options": null, "default": "Colour temperature" },
+      { "name": "disabled", "kind": "boolean", "options": null, "default": "false" }
+    ]
+  }
+}

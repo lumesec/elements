@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A seven-pass interlaced image load.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgInterlace } from \"@/components/lumesec/img-interlace\";\n\nexport function Example() {\n  return <ImgInterlace />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

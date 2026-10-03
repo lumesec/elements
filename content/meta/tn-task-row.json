@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A full task row: round check, title, due chip, tags, a notes glyph and a subtask count.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnTaskRow } from \"@/components/lumesec/tn-task-row\";\n\nexport function Example() {\n  return <TnTaskRow />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

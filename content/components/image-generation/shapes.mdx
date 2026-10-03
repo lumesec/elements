@@ -1,0 +1,34 @@
+---
+title: "Shape by shape"
+description: "The image is rebuilt from a few hundred translucent shapes, added one at a time."
+tag: img-shapes
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="img-shapes" />
+
+## Installation
+
+<Install tag="img-shapes" />
+
+## Usage
+
+<Usage tag="img-shapes" />
+
+## Behaviour
+
+The image is rebuilt from a few hundred translucent shapes, added one at a time. For each shape a search tries random candidates and mutates the best until it stops improving, and you see its outline settle before it lands.
+
+Choose triangles, ellipses, rectangles or a mix. Clicking the image sends the next shapes to that area, and the similarity score rolls up as the picture fills in.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="img-shapes" />

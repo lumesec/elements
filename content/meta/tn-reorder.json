@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Drag rows to reorder them.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnReorder } from \"@/components/lumesec/tn-reorder\";\n\nexport function Example() {\n  return <TnReorder />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

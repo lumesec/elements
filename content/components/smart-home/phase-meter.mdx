@@ -1,0 +1,34 @@
+---
+title: "Three-phase meter"
+description: "A three-phase power meter drawn as a phasor diagram."
+tag: home-phase-meter
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="home-phase-meter" />
+
+## Installation
+
+<Install tag="home-phase-meter" />
+
+## Usage
+
+<Usage tag="home-phase-meter" />
+
+## Behaviour
+
+A three-phase power meter drawn as a phasor diagram. The three current vectors sit 120 degrees apart, each as long as its phase current, and leave a short afterglow like a scope trace when the readings change.
+
+The neutral current, the sum of the three, sits at the centre. It stays small while the phases are balanced and turns amber when one phase carries much more than the others. Voltage, current, power and power factor per phase roll in a table below.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="home-phase-meter" />

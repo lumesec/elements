@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Pick when a task comes back: later today, tonight, tomorrow, this weekend or next week, each with its time beside it, or drag your own time on a timel",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnSnooze } from \"@/components/lumesec/tn-snooze\";\n\nexport function Example() {\n  return <TnSnooze />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

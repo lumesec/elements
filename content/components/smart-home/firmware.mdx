@@ -1,0 +1,34 @@
+---
+title: "Firmware update"
+description: "A firmware update for one device, drawn on its flash memory."
+tag: home-firmware
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="home-firmware" />
+
+## Installation
+
+<Install tag="home-firmware" />
+
+## Usage
+
+<Usage tag="home-firmware" />
+
+## Behaviour
+
+A firmware update for one device, drawn on its flash memory. The device has two slots: it keeps running from one while the new version is written block by block into the other, then restarts into it.
+
+Each stage shows on the memory map: blocks erase, fill in address order behind a bright write head, and are read back one by one. A block that fails verification turns red and is written again; if it fails twice the device stays on the old version.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="home-firmware" />

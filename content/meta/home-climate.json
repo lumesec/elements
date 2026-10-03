@@ -1,0 +1,79 @@
+{
+  "kind": "react",
+  "summary": "Temperature and humidity with the dew point, and a comfort chart that draws the last 24 hours as a comet whose head is the current reading.",
+  "props": [
+    { "name": "temperature", "type": "number", "default": "-", "description": "Current temperature in °C: the readout and the head of the comet. Defaults to the newest sample of `history`, or 21.4 with the built-in demo data." },
+    { "name": "humidity", "type": "number", "default": "-", "description": "Current relative humidity in percent. Defaults to the newest sample of `history`, or 47 with the built-in demo data." },
+    { "name": "history", "type": "readonly ClimateSample[]", "default": "24 hourly demo samples", "description": "`{ time: Date | number; temperature: number; humidity: number }`, oldest first; a number is epoch milliseconds. Samples with a non-finite value are skipped and the rest are sorted by time. An empty array shows an empty chart with \"No history yet\"." },
+    { "name": "comfortZone", "type": "ComfortZone", "default": "{ temperature: [20, 26], humidity: [30, 60] }", "description": "The comfortable range, `{ temperature: [low, high]; humidity: [low, high] }` in °C and percent. Drawn as the dithered area and used for the status." },
+    { "name": "temperatureRange", "type": "readonly [number, number]", "default": "[14, 30]", "description": "Temperature span of the chart in °C, at least 2 degrees wide. Readings outside it sit on the edge of the chart." },
+    { "name": "unit", "type": "TemperatureUnit", "default": "\"C\"", "description": "Display unit, `\"C\" | \"F\"`. Props stay in Celsius; the readouts, ticks and tooltip use the display unit." },
+    { "name": "label", "type": "string", "default": "\"Bedroom\"", "description": "Room name in the heading, and part of the accessible names of the card and the chart." },
+    { "name": "hour12", "type": "boolean", "default": "false", "description": "Shows times as `2:00 PM` instead of `14:00`." },
+    { "name": "locale", "type": "string", "default": "\"en-US\"", "description": "Locale for numbers." }
+  ],
+  "extends": "div",
+  "ref": { "type": "HTMLDivElement", "methods": [] },
+  "subcomponents": [],
+  "keyboard": [
+    { "keys": "ArrowLeft / ArrowDown", "action": "Selects the previous sample. With nothing selected, selects the newest." },
+    { "keys": "ArrowRight / ArrowUp", "action": "Selects the next sample. With nothing selected, selects the newest." },
+    { "keys": "PageDown / PageUp", "action": "Moves the selection six samples back or forward." },
+    { "keys": "Home / End", "action": "Selects the oldest or the newest sample." },
+    { "keys": "Escape", "action": "Clears the selection. The key is left alone when nothing is selected." }
+  ],
+  "accessibility": [
+    "The card is a `role=\"group\"` labelled by its heading.",
+    "The chart is a focusable `role=\"slider\"` over the sample index (`aria-valuemin` 0, `aria-valuemax` the number of samples minus one) named \"<label> temperature and humidity, last 24 h\". Its `aria-valuetext` reads like the tooltip, such as \"14:00, 21.2 °C, 46 %\", or the current reading, such as \"Now 21.4 °C, 47 %, comfortable\", when nothing is selected. Without samples it is a `role=\"img\"` with the same name.",
+    "The status chip has `role=\"status\"`, so a change such as \"Too humid\" is announced politely. It always has a text label, so colour is not the only cue.",
+    "The readouts are text; their rolling digits carry a visually hidden copy of the value. Both canvases, the axis labels, the legend, the crosshair and the tooltip are `aria-hidden`.",
+    "The focus ring is a 2px `--lumesec` outline around the chart, on keyboard focus only. Leaving the chart clears the selection.",
+    "The chart has `touch-action: pan-y`, so a vertical swipe still scrolls the page."
+  ],
+  "motion": "With reduced motion the trail appears at once, the head jumps to new readings, there are no ripples or sparks, and the guide is a static dotted line without marching dots. The digits and the status swap without rolling.",
+  "notes": [
+    "Values are in Celsius in every prop. With `unit=\"F\"` the readouts and the tooltip show Fahrenheit and the ticks fall on whole Fahrenheit values.",
+    "The dew point uses the Magnus formula: `γ = ln(RH/100) + 17.62T/(243.12 + T)`, `Td = 243.12γ/(17.62 - γ)`. It is exported as `dewPoint(temperature, humidity)`.",
+    "The status is Comfortable inside the zone. Outside it, the larger deviation names it: Too cold or Too warm, Too dry or Too humid, with 1 °C weighing as much as 6.25 % humidity. `climateComfort(temperature, humidity, zone?)` is exported and returns `\"comfortable\" | \"too-cold\" | \"too-warm\" | \"too-dry\" | \"too-humid\" | \"unknown\"`; the root carries the same value as `data-comfort`.",
+    "The chart puts temperature on x over `temperatureRange` and relative humidity on y from 0 to 100 %, with hairline grid lines at 20 % steps and at temperature ticks every 2 °C (the first step of 1, 2, 5, 10, 20, 50 or 100 that gives at most nine ticks). The labels are text; below 320px of chart width every other temperature label is hidden.",
+    "The comfort zone is a 3px lattice of 1.5px `--lumesec-success` dots at 55 %, shown where the 4x4 ordered-dither threshold is below 0.35, with a hairline edge at 60 %. It and the grid are a static layer, painted again only on resize, theme change or new props.",
+    "The trail joins the samples with straight segments and puts a `--lumesec` dot every 3px along them. The newest dots are 2.5px at 78 % opacity, the oldest 1.5px at 8 %, with opacity growing with the square of the age fraction. A step more than three times the typical step between samples is a gap in the data and is not joined.",
+    "The head is the current reading: a 7px `--lumesec` dot in a 2px ring (`--lumesec-glint` on dark themes, `--lumesec-soft` on light ones). When the newest sample is the current reading, the head stands on it. A new reading moves the head on a 2D spring (stiffness 260, damping 0.8), the old head becomes the newest point of the trail, and a ring spreads from where the new reading lands.",
+    "The trail draws in from its oldest end over 1.1 s with an uneven front the first time the chart is on screen, then the head appears.",
+    "While the reading is outside the zone, a dotted line runs from the head to the nearest point of the zone, with 2px dots every 6px that march toward the zone at 18 px/s and shade from `--lumesec` to `--lumesec-success`. A small ring marks where it lands, and the edge it lands on brightens to a 2px line at 90 % (both edges at a corner). When the reading comes back into the zone, sparks fly from the head past the edge of the chart.",
+    "Inside the zone the chart is plain: no guide, and the animation stops once the head has settled. Ripples, sparks and the reveal are drawn on a canvas that reaches 40px past the chart. The animation runs only while the chart is on screen.",
+    "Hovering the chart selects the sample nearest to the pointer and shows hairline crosshairs, a ring on the point and a tooltip such as `14:00 · 21.2 °C · 46 %`. Touch and pen show it while pressed. The tooltip sits above the point, or below it near the top, and slides sideways so it stays inside the chart.",
+    "Times are local and appear only after mount, so server and client markup match. Without `history` the server renders the readouts and an empty chart; after mount `createDemoClimateHistory(end, current?)`, which is exported, creates 24 hourly samples ending at the current hour from a fixed seed: cooler and more humid at night, warmer and drier in the afternoon, a humidity peak around 07:00, and the last six hours bent toward the current reading.",
+    "The card is at most 400px wide; the chart is 184px tall at every width and fits a 375px screen."
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass the readings as `history` and the current values as `temperature` and `humidity`. Without `history` the component shows a generated demo day; with it, nothing invented is added, and an empty array shows an empty chart."
+  },
+  "tokens": [
+    "--lumesec",
+    "--lumesec-soft",
+    "--lumesec-glint",
+    "--lumesec-success",
+    "--lumesec-warning",
+    "--lumesec-info",
+    "--foreground",
+    "--muted-foreground",
+    "--card",
+    "--card-foreground",
+    "--popover",
+    "--popover-foreground",
+    "--border"
+  ],
+  "usage": "import { HomeClimate, type ClimateSample } from \"@/components/lumesec/home-climate\";\n\nconst history: ClimateSample[] = [\n  { time: Date.UTC(2026, 9, 3, 12), temperature: 22.1, humidity: 44 },\n  { time: Date.UTC(2026, 9, 3, 13), temperature: 22.6, humidity: 43 },\n  { time: Date.UTC(2026, 9, 3, 14), temperature: 23.0, humidity: 41 },\n];\n\nexport function Example() {\n  return <HomeClimate label=\"Bedroom\" history={history} temperature={23.0} humidity={41} />;\n}\n",
+  "playground": {
+    "props": { "label": "Bedroom" },
+    "controls": [
+      { "name": "temperature", "kind": "number", "options": null, "default": "21.4" },
+      { "name": "humidity", "kind": "number", "options": null, "default": "47" },
+      { "name": "unit", "kind": "enum", "options": ["C", "F"], "default": "C" },
+      { "name": "label", "kind": "string", "options": null, "default": "Bedroom" },
+      { "name": "hour12", "kind": "boolean", "options": null, "default": "false" }
+    ]
+  }
+}

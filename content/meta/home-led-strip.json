@@ -1,0 +1,73 @@
+{
+  "kind": "react",
+  "summary": "An addressable LED strip with eight effects. A new effect or colour runs down the strip from the controller, and the power draw is estimated.",
+  "props": [
+    { "name": "effect", "type": "LedEffect", "default": "-", "description": "Controlled effect: `\"solid\" | \"chase\" | \"theater\" | \"rainbow\" | \"comet\" | \"twinkle\" | \"fire\" | \"breathe\"`. Use with `onEffectChange`." },
+    { "name": "defaultEffect", "type": "LedEffect", "default": "\"rainbow\"", "description": "Initial effect when uncontrolled." },
+    { "name": "color", "type": "string", "default": "-", "description": "Controlled base colour as hex (`#rgb` or `#rrggbb`), used by every effect except rainbow and fire. Use with `onColorChange`." },
+    { "name": "defaultColor", "type": "string", "default": "\"#8654fb\"", "description": "Initial colour when uncontrolled." },
+    { "name": "brightness", "type": "number", "default": "-", "description": "Controlled brightness, 0 to 100, rounded to whole percent. Use with `onBrightnessChange`." },
+    { "name": "defaultBrightness", "type": "number", "default": "80", "description": "Initial brightness when uncontrolled." },
+    { "name": "speed", "type": "number", "default": "-", "description": "Controlled speed multiplier, 0.25 to 3 in steps of 0.25. Use with `onSpeedChange`." },
+    { "name": "defaultSpeed", "type": "number", "default": "1", "description": "Initial speed when uncontrolled." },
+    { "name": "count", "type": "number", "default": "60", "description": "Number of LEDs, 8 to 300. A new count lays the strip out again and restarts the effect." },
+    { "name": "layout", "type": "\"line\" | \"wave\" | \"loop\"", "default": "\"wave\"", "description": "Shape the strip is laid in: a straight line, two periods of a wave, or a closed rounded rectangle. A change moves the LEDs to the new shape, starting at the controller." },
+    { "name": "swatches", "type": "readonly string[]", "default": "LED_SWATCHES", "description": "Colour choices as hex strings. Invalid entries are skipped; an empty array hides the colour row." },
+    { "name": "wattsPerLed", "type": "number", "default": "0.3", "description": "Draw of one LED at full white in watts, for the power estimate. The default is 60 mA at 5 V." },
+    { "name": "paused", "type": "boolean", "default": "false", "description": "Freezes the effect. Changes still travel down the strip, and the header adds \"Paused\"." },
+    { "name": "showControls", "type": "boolean", "default": "true", "description": "Shows the effect, colour, speed and brightness controls under the strip." },
+    { "name": "label", "type": "string", "default": "\"TV backlight\"", "description": "Heading of the card and the group's accessible name." },
+    { "name": "onEffectChange", "type": "(effect: LedEffect) => void", "default": "-", "description": "Called when an effect is picked, by click or with the arrow keys." },
+    { "name": "onColorChange", "type": "(color: string) => void", "default": "-", "description": "Called with the swatch's colour as lower-case `#rrggbb` when a swatch is picked." },
+    { "name": "onBrightnessChange", "type": "(brightness: number) => void", "default": "-", "description": "Called when the brightness slider is released or moved with the keyboard." },
+    { "name": "onSpeedChange", "type": "(speed: number) => void", "default": "-", "description": "Called when the speed slider is released or moved with the keyboard." }
+  ],
+  "extends": "div",
+  "ref": { "type": "HTMLDivElement", "methods": [] },
+  "subcomponents": [],
+  "keyboard": [
+    { "keys": "ArrowRight / ArrowDown", "action": "In the effect picker: moves to the next effect and selects it, wrapping at the end." },
+    { "keys": "ArrowLeft / ArrowUp", "action": "In the effect picker: moves to the previous effect and selects it, wrapping at the start." },
+    { "keys": "Home / End", "action": "In the effect picker: selects the first or the last effect." },
+    { "keys": "Space / Enter", "action": "On an effect or a swatch: picks it." },
+    { "keys": "ArrowRight / ArrowUp", "action": "On a slider: one step up (0.25× for speed, 1 % for brightness)." },
+    { "keys": "ArrowLeft / ArrowDown", "action": "On a slider: one step down." },
+    { "keys": "PageUp / PageDown", "action": "On a slider: 0.5× for speed, 10 % for brightness." },
+    { "keys": "Home / End", "action": "On a slider: the minimum or the maximum." }
+  ],
+  "accessibility": [
+    "The root is a `role=\"group\"` named by the visible label through `aria-labelledby`.",
+    "The header states the LED count, the effect, \"Paused\" when paused and the estimated draw in text. The stage with the strip, the controller chip and both canvases is `aria-hidden`.",
+    "The effects are a `role=\"radiogroup\"` named \"Effect\" of `role=\"radio\"` buttons with `aria-checked` and roving focus: only the selected effect is in the tab order, and selection follows the arrow keys.",
+    "The swatches are buttons in a group named \"Colour\", each with `aria-pressed` and an `aria-label` that gives a colour name and the hex, such as \"Violet #8654fb\".",
+    "Speed and Brightness are `role=\"slider\"` controls with `aria-valuetext` such as \"1.5×\" and \"80 %\". Only their tracks have `touch-action: none`; the effect row scrolls horizontally on touch.",
+    "Focus rings are 2px `--lumesec` outlines on keyboard focus only."
+  ],
+  "motion": "With reduced motion every effect holds a still frame: rainbow and fire are frozen, chase and comet show their pattern at rest, breathe and twinkle show a steady level. A new effect or colour replaces the old one along the whole strip at once, with no cable pulse, glint or sparks; a new layout and a new brightness apply at once, and the digits and the effect name swap without rolling.",
+  "notes": [
+    "The root is a card, 660px at most and the full width below that. The stage is 150px tall, 120px when the card is narrower than 440px; the wave's amplitude drops from 26px to 18px at the same width. Speed and Brightness sit side by side from a card width of 560px and stack below it.",
+    "The strip is a 7px rounded body in `--muted` with a `--border` hairline. Every layout starts at the left under the controller chip, joined to it by a cable; the loop is a rounded rectangle that runs down its left side first. LED i sits at (i + 0.5) / count of the strip's length.",
+    "Each lit LED is a glow sprite plus a square core. On dark themes the glows add up and bright cores run toward white; on light themes colours go through the collection's light-ink rule, so yellow and white LEDs stay visible on a white card. Unlit LEDs are 2px dots. Dense strips get smaller cores and softer glows.",
+    "Effects: solid; chase, blocks of five at 30 LEDs per second with a tail that falls ×0.6 per LED, one block per third of the strip; theater chase, every third LED, stepping 12 times a second; rainbow, one hue cycle along the strip flowing at 90° per second; comet, a white-hot head at 40 LEDs per second with a sparkling ×0.82 tail; twinkle, LEDs that ignite with a 0.6 % chance per tick in the colour or warm white (2700 K) and decay ×0.92; fire, a heat simulation with its base at the controller; breathe, the whole strip on an exp(sin) curve. Speed scales the effect time. Twinkle and fire step at 60 Hz and start warmed up.",
+    "A new effect or colour leaves the controller as a pulse on the cable (160 ms), then its front runs down the strip at 120 LEDs per second with an uneven edge of ±1.5 LEDs. LEDs past the front keep running the old effect. The three LEDs behind the front glint toward `--lumesec-glint`, the front throws sparks as it goes, and a burst leaves the far end when it arrives. A colour change on the same effect keeps the pattern where it is, so only the colour runs down. At most three effects run at once; a fourth change drops the oldest.",
+    "A new layout moves every LED and the body to the new shape on an under-damped spring, each point starting later the further it is from the controller.",
+    "The draw is Σ(r + g + b) / 765 over the LEDs, times `wattsPerLed`, times the brightness. It is measured from what the strip shows, at most once per second, and rolls in tabular figures. Before the first measurement and on the server it is an average for the effect.",
+    "Brightness follows the slider while it is dragged and eases with an 80 ms half-life. The colour row dims, and from 520px says so, while rainbow or fire is running, since they bring their own colours; a pick still sets the colour for the other effects.",
+    "The animation runs only while the strip is on screen, and stops once a solid strip, a paused strip or a finished change has settled. Colours follow the theme and are re-read when it changes."
+  ],
+  "tokens": ["--card", "--card-foreground", "--foreground", "--muted", "--muted-foreground", "--border", "--lumesec", "--lumesec-foreground", "--lumesec-glint"],
+  "usage": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { HomeLedStrip, type LedEffect } from \"@/components/lumesec/home-led-strip\";\n\nexport function Example() {\n  const [effect, setEffect] = React.useState<LedEffect>(\"comet\");\n  const [color, setColor] = React.useState(\"#3d7bff\");\n  return (\n    <HomeLedStrip\n      label=\"Shelf\"\n      effect={effect}\n      onEffectChange={setEffect}\n      color={color}\n      onColorChange={setColor}\n      count={90}\n      layout=\"line\"\n    />\n  );\n}\n",
+  "playground": {
+    "props": { "label": "TV backlight" },
+    "controls": [
+      { "name": "defaultEffect", "kind": "enum", "options": ["solid", "chase", "theater", "rainbow", "comet", "twinkle", "fire", "breathe"], "default": "rainbow" },
+      { "name": "layout", "kind": "enum", "options": ["line", "wave", "loop"], "default": "wave" },
+      { "name": "count", "kind": "number", "options": null, "default": "60" },
+      { "name": "defaultBrightness", "kind": "number", "options": null, "default": "80" },
+      { "name": "defaultSpeed", "kind": "number", "options": null, "default": "1" },
+      { "name": "paused", "kind": "boolean", "options": null, "default": "false" },
+      { "name": "showControls", "kind": "boolean", "options": null, "default": "true" },
+      { "name": "label", "kind": "string", "options": null, "default": "TV backlight" }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Select many tasks at once with Shift-click ranges, Ctrl or Cmd toggles, or a lasso drag.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnBulkSelect } from \"@/components/lumesec/tn-bulk-select\";\n\nexport function Example() {\n  return <TnBulkSelect />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

@@ -4,8 +4,8 @@
 [![TypeScript: strict](https://img.shields.io/badge/TypeScript-strict-3178c6)](tsconfig.json)
 [![shadcn registry](https://img.shields.io/badge/shadcn-registry-18181b)](https://elements.lumesec.ai/docs/installation)
 
-151 interactive components from the LumeSec design lab, published as a shadcn registry: controls, meters,
-charts and dot-matrix displays. Every component is strict TypeScript, and the shadcn CLI
+181 interactive components from the LumeSec design lab, published as a shadcn registry: controls, meters,
+charts, maps and globes, and dot-matrix displays. Every component is strict TypeScript, and the shadcn CLI
 copies its source into your project, so you can read and change every line. This repository contains the
 components, the scripts that build the registry, and the documentation site at elements.lumesec.ai, where
 every component has a live preview, a playground, an API reference and accessibility notes.
@@ -15,7 +15,7 @@ every component has a live preview, a playground, an API reference and accessibi
 
 ## Use the components
 
-You need React 19 and TypeScript. The React components (Interaction, Pixel UI) also need Tailwind CSS v4, as
+You need React 19 and TypeScript. The React components (Interaction, Pixel UI, Location) also need Tailwind CSS v4, as
 set up by `shadcn init`. The custom elements (Pixel Lab, Pixel HD) style themselves
 inside a shadow root and need no CSS framework.
 
@@ -41,7 +41,7 @@ Step 2 adds the registry to `components.json`:
 ```
 
 Install a whole collection with one command, by its name (`interaction`, `pixel-ui`, `pixel-lab`,
-`pixel-hd`):
+`pixel-hd`, `location`):
 
 ```bash
 npx shadcn@latest add @lumesec/pixel-ui
@@ -67,11 +67,11 @@ More in the documentation: [Installation](https://elements.lumesec.ai/docs/insta
 
 ## What's inside
 
-Two kinds of components in four collections:
+Two kinds of components in five collections:
 
 | Kind | Collections | What ships |
 | --- | --- | --- |
-| Native React | Interaction (11), Pixel UI (30) | `{tag}.tsx`: React 19 + Tailwind CSS v4 + `cn()`, plus shared `lib/lumesec` modules |
+| Native React | Interaction (11), Pixel UI (30), Location (30) | `{tag}.tsx`: React 19 + Tailwind CSS v4 + `cn()`, plus shared `lib/lumesec` modules |
 | Typed custom elements | Pixel Lab (50), Pixel HD (60) | `{tag}.element.ts` + a typed React wrapper `{tag}.tsx`, plus the family engine |
 
 ### Repository layout
@@ -79,7 +79,8 @@ Two kinds of components in four collections:
 ```
 registry/components/lumesec/      the components: {tag}.tsx (React) or {tag}.element.ts + generated {tag}.tsx wrapper
 registry/lib/lumesec/             shared modules (math, color, motion, canvas, pixel-canvas, pixel-font, sparks,
-                                  roll-text, use-controllable-state, fuzzy), the pixel engine
+                                  roll-text, use-controllable-state, fuzzy), the collection helpers (geo, geo-data,
+                                  geo-world, geo-countries, image, image-scenes, tasks, home), the pixel engine
                                   and React bindings for custom elements (react.ts)
 registry/examples/{tag}-demo.tsx  the live demo of each React component
 content/catalog.json              curated entries: title, description, group, layout, lab demo markup
@@ -257,3 +258,7 @@ details (`src/config/site.ts`, the imprint and privacy pages).
 
 The Geist font files in `src/assets/fonts/`, used for the Open Graph images, are licensed under the SIL Open
 Font License 1.1.
+
+The land mask, coastlines and country outlines in `registry/lib/lumesec/geo-world.ts` and `geo-countries.ts` are
+derived from [Natural Earth](https://www.naturalearthdata.com) (public domain) through world-atlas; the country
+codes, names and regions come from the world-countries dataset.

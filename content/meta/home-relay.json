@@ -1,0 +1,74 @@
+{
+  "kind": "react",
+  "summary": "A relay with power metering for one load. Switching on sends a pulse along the wire, and the reading jumps to the inrush peak before it settles.",
+  "props": [
+    { "name": "checked", "type": "boolean", "default": "-", "description": "Controlled relay state. Use with `onCheckedChange`." },
+    { "name": "defaultChecked", "type": "boolean", "default": "true", "description": "Initial state when uncontrolled." },
+    { "name": "power", "type": "number", "default": "-", "description": "Measured power of the load in watts while the relay is on. Negative and non-finite values count as 0. While it is undefined the card shows a demo lamp of about 64 W that drifts by up to ±3 % once a second." },
+    { "name": "history", "type": "readonly number[]", "default": "-", "description": "The last 60 one-second samples in watts, oldest first. Only the last 60 are used; negative values count as 0 and non-finite ones are gaps in the line. While it is undefined the card collects one sample a second from `power` (0 while the relay is off)." },
+    { "name": "energyToday", "type": "number", "default": "-", "description": "Energy used today in kWh. While it is undefined the card starts from a demo value of 1.24 kWh and adds what it measures, once a second." },
+    { "name": "price", "type": "number", "default": "0.32", "description": "Price per kWh in `currency`, for the cost line." },
+    { "name": "currency", "type": "string", "default": "\"EUR\"", "description": "ISO 4217 currency code for the cost line. An unknown code is printed after the amount." },
+    { "name": "limit", "type": "number", "default": "2300", "description": "Power limit in watts. Above it the wire, the reading, the glyph and the chart turn amber and the chip reads `Over 2,300 W`." },
+    { "name": "autoOff", "type": "boolean", "default": "false", "description": "Switches the relay off after 1.5 s above `limit` and calls `onCheckedChange(false)`. The chip then reads `Tripped · overload` until the relay is switched on again." },
+    { "name": "load", "type": "RelayLoad", "default": "\"lamp\"", "description": "Glyph and name of the load: `\"lamp\" | \"heater\" | \"socket\" | \"pump\" | \"appliance\"`." },
+    { "name": "label", "type": "string", "default": "\"Hall lights\"", "description": "Name of the circuit: the visible label of the switch, its accessible name and the group's name." },
+    { "name": "locale", "type": "string", "default": "\"en-US\"", "description": "Locale for numbers and currency." },
+    { "name": "disabled", "type": "boolean", "default": "false", "description": "Dims and disables the switch. The meter keeps reading, and with `autoOff` the relay can still trip." },
+    { "name": "onCheckedChange", "type": "(checked: boolean) => void", "default": "-", "description": "Called when the relay is switched, including when it trips." }
+  ],
+  "extends": "div",
+  "ref": { "type": "HTMLDivElement", "methods": [] },
+  "subcomponents": [],
+  "keyboard": [
+    { "keys": "Space / Enter", "action": "On the switch: toggle the relay." }
+  ],
+  "accessibility": [
+    "The root is a `role=\"group\"` named by the visible label.",
+    "The switch is a `HomeSwitch` (`role=\"switch\"`, `aria-checked`, native button) named by the same label; clicking the label toggles it.",
+    "The reading, its unit, today's energy and the cost are regular text. `RollDigits` gives screen readers each value once.",
+    "A visually hidden `role=\"status\"` region announces only overloads (\"Hall lights is over the limit of 2,300 W.\") and trips, not every sample.",
+    "The chart is a `role=\"img\"` whose name summarises the minute, for example \"Last minute: 58 to 66 W\". The hover readout and the limit label on it are `aria-hidden`.",
+    "The wire, the chart canvas, the glyph and the sparks are `aria-hidden`; the load's name is in the text under the label."
+  ],
+  "motion": "With reduced motion there is no pulse, inrush overshoot, jitter, glyph flash or sparks, and the chart does not scroll or rescale smoothly. Switching on makes the wire live at once and the reading swaps to the power; the current is drawn as static dotted chevrons pointing at the load instead of moving dots, and the animation loop stops.",
+  "notes": [
+    "Switching on runs a Gaussian pulse (σ 10 px) from the switch to the load in 280 ms on easeOutCubic; the wire's dots turn live behind it with a slightly jittered front. The reading stays at 0 until the pulse arrives. Then the glyph flashes and pops, 18 sparks fly out past the edge of the card, and the reading jumps to 1.6 times the power and springs back (stiffness 180, damping 0.55), shown about every 160 ms so the digits roll up and back down.",
+    "While the load draws 10 W or more, current flows along the wire as dots with a bright 2px head and two fading dots behind it. Speed and spacing follow `powerFlow`: speed grows with the log of the power and spacing shrinks with its square root, so a 64 W lamp and a 2.6 kW kettle both read. Switching off drains the live wire from the load back to the switch in 200 ms and the reading rolls to 0.",
+    "The reading uses W below 1 kW and kW from there, with hysteresis (back to W below 950 W), and stays on one line at 375 px. The digits roll up when the power rises and down when it falls.",
+    "Above `limit` the wire, its current, the glyph, the reading and the chart dots above the limit turn `--lumesec-warning`, and the reading shudders by ±0.6 px for 400 ms every 1.5 s. The trip with `autoOff` fires 26 sparks in `--destructive` and `--lumesec-warning` from the switch.",
+    "The chart shows the last 60 samples right-aligned, newest at the right with a larger dot: a dotted line (a dot every 2 px) over an ordered-dither area. The scale runs from just under the lowest to 10 % over the highest sample, never flatter than 10 % of the peak, and eases to new values; each new sample slides the line one slot to the left. When the limit is in range it is a dashed amber hairline with its value as a label. Hovering or touching the chart shows the sample under the pointer, for example `−42 s · 61 W`.",
+    "The animation runs only while the card is on screen. It keeps running while current flows; with reduced motion or less than 10 W it stops once everything has settled. The one-second sampling (collected history, demo drift and the energy count) also runs only while the card is on screen. Colours follow the theme and are re-read when it changes."
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass the meter readings as `power`, `history` and `energyToday`. Each one that is undefined falls back on its own: `power` to a demo lamp of about 64 W, `history` to samples collected once a second from `power` (a demo minute only while `power` is undefined as well), and `energyToday` to a demo 1.24 kWh plus what the card measures. With your values nothing invented is mixed in, and an empty `history` shows an empty chart."
+  },
+  "tokens": [
+    "--lumesec",
+    "--lumesec-glint",
+    "--lumesec-foreground",
+    "--lumesec-warning",
+    "--destructive",
+    "--foreground",
+    "--muted-foreground",
+    "--muted",
+    "--card",
+    "--card-foreground",
+    "--border"
+  ],
+  "usage": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { HomeRelay } from \"@/components/lumesec/home-relay\";\n\nexport function Example({ watts, samples }: { watts: number; samples: number[] }) {\n  const [on, setOn] = React.useState(true);\n  return (\n    <HomeRelay\n      label=\"Kitchen socket\"\n      load=\"appliance\"\n      power={watts}\n      history={samples}\n      energyToday={0.86}\n      checked={on}\n      onCheckedChange={setOn}\n      autoOff\n    />\n  );\n}\n",
+  "playground": {
+    "props": { "label": "Hall lights" },
+    "controls": [
+      { "name": "defaultChecked", "kind": "boolean", "options": null, "default": "true" },
+      { "name": "load", "kind": "enum", "options": ["lamp", "heater", "socket", "pump", "appliance"], "default": "lamp" },
+      { "name": "label", "kind": "string", "options": null, "default": "Hall lights" },
+      { "name": "limit", "kind": "number", "options": null, "default": "2300" },
+      { "name": "autoOff", "kind": "boolean", "options": null, "default": "false" },
+      { "name": "price", "kind": "number", "options": null, "default": "0.32" },
+      { "name": "currency", "kind": "string", "options": null, "default": "EUR" },
+      { "name": "disabled", "kind": "boolean", "options": null, "default": "false" }
+    ]
+  }
+}

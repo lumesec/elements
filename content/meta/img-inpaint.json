@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Paint a mask over the part of the image you want to change.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgInpaint } from \"@/components/lumesec/img-inpaint\";\n\nexport function Example() {\n  return <ImgInpaint />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

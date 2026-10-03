@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A motion sensor's field of view from above, divided into the zones its lens sees.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { HomeMotion } from \"@/components/lumesec/home-motion\";\n\nexport function Example() {\n  return <HomeMotion />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

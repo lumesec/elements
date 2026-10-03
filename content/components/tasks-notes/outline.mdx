@@ -1,0 +1,34 @@
+---
+title: "Outline editor"
+description: "An outliner for nested lists."
+tag: tn-outline
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="tn-outline" />
+
+## Installation
+
+<Install tag="tn-outline" />
+
+## Usage
+
+<Usage tag="tn-outline" />
+
+## Behaviour
+
+An outliner for nested lists. Tab and Shift+Tab indent and outdent a row, which slides on a spring while its guide line grows from the parent's bullet.
+
+Collapsed bullets get a halo and a child count. Clicking a bullet zooms into it: its children rise into place and the breadcrumb rolls.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="tn-outline" />

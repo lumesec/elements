@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A focus timer you wind like a kitchen timer: drag around the dial to set the minutes, then start.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnFocusDial } from \"@/components/lumesec/tn-focus-dial\";\n\nexport function Example() {\n  return <TnFocusDial />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

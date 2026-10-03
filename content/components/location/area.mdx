@@ -1,0 +1,34 @@
+---
+title: "Area select"
+description: "Draw a rectangle of latitude and longitude on a map to select an area, for example to filter events by place."
+tag: geo-area
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="geo-area" />
+
+## Installation
+
+<Install tag="geo-area" />
+
+## Usage
+
+<Usage tag="geo-area" />
+
+## Behaviour
+
+Draw a rectangle of latitude and longitude on a map to select an area, for example to filter events by place. Move it, resize it from its edges and corners, type exact bounds, or double-click a country to fit the box to it.
+
+While you draw, the land inside fills behind the pointer with a bright, uneven front, the dotted border runs, and the count of points inside rolls. On release the edges snap to whole degrees on springs. The box can cross the date line and continue on the other side of the map.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="geo-area" />

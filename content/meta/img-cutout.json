@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Removes the background behind a subject.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgCutout } from \"@/components/lumesec/img-cutout\";\n\nexport function Example() {\n  return <ImgCutout />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

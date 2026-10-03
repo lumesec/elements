@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Scrub through the denoising steps of a generation.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgSteps } from \"@/components/lumesec/img-steps\";\n\nexport function Example() {\n  return <ImgSteps />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

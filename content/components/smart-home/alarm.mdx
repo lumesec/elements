@@ -1,0 +1,34 @@
+---
+title: "Alarm panel"
+description: "An alarm system with Away, Home and Night modes beside a plan of its zones."
+tag: home-alarm
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="home-alarm" />
+
+## Installation
+
+<Install tag="home-alarm" />
+
+## Usage
+
+<Usage tag="home-alarm" />
+
+## Behaviour
+
+An alarm system with Away, Home and Night modes beside a plan of its zones. Arming draws the perimeter: during the exit delay, light runs around the outline of the house zone by zone, and it closes the ring when the system is armed.
+
+An open door or window stops the perimeter at its zone and holds the countdown until it is closed or bypassed. When a zone is triggered it flashes and the outline pulses red. Status changes are announced to screen readers.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="home-alarm" />

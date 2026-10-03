@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Sticky notes on a board, each set at a slight angle.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnStickyBoard } from \"@/components/lumesec/tn-sticky-board\";\n\nexport function Example() {\n  return <TnStickyBoard />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

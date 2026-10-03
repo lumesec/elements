@@ -1,0 +1,34 @@
+---
+title: "Palette growth"
+description: "The image starts in two colours and the palette doubles step by step to 256."
+tag: img-palette
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="img-palette" />
+
+## Installation
+
+<Install tag="img-palette" />
+
+## Usage
+
+<Usage tag="img-palette" />
+
+## Behaviour
+
+The image starts in two colours and the palette doubles step by step to 256. Each step splits a colour box at its median, and the swatch strip under the image splits the same way, with every swatch as wide as its share of the pixels.
+
+Hover a swatch to see where its pixels are, and click it to copy the hex value. Ordered or error-diffusion dither can soften the bands.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="img-palette" />

@@ -1,0 +1,34 @@
+---
+title: "Task row"
+description: "A full task row: round check, title, due chip, tags, a notes glyph and a subtask count."
+tag: tn-task-row
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="tn-task-row" />
+
+## Installation
+
+<Install tag="tn-task-row" />
+
+## Usage
+
+<Usage tag="tn-task-row" />
+
+## Behaviour
+
+A full task row: round check, title, due chip, tags, a notes glyph and a subtask count. Checking draws the check on a spring, then a strike-through travels across every wrapped line of the title with a spark at its head.
+
+When the strike reaches the end the row dims, waits and collapses. Unchecking pulls the strike back and, if the row had collapsed, opens it again.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="tn-task-row" />

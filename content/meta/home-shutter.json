@@ -1,0 +1,83 @@
+{
+  "kind": "react",
+  "summary": "A roller shutter or a venetian blind over a window. The cover follows its target at motor speed while sunlight spreads across the floor as dots.",
+  "props": [
+    { "name": "value", "type": "number", "default": "-", "description": "Controlled target, percent open (0 closed, 100 open). Use with `onValueChange`." },
+    { "name": "defaultValue", "type": "number", "default": "64", "description": "Initial target when uncontrolled." },
+    { "name": "position", "type": "number", "default": "-", "description": "Reported position from the device, percent open. The drawing eases to each report and the readout shows it. When omitted the cover is simulated and travels to the target at motor speed." },
+    { "name": "variant", "type": "ShutterVariant", "default": "\"roller\"", "description": "`\"roller\" | \"venetian\"`: a roller shutter, or a venetian blind with tilting slats." },
+    { "name": "tilt", "type": "number", "default": "-", "description": "Controlled slat opening for `venetian`, 0 (closed) to 100 (horizontal). Use with `onTiltChange`." },
+    { "name": "defaultTilt", "type": "number", "default": "60", "description": "Initial slat opening when uncontrolled." },
+    { "name": "travelSeconds", "type": "number", "default": "20", "description": "Time for a full open or close, 0.5 to 3600. Sets the simulated speed and the remaining time." },
+    { "name": "sun", "type": "number", "default": "0.85", "description": "Strength of the sunlight, 0 to 1. 0 leaves the floor dark and the sun out of the sky." },
+    { "name": "sunAngle", "type": "number", "default": "35", "description": "Angle of the sun above the horizon in degrees, 5 to 85. A lower sun reaches further into the room; the sun also sits lower in the window." },
+    { "name": "label", "type": "string", "default": "\"Living room window\"", "description": "Heading of the card and the accessible name of the window slider." },
+    { "name": "disabled", "type": "boolean", "default": "false", "description": "Dims the controls and ignores pointer and keyboard input. The drawing keeps following the props." },
+    { "name": "onValueChange", "type": "(value: number) => void", "default": "-", "description": "Called with the new target on release of a drag or tap on the window, on the Open, Stop and Close buttons and on each key press." },
+    { "name": "onTiltChange", "type": "(tilt: number) => void", "default": "-", "description": "Called with the new slat opening when the Slats slider or a sideways drag on the window is released, and on the slider's keys." },
+    { "name": "onStop", "type": "() => void", "default": "-", "description": "Called when Stop is pressed, or Escape is pressed on the window, while the cover moves." }
+  ],
+  "extends": "div",
+  "ref": { "type": "HTMLDivElement", "methods": [] },
+  "subcomponents": [],
+  "keyboard": [
+    { "keys": "ArrowUp / ArrowRight", "action": "Opens 5 % further (window focused)." },
+    { "keys": "ArrowDown / ArrowLeft", "action": "Closes 5 % further." },
+    { "keys": "PageUp / PageDown", "action": "Opens or closes 25 %." },
+    { "keys": "Home", "action": "Closes fully (0 %)." },
+    { "keys": "End", "action": "Opens fully (100 %)." },
+    { "keys": "Escape", "action": "Stops the cover while it moves. During a drag it cancels the drag instead and keeps the previous target." },
+    { "keys": "Arrow keys, PageUp, PageDown, Home, End (Slats)", "action": "Turn the slats by 1, by 10, or to closed and horizontal." }
+  ],
+  "accessibility": [
+    "The root is a `role=\"group\"` named by the heading (`label`).",
+    "The window area is a `role=\"slider\"` with `aria-orientation=\"vertical\"`, named by `label`, from 0 (closed) to 100 (open). `aria-valuenow` is the target (the value under the pointer while dragging) and `aria-valuetext` reads \"64 % open\", or \"38 % open, moving to 100 %\" while the cover travels. Of the drawing, only the window area has `touch-action: none`, so the page still scrolls over the wall and the floor.",
+    "For `venetian` the Slats control is a `HomeSlider` named \"Slats\" with an `aria-valuetext` such as \"Slats 60 % open\".",
+    "Open, Stop and Close are native buttons with visible text. Stop is `aria-disabled` while nothing moves, so it keeps focus after it has stopped the cover.",
+    "The status line and the target tag on the window are `aria-hidden`. A visually hidden polite live region announces \"Living room window: moving to 100 %\" when the cover starts and \"Living room window: 100 % open\" when it stops.",
+    "The readouts are DOM text with a screen reader copy of each value. Both canvases are `aria-hidden`."
+  ],
+  "motion": "With reduced motion the simulated cover and the slats jump to their targets and a reported position is drawn as it arrives. The floor light switches without the spreading front, the axle does not turn on its own, no dust flies, the drawing does not dip, and digits swap without rolling.",
+  "notes": [
+    "Positions are percent open. A drag or tap on the window sets the target at the pointer in whole percent: the cover's bottom edge goes where the pointer is. A dashed `--lumesec` line, a ghost edge at 25 % and a tag with the target show at once; the readout and the chip follow the cover.",
+    "Without `position` the cover is simulated with `travelStep`: full speed is 100 % per `travelSeconds`, reached over 0.25 s, and it brakes onto the target. A new target in the other direction slows, stops and reverses. While the simulated motor runs the readout ticks like a counter; reported positions roll in the direction of change.",
+    "With `position` the drawing eases to each report with a half-life of 120 ms. The cover counts as moving while target and position differ by half a percent or more.",
+    "The chip shows the direction, the target and the remaining time, `|target - position| / 100 × travelSeconds`, rounded up to whole seconds, or to minutes from 60 s.",
+    "Stop sets the target to where the motor can brake: the next whole percent in the direction of travel for a simulated cover, the rounded reported position otherwise. It calls `onValueChange` with that target and then `onStop`.",
+    "Roller: 10px slats with 1.5px joints hang from a cassette whose axle turns with the travel. Below 8 % the lowest six joints open to 3px slits that let thin lines of sky and light through; they close again over the last 2 %. When the bar lands at 0 %, dust puffs out from both ends of the sill past the edge of the card and the drawing dips by 1.5px.",
+    "Venetian: 10 slats on a 12px pitch, 14px deep, on two ladders. Raised slats pack into a 2.5px bundle under the head rail, so at 100 % the rail sits under the bundle and the top 29px of the glass stay covered. A slat opening τ turns the slats to `(1 - τ/100) × 80°`; each slat shows as a band `max(1.5, 14 sin θ)` tall with a lighter upper and a darker lower face, and each gap passes `1 - band/12` of its height.",
+    "The slats turn on their own motor in 1.5 s. The Slats slider commits on release and the slats then turn. A sideways drag on a venetian window (it locks to sideways or up and down after 6px) turns them while dragging: right opens, and the width of the window covers 125 % of the range.",
+    "Floor light: every floor dot traces the sunlight back to the window, three samples per row. The sun angle sets how deep the light reaches, the sun stands to the right so the patch drifts left as it goes deeper, and the mullion casts a line. Partly lit rows show as thinner dither, so the bands under a venetian blind narrow to lines as the slats close and then go dark.",
+    "A newly lit dot waits up to 300 ms, by its distance from the lit dots on the wall side of it plus jitter, then fades in, so the light spreads into the room with an uneven front. Dots that lose the light fade over 200 ms.",
+    "Sunlit dots are `--lumesec-warning`, a quarter of them mixed toward `--lumesec-glint`, at 35 % to 85 % alpha times `sun`. On dark themes they are drawn as additive light; on light themes the amber is deepened so it reads on a floor with a faint `--foreground` veil.",
+    "The sky is a 4px dot lattice in `--lumesec-info` at 18 % to 30 %, denser toward the top, with the sun as a patch of `--lumesec-warning` dots upper right whose height follows `sunAngle`.",
+    "The card is at most 360px wide and fits a 375px screen. The drawing is 232px tall; the window sits 36px in from its sides, 28px when the drawing is narrower than 320px.",
+    "The animation runs only while the drawing is on screen and stops when the cover, the slats and the light have settled. Colours follow the theme and are re-read when it changes."
+  ],
+  "tokens": [
+    "--lumesec",
+    "--lumesec-foreground",
+    "--lumesec-glint",
+    "--lumesec-warning",
+    "--lumesec-info",
+    "--foreground",
+    "--muted-foreground",
+    "--muted",
+    "--card",
+    "--border"
+  ],
+  "usage": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { HomeShutter } from \"@/components/lumesec/home-shutter\";\n\nexport function Example() {\n  const [target, setTarget] = React.useState(64);\n  return <HomeShutter label=\"Bedroom window\" variant=\"venetian\" value={target} onValueChange={setTarget} travelSeconds={18} />;\n}\n",
+  "playground": {
+    "props": { "label": "Living room window" },
+    "controls": [
+      { "name": "variant", "kind": "enum", "options": ["roller", "venetian"], "default": "roller" },
+      { "name": "defaultValue", "kind": "number", "options": null, "default": "64" },
+      { "name": "defaultTilt", "kind": "number", "options": null, "default": "60" },
+      { "name": "travelSeconds", "kind": "number", "options": null, "default": "20" },
+      { "name": "sun", "kind": "number", "options": null, "default": "0.85" },
+      { "name": "sunAngle", "kind": "number", "options": null, "default": "35" },
+      { "name": "label", "kind": "string", "options": null, "default": "Living room window" },
+      { "name": "disabled", "kind": "boolean", "options": null, "default": "false" }
+    ]
+  }
+}

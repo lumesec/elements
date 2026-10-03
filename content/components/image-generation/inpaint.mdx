@@ -1,0 +1,34 @@
+---
+title: "Inpaint brush"
+description: "Paint a mask over the part of the image you want to change."
+tag: img-inpaint
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="img-inpaint" />
+
+## Installation
+
+<Install tag="img-inpaint" />
+
+## Usage
+
+<Usage tag="img-inpaint" />
+
+## Behaviour
+
+Paint a mask over the part of the image you want to change. The mask shows as an accent dither with marching ants along its edge; the bracket keys resize the brush, Alt erases and undo steps back stroke by stroke.
+
+Generate replaces only the masked area: noise appears inside a feathered edge and resolves into new content while the rest of the image stays untouched. Connect `onGenerate` to return the real result.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="img-inpaint" />

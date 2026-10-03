@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A card covered in a grained metal foil.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgScratch } from \"@/components/lumesec/img-scratch\";\n\nexport function Example() {\n  return <ImgScratch />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

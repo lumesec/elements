@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Search across notes by title, tags and body.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnNoteSearch } from \"@/components/lumesec/tn-note-search\";\n\nexport function Example() {\n  return <TnNoteSearch />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

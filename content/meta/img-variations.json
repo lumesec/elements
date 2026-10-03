@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Four results from four seeds in a 2x2 grid, arriving one after another.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgVariations } from \"@/components/lumesec/img-variations\";\n\nexport function Example() {\n  return <ImgVariations />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

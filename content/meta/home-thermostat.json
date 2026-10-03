@@ -1,0 +1,84 @@
+{
+  "kind": "react",
+  "summary": "A thermostat dial with 121 ticks around 270 degrees. While heating, light runs along the ticks to the target and warm air rises past the dial.",
+  "props": [
+    { "name": "value", "type": "number", "default": "-", "description": "Controlled target in °C. Use with `onValueChange`. Clamped to `min`-`max`." },
+    { "name": "defaultValue", "type": "number", "default": "21.5", "description": "Initial target in °C when uncontrolled." },
+    { "name": "currentTemperature", "type": "number", "default": "20.4", "description": "Measured room temperature in °C. Shown as the marker outside the ring and as the `Inside` reading." },
+    { "name": "mode", "type": "ThermostatMode", "default": "-", "description": "Controlled mode, `\"heat\" | \"cool\" | \"auto\" | \"off\"`. Use with `onModeChange`." },
+    { "name": "defaultMode", "type": "ThermostatMode", "default": "\"heat\"", "description": "Initial mode when uncontrolled." },
+    { "name": "action", "type": "ThermostatAction", "default": "-", "description": "What the device reports it is doing, `\"heating\" | \"cooling\" | \"idle\"`. When omitted it is derived from the mode, the two temperatures and `hysteresis`. Ignored while the mode is `off`." },
+    { "name": "min", "type": "number", "default": "5", "description": "Lowest target in °C." },
+    { "name": "max", "type": "number", "default": "30", "description": "Highest target in °C. At least `min` + 1." },
+    { "name": "step", "type": "number", "default": "0.5", "description": "Step of the target in the display unit. The target shows as many decimals as the step (at most 2). Use 1 with `unit=\"F\"`." },
+    { "name": "unit", "type": "TemperatureUnit", "default": "\"C\"", "description": "Display unit, `\"C\" | \"F\"`. Props and callbacks stay in Celsius." },
+    { "name": "hysteresis", "type": "number", "default": "0.3", "description": "Band around the target, in °C, within which the derived action is idle." },
+    { "name": "ratePerHour", "type": "number", "default": "1.5", "description": "How fast the room warms or cools, in °C per hour, for the time-to-target estimate." },
+    { "name": "label", "type": "string", "default": "\"Living room\"", "description": "Room name in the dial, and part of the accessible names of the dial and the mode group." },
+    { "name": "locale", "type": "string", "default": "\"en-US\"", "description": "Locale for numbers." },
+    { "name": "disabled", "type": "boolean", "default": "false", "description": "Dims the dial and ignores pointer and keyboard input. The dial leaves the tab order and the mode buttons are disabled." },
+    { "name": "onValueChange", "type": "(value: number) => void", "default": "-", "description": "Called once per gesture with the new target in °C: on release of a drag and on each key press that changes it." },
+    { "name": "onValueInput", "type": "(value: number) => void", "default": "-", "description": "Called while dragging, at each detent, and with the old target when Escape cancels the drag." },
+    { "name": "onModeChange", "type": "(mode: ThermostatMode) => void", "default": "-", "description": "Called when a mode is picked." }
+  ],
+  "extends": "div",
+  "ref": { "type": "HTMLDivElement", "methods": [] },
+  "subcomponents": [],
+  "keyboard": [
+    { "keys": "ArrowUp / ArrowRight", "action": "Raises the target by `step`." },
+    { "keys": "ArrowDown / ArrowLeft", "action": "Lowers the target by `step`." },
+    { "keys": "PageUp / PageDown", "action": "Raises or lowers the target by 2 degrees in the display unit (at least one step)." },
+    { "keys": "Home / End", "action": "Sets the target to `min` or `max`." },
+    { "keys": "Escape", "action": "While dragging: cancels the drag and keeps the target it started with." },
+    { "keys": "Arrow keys, Home, End (mode group)", "action": "Move the selection between Heat, Cool, Auto and Off." }
+  ],
+  "accessibility": [
+    "The dial is a `role=\"slider\"` named \"<label> target temperature\", with `aria-valuemin`, `aria-valuemax` and `aria-valuenow` in the display unit and an `aria-valuetext` such as \"Target 21.5 °C, heating, room 20.4 °C\". While dragging, the value attributes follow the target under the pointer.",
+    "The text in the dial repeats the slider's value and is `aria-hidden`. Both canvases, the knob and the end labels are `aria-hidden`.",
+    "A visually hidden polite live region announces the action when it changes, such as \"Living room: cooling\".",
+    "The modes are a `HomeSegmented` radio group named \"<label> mode\", with roving focus.",
+    "The focus ring is a 2px `--lumesec` outline around the dial, on keyboard focus only. A press focuses the dial without scrolling.",
+    "Only the dial has `touch-action: none`, so the page still scrolls when a touch starts beside it."
+  ],
+  "motion": "With reduced motion there is no light pulse, no rising warm air, no frost growth or twinkle and no flakes: the heating or cooling span is drawn as static coloured ticks and the frost as a static ring. The knob and the room marker jump, the knob does not pop, and the digits and the action swap without rolling.",
+  "notes": [
+    "Values are in Celsius in every prop and callback. With `unit=\"F\"` the dial shows and snaps in Fahrenheit, so a target of 70 °F reports about 21.11 °C.",
+    "`deriveThermostatAction(mode, current, target, hysteresis?)` is exported: heating below `target - hysteresis`, cooling above `target + hysteresis` (`auto` does both), idle in between. The component uses it when `action` is omitted; a simulation can use it to drive the room temperature, as the demo does.",
+    "The card is at most 320px wide; the dial is square and at most 288px, and its centre type scales with container units, so it fits a 375px screen. The ring of ticks has a radius of 43 % of the dial.",
+    "121 ticks run from -135° to +135°, 2px wide and 11px long, every tenth 15px. Plain ticks are `--muted-foreground` at 35 %, the target tick is `--lumesec` (`--muted-foreground` when off), and a 6px `--foreground` triangle outside the ring marks the room temperature. The marker eases toward a new reading with a half-life of 400 ms.",
+    "The knob is a 22px circle just inside the target tick. While dragging it follows the pointer exactly; a press glides it to the press point first, and on release it springs to the snapped target (stiffness 520, damping 0.72).",
+    "Presses within 55 % of the ring radius are declined, so the readout in the centre is not a drag handle. In the 90° gap at the bottom the target sticks to the end the pointer was nearer to, so a drag past an end never jumps to the other one.",
+    "Each step is a detent: the target tick flashes for 120 ms (`--lumesec-glint` on dark themes, `--lumesec-shine` on light ones, where the glint would not show) and the knob pops to 1.12 and back in 140 ms. The target rolls digit by digit in the direction of the change.",
+    "While heating, the ticks between the room marker and the knob turn `--lumesec-warning`, grow 3px inward and fill from the room toward the target in 600 ms. A pulse of light four ticks wide runs from the room to the target every 1.6 s, and 18 particles of warm air per second rise from the lit tick tips past the top of the dial.",
+    "While cooling the same span turns `--lumesec-info`. Frost forms on four rings of dots just inside the ticks, densest at the target and thinning out around the ring, and twinkles; four flakes per second drift down from the lower sides of the ring past the bottom of the dial, clear of the readout.",
+    "When the action changes, the lit span pulls back toward the room before it goes out or changes colour. Idle and Off leave the dial plain and the animation stops; Off also greys the target, the target tick and the knob.",
+    "While heating or cooling the dial shows an estimate such as `about 35 min`, from the gap between the room and the target divided by `ratePerHour`.",
+    "Particles are drawn on a canvas that reaches 40px past the dial, so they leave the card. The mode control sits above it.",
+    "The animation runs only while the dial is on screen and stops when everything has settled. Colours follow the theme and are re-read when it changes; on dark themes the lit ticks and particles are drawn additively."
+  ],
+  "tokens": [
+    "--lumesec",
+    "--lumesec-glint",
+    "--lumesec-shine",
+    "--lumesec-warning",
+    "--lumesec-info",
+    "--foreground",
+    "--muted-foreground",
+    "--muted",
+    "--card",
+    "--border"
+  ],
+  "usage": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { HomeThermostat, type ThermostatMode } from \"@/components/lumesec/home-thermostat\";\n\nexport function Example() {\n  const [target, setTarget] = React.useState(21.5);\n  const [mode, setMode] = React.useState<ThermostatMode>(\"heat\");\n  return (\n    <HomeThermostat\n      label=\"Living room\"\n      value={target}\n      onValueChange={setTarget}\n      mode={mode}\n      onModeChange={setMode}\n      currentTemperature={19.8}\n    />\n  );\n}\n",
+  "playground": {
+    "props": { "label": "Living room" },
+    "controls": [
+      { "name": "defaultValue", "kind": "number", "options": null, "default": "21.5" },
+      { "name": "currentTemperature", "kind": "number", "options": null, "default": "20.4" },
+      { "name": "defaultMode", "kind": "enum", "options": ["heat", "cool", "auto", "off"], "default": "heat" },
+      { "name": "unit", "kind": "enum", "options": ["C", "F"], "default": "C" },
+      { "name": "step", "kind": "number", "options": null, "default": "0.5" },
+      { "name": "label", "kind": "string", "options": null, "default": "Living room" },
+      { "name": "disabled", "kind": "boolean", "options": null, "default": "false" }
+    ]
+  }
+}

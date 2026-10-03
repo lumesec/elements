@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A firmware update for one device, drawn on its flash memory.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { HomeFirmware } from \"@/components/lumesec/home-firmware\";\n\nexport function Example() {\n  return <HomeFirmware />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

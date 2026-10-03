@@ -1,0 +1,70 @@
+{
+  "kind": "react",
+  "summary": "A three-phase power meter drawn as a phasor diagram, with an afterglow when the currents change and a neutral that turns amber when the phases are imbalanced.",
+  "props": [
+    { "name": "phases", "type": "PhaseReadings", "default": "-", "description": "One `{ voltage: number; current: number; powerFactor: number; power?: number }` per phase, in the order L1, L2, L3 (`PhaseReadings` is `readonly [PhaseReading, PhaseReading, PhaseReading]`). Voltage is phase to neutral in volts, current in amperes, and `powerFactor` from 0 to 1, taken as lagging. `power` in watts defaults to `voltage × current × powerFactor`, also when it is not finite. Negative or non-finite voltages and currents count as 0; the power factor is clamped to 0-1 and counts as 1 when it is not finite. While it is undefined the meter shows demo readings of about 6 A per phase that drift by up to ±0.3 A once a second." },
+    { "name": "maxCurrent", "type": "number", "default": "-", "description": "Current at the outer ring, in amperes (at least 0.1). When it is omitted the scale is the next multiple of 4 A above the largest current, at least 16 A. A larger scale applies at once; a smaller one only after it has been wanted for 2 s, so the rings do not jump." },
+    { "name": "rotate", "type": "boolean", "default": "false", "description": "Turns the diagram slowly, like a live phasor display: the voltage markers, the vectors and the phase labels rotate, the graticule stays. The animation then runs continuously. Turning it off lets the diagram coast back on a spring until L1 points up." },
+    { "name": "rotationSpeed", "type": "number", "default": "20", "description": "Rotation in degrees per second, from -360 to 360. Positive values turn counter-clockwise, as phasors do." },
+    { "name": "imbalanceThreshold", "type": "number", "default": "0.25", "description": "Neutral current, as a share of the mean phase current, above which the meter counts as imbalanced. It clears again below 90 % of the threshold." },
+    { "name": "highlight", "type": "PhaseMeterRow | null", "default": "-", "description": "The highlighted row and vector (controlled): `\"L1\" | \"L2\" | \"L3\" | \"total\"`, or `null` for none. Use with `onHighlightChange`." },
+    { "name": "defaultHighlight", "type": "PhaseMeterRow | null", "default": "null", "description": "The highlighted row at first when uncontrolled." },
+    { "name": "label", "type": "string", "default": "\"Main meter\"", "description": "Heading of the card. It also names the group, the diagram and the table." },
+    { "name": "locale", "type": "string", "default": "\"en-US\"", "description": "Locale for numbers." },
+    { "name": "onHighlightChange", "type": "(row: PhaseMeterRow | null) => void", "default": "-", "description": "Called when hovering or focusing a row, hovering a vector or hovering the warning chip changes the highlight." }
+  ],
+  "extends": "div",
+  "ref": { "type": "HTMLDivElement", "methods": [] },
+  "subcomponents": [],
+  "keyboard": [
+    { "keys": "Tab", "action": "Moves through the four table rows. A focused row highlights its vector." },
+    { "keys": "ArrowDown / ArrowUp", "action": "On a row: move to the next or previous row." },
+    { "keys": "Home / End", "action": "On a row: move to the first or last row." }
+  ],
+  "accessibility": [
+    "The root is a `role=\"group\"` named by the visible label.",
+    "The diagram is a `role=\"img\"` whose name lists the three currents and the neutral, for example \"Main meter, phasor diagram: L1 6.3 A, L2 6.0 A, L3 6.4 A, neutral 0.6 A\". Its canvases, ring labels and phase labels are `aria-hidden`.",
+    "The readings are a real `<table>` with a visually hidden caption, column headers (`V`, `A`, `W` and `PF`, each an `abbr` with its full name) and row headers (`L1`, `L2`, `L3`, `Total`). `RollDigits` gives screen readers each value once.",
+    "Rows are focusable (`tabIndex=0`) and show the focus ring on `:focus-visible`; focus and hover only highlight, they change no data.",
+    "A visually hidden `role=\"status\"` region announces when the phases become imbalanced, not every reading.",
+    "The warning chip carries the neutral current and the imbalance as text; colour is never the only signal."
+  ],
+  "motion": "With reduced motion the diagram does not rotate and leaves no afterglow, the vectors do not grow on first view and jump to new readings, the neutral's tip ring stays still, the highlight and the amber switch without fading, the digits swap instead of rolling and the chip appears without a pop or sparks. The animation loop then only draws when something changes.",
+  "notes": [
+    "Angles follow the usual phasor convention: counter-clockwise, L1's voltage pointing up, L2 120° behind it (lower right) and L3 240° behind (lower left). Each voltage is a small triangle on the outer ring; each current vector is turned clockwise from its voltage by acos(power factor) and is as long as its current on the scale. L1 is drawn in `--foreground`, L2 in `--lumesec` and L3 in `--lumesec-info`; the table swatches use the same colours.",
+    "Vectors are dotted: 1.75 px dots every 3 px with a five-dot arrowhead that shrinks on short vectors, and a soft glow at each tip. They grow out of the centre the first time the meter is on screen, and between readings the currents and power factors glide with a half-life of 250 ms.",
+    "While a vector moves it leaves an afterglow: its earlier positions stay on the scope and fade out over 0.55 s, like the phosphor of an oscilloscope. Positions are recorded only while something moves, so a still diagram leaves no trace and the trail never smears.",
+    "The neutral current is the phasor sum of the three currents, drawn from the centre in `--muted-foreground`. When it passes `imbalanceThreshold` of the mean current it turns `--lumesec-warning`, a dotted ring around its tip pulses between 3 and 5 px every 1.2 s, and the header shows a warning chip such as `Neutral 13.8 A · 85 % imbalance`. The percentage is the largest deviation of a phase current from the mean, as a share of the mean. The chip pops in and throws a few amber sparks past the card; at rest the header reads `Balanced`, or `No load` below 0.05 A.",
+    "The graticule is drawn once per size and theme: hairline rings at a quarter, half, three quarters and all of the scale, dotted spokes every 30°, degree marks every 30° and 10°. The ring values are DOM text on a card-coloured backdrop along the downward spoke and roll when the scale changes; the phase names sit outside the ring at their voltage markers.",
+    "The table rolls its figures at most once a second: voltage with one decimal, current with one, power in whole watts and the power factor with two. The Total row shows the mean voltage, the neutral current (marked N), the sum of the power and the total power factor (total active over total apparent power).",
+    "Hovering or focusing a phase row brightens its vector, dims the others to 35 % and draws the voltage direction and the lag angle as a dotted arc. The Total row draws how the currents add up: L2 and L3 laid tip to tail after L1, ending where the neutral ends. Hovering near a vector in the diagram highlights its row.",
+    "The layout fits a 343 px card at 375 px viewport width; the table switches from 12.5 px to 12 px text when the card is narrower than 392 px. The animation runs only while the meter is on screen and stops once everything has settled, unless the diagram rotates or the neutral pulses. Colours follow the theme and are re-read when it changes."
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass the meter's readings as `phases`, one per phase in the order L1, L2, L3. Only while `phases` is undefined does the meter show its demo readings, which drift once a second while it is on screen. With your readings nothing invented is mixed in: the neutral current, the imbalance, the totals and the scale are all derived from them."
+  },
+  "tokens": [
+    "--lumesec",
+    "--lumesec-info",
+    "--lumesec-warning",
+    "--lumesec-glint",
+    "--foreground",
+    "--muted-foreground",
+    "--muted",
+    "--card",
+    "--card-foreground",
+    "--border"
+  ],
+  "usage": "\"use client\";\n\nimport { HomePhaseMeter, type PhaseReadings } from \"@/components/lumesec/home-phase-meter\";\n\nexport function Example({ phases }: { phases: PhaseReadings }) {\n  return <HomePhaseMeter label=\"Workshop\" phases={phases} maxCurrent={32} />;\n}\n",
+  "playground": {
+    "props": { "label": "Main meter" },
+    "controls": [
+      { "name": "label", "kind": "string", "options": null, "default": "Main meter" },
+      { "name": "rotate", "kind": "boolean", "options": null, "default": "false" },
+      { "name": "rotationSpeed", "kind": "number", "options": null, "default": "20" },
+      { "name": "imbalanceThreshold", "kind": "number", "options": null, "default": "0.25" },
+      { "name": "defaultHighlight", "kind": "enum", "options": ["L1", "L2", "L3", "total"], "default": "-" }
+    ]
+  }
+}

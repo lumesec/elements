@@ -1,0 +1,34 @@
+---
+title: "Data residency"
+description: "Where data is stored and processed, measured against a jurisdiction."
+tag: geo-residency
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="geo-residency" />
+
+## Installation
+
+<Install tag="geo-residency" />
+
+## Usage
+
+<Usage tag="geo-residency" />
+
+## Behaviour
+
+Where data is stored and processed, measured against a jurisdiction. The zone's land is lit, sites are marked inside or outside it, and transfers between sites are drawn as lines with data moving along them.
+
+Transfers that stay inside the zone run quietly. When data on a transfer crosses the zone's border, the crossing point flares and the part outside turns into a dashed warning line; a chip counts the transfers that leave the zone.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="geo-residency" />

@@ -1,0 +1,34 @@
+---
+title: "Coordinate field"
+description: "A text field for coordinates that reads the usual ways of writing them: decimal degrees, degrees with minutes and seconds, hemisphere letters, or a si"
+tag: geo-coordinate
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="geo-coordinate" />
+
+## Installation
+
+<Install tag="geo-coordinate" />
+
+## Usage
+
+<Usage tag="geo-coordinate" />
+
+## Behaviour
+
+A text field for coordinates that reads the usual ways of writing them: decimal degrees, degrees with minutes and seconds, hemisphere letters, or a signed pair. A small world map beside it shows what it read.
+
+The map has a parallel and a meridian on separate springs: typing the latitude moves the horizontal line, the longitude moves the vertical one, and when both are read the crossing locks with a ping. Below the field the coordinates appear in the other format, with hemisphere letters that flip over when the sign changes.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="geo-coordinate" />

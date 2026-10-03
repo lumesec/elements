@@ -1,0 +1,34 @@
+---
+title: "Frequency build-up"
+description: "Progressive JPEG decoding, done for real."
+tag: img-spectral
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="img-spectral" />
+
+## Installation
+
+<Install tag="img-spectral" />
+
+## Usage
+
+<Usage tag="img-spectral" />
+
+## Behaviour
+
+Progressive JPEG decoding, done for real. Every 8x8 block starts with its average colour, then gains its cosine frequencies one at a time in zigzag order, so the image goes from a mosaic to soft to sharp, ringing included.
+
+Beside the image the 64 basis patterns light up as they are added, and each new frequency flashes where it adds detail. The basis grid is also a slider: pick a tile to see the image with that many coefficients.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="img-spectral" />

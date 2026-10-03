@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "The prompt sits under the image as words.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgAttention } from \"@/components/lumesec/img-attention\";\n\nexport function Example() {\n  return <ImgAttention />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

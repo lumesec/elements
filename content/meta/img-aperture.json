@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A lens iris over the image.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgAperture } from \"@/components/lumesec/img-aperture\";\n\nexport function Example() {\n  return <ImgAperture />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

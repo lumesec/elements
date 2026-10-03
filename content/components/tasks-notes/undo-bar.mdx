@@ -1,0 +1,34 @@
+---
+title: "Undo bar"
+description: "An undo bar that keeps a short stack of recent actions: Completed 2 tasks, Moved to Someday, Deleted note."
+tag: tn-undo-bar
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="tn-undo-bar" />
+
+## Installation
+
+<Install tag="tn-undo-bar" />
+
+## Usage
+
+<Usage tag="tn-undo-bar" />
+
+## Behaviour
+
+An undo bar that keeps a short stack of recent actions: Completed 2 tasks, Moved to Someday, Deleted note. A ring of dots around the timer drains while the bar is idle and pauses while you hover or focus it.
+
+Each Undo, or Ctrl+Z, pops the latest action, sends a stream of dots to where the item returns and rolls the label back to the action before it.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="tn-undo-bar" />

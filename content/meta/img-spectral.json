@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Progressive JPEG decoding, done for real.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgSpectral } from \"@/components/lumesec/img-spectral\";\n\nexport function Example() {\n  return <ImgSpectral />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

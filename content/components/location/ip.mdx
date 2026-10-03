@@ -1,0 +1,34 @@
+---
+title: "IP lookup"
+description: "A field that looks up where an IP address is located and shows the result on a small map."
+tag: geo-ip
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="geo-ip" />
+
+## Installation
+
+<Install tag="geo-ip" />
+
+## Usage
+
+<Usage tag="geo-ip" />
+
+## Behaviour
+
+A field that looks up where an IP address is located and shows the result on a small map. While the lookup runs, a crosshair hops from land dot to land dot and slows down like a slot machine before it locks onto the result.
+
+The coordinates roll into place, and the place, network and accuracy appear below. Private and reserved addresses are answered at once without a lookup. Bring your own `resolve` function; the built-in one invents a location and is only for demos.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="geo-ip" />

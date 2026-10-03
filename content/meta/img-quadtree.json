@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "The image is split into rectangles, always dividing the one with the largest colour error next.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgQuadtree } from \"@/components/lumesec/img-quadtree\";\n\nexport function Example() {\n  return <ImgQuadtree />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

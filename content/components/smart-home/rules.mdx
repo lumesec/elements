@@ -1,0 +1,34 @@
+---
+title: "Automation rule"
+description: "An automation as a chain of cards joined by dotted wires: a trigger, the conditions that must hold and the actions to run."
+tag: home-rules
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="home-rules" />
+
+## Installation
+
+<Install tag="home-rules" />
+
+## Usage
+
+<Usage tag="home-rules" />
+
+## Behaviour
+
+An automation as a chain of cards joined by dotted wires: a trigger, the conditions that must hold and the actions to run. Each card picks its step from a list, and conditions and actions can be added or removed.
+
+Test sends a pulse through the chain, lighting each card it passes. A condition that is false stops it there with red static, and the cards after it stay dark. A rule that passes ends with its actions flashing and the time the run took.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="home-rules" />

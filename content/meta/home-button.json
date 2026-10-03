@@ -1,0 +1,68 @@
+{
+  "kind": "react",
+  "summary": "A wireless scene button: each press is drawn on a timeline as a dot or a dash, then decoded into a gesture that runs its action.",
+  "props": [
+    { "name": "bindings", "type": "readonly ButtonBinding[]", "default": "four sample actions", "description": "The actions, as `{ gesture: ButtonGesture; label: string; lastRun?: Date | number }`, where `ButtonGesture` is `\"single\" | \"double\" | \"triple\" | \"long\"`. The first binding of a gesture wins; gestures without one show `Not set`. An empty array shows `No actions set`." },
+    { "name": "longPressMs", "type": "number", "default": "500", "description": "Hold time in ms that makes a press long, 200 to 5000." },
+    { "name": "gapMs", "type": "number", "default": "350", "description": "Pause in ms after the last release before the short presses are decoded, 120 to 3000." },
+    { "name": "battery", "type": "number | null", "default": "88", "description": "Battery level in percent, shown as a chip in the header. `null` hides the chip." },
+    { "name": "label", "type": "string", "default": "\"Hall button\"", "description": "Name in the header and the button's accessible name." },
+    { "name": "lastPress", "type": "Date | number", "default": "-", "description": "Time of the last press before the component mounted, for the `Last press` line." },
+    { "name": "disabled", "type": "boolean", "default": "false", "description": "Dims the button and ignores presses. A press in progress is cancelled." },
+    { "name": "onGesture", "type": "(gesture: ButtonGesture) => void", "default": "-", "description": "Called once per decoded gesture, whether or not an action is bound to it." }
+  ],
+  "extends": "div",
+  "ref": { "type": "HTMLDivElement", "methods": [] },
+  "subcomponents": [],
+  "keyboard": [
+    { "keys": "Space / Enter", "action": "Press on keydown, release on keyup, so short and long presses work as with a pointer. Key repeat is ignored." },
+    { "keys": "Escape", "action": "While a press is held: cancels it. The press is dropped from the gesture." }
+  ],
+  "accessibility": [
+    "The button is a native `button` named by the visible label through `aria-labelledby`. `aria-describedby` points at a short hint and at the actions list (or the empty state).",
+    "The list is a `ul` labelled `Actions`. Each row reads as the gesture name, the action and when it last ran (`not run yet` when it has not); the dot and dash glyphs and the arrows are `aria-hidden`.",
+    "Each decoded gesture is announced in a polite live region, for example \"Double press: All lights off\" or \"Triple press: not set\". A repeat of the same message is announced again.",
+    "The caption under the timeline and both canvases are `aria-hidden`; the live region carries the same information.",
+    "Only the button has `touch-action: manipulation`. It suppresses the context menu and the touch callout, so a long press on a phone does not open a menu.",
+    "Focus shows a 2px `--lumesec` outline on keyboard focus only. Moving focus away while a key is held cancels that press."
+  ],
+  "motion": "With reduced motion the timeline does not scroll: marks appear in place without popping and the decoded glyph is laid out at once. There is no glint sweep, no sparks, no row flash and no arrow nudge, and the caption swaps instead of rolling. The press scale and the LED change instantly. The ring still fills while the button is held, since it shows how long the hold has to last.",
+  "notes": [
+    "The card is up to 340px wide: a header with the label, the `Last press` line and the battery chip; a 112px round button; the 36px timeline with its caption; and the actions list. At 375 px the card is 343px wide and long action labels truncate.",
+    "A press scales the button to 0.94 in 90 ms and lights a small `--lumesec` LED at its top; the release springs back with a slight overshoot and the LED fades. While the button is held, a 2px ring around it fills clockwise over `longPressMs`, grey until the press becomes long, then `--lumesec`.",
+    "While a gesture is open, the timeline's dotted baseline scrolls left at 120 px/s toward a record head near the right edge, and each press sits as far left of the head as it is old. A press pops in as a 6px `--lumesec` dot (scale 0, 1.2, 1 over 160 ms). A held press grows a grey dash up to the head after about 100 ms; when it becomes long the dash turns `--lumesec` with a flash and a glowing head. A short press that is released pulls its dash back into the dot on a spring.",
+    "Short presses are decoded `gapMs` after the last release: one is `single`, two `double`, three or more `triple`. A press held for `longPressMs` is `long` and is decoded when it is released. A hold that becomes long after short presses ends the gesture at once as the short count; the hold is dropped and its release does nothing, so decoding stays unambiguous.",
+    "On decode a glint sweeps left to right over the marks in 260 ms, the timeline stops, and the marks spring together (stiffness 300, damping 0.8) into the gesture's glyph in the middle: dots 16px apart, or a dash 42px long. Marks that are not part of the gesture fade where they are. The gesture name rolls in under the timeline, forward or back in the order single, double, triple, long. The matching row flashes and its arrow nudges right 3px. When an action is bound, 10 sparks in the accent and its highlight leave the glyph past the edge of the timeline, and `onGesture` fires once in either case.",
+    "A gesture without an action greys out at once and its caption reads, for example, `Triple press · Not set`, without sparks. A bound gesture stays in the accent for 2.2 s and then fades to grey; the glyph stays as a record of the last gesture until the next press, and the animation stops.",
+    "The `Last press` line and the row times are relative (`just now`, `12 s ago`, `2 min ago`) and render only after mount. They refresh every second while the last press is under a minute old and every 30 s after that. Each bound gesture's time is the later of its `lastRun` and its last run in this session.",
+    "The highlight is `--lumesec-glint` on dark themes and `--lumesec-shine` on light themes, so it stays visible on a white card. Glows are additive on dark themes only.",
+    "The animation runs only while the timeline is on screen and stops once everything has settled. Colours follow the theme and are re-read when it changes."
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass your actions as `bindings`, with `lastRun` for each one where you know it, plus `lastPress` and `battery`. While `bindings` is undefined the button shows four sample actions (toggle hall light, all lights off, night scene, dim up) with sample run times counted back from when it mounted; with your `bindings` nothing is added to them. `battery` defaults to 88 until you pass a level or `null`."
+  },
+  "tokens": [
+    "--lumesec",
+    "--lumesec-glint",
+    "--lumesec-shine",
+    "--lumesec-warning",
+    "--destructive",
+    "--foreground",
+    "--muted-foreground",
+    "--card",
+    "--card-foreground",
+    "--border"
+  ],
+  "usage": "\"use client\";\n\nimport { HomeButton, type ButtonBinding } from \"@/components/lumesec/home-button\";\n\nconst bindings: ButtonBinding[] = [\n  { gesture: \"single\", label: \"Toggle bedside lamp\" },\n  { gesture: \"double\", label: \"All lights off\" },\n  { gesture: \"long\", label: \"Good night\" },\n];\n\nexport function Example() {\n  return (\n    <HomeButton\n      label=\"Bedroom button\"\n      battery={64}\n      bindings={bindings}\n      onGesture={(gesture) => console.log(gesture)}\n    />\n  );\n}\n",
+  "playground": {
+    "props": { "label": "Hall button" },
+    "controls": [
+      { "name": "label", "kind": "string", "options": null, "default": "Hall button" },
+      { "name": "longPressMs", "kind": "number", "options": null, "default": "500" },
+      { "name": "gapMs", "kind": "number", "options": null, "default": "350" },
+      { "name": "battery", "kind": "number", "options": null, "default": "88" },
+      { "name": "disabled", "kind": "boolean", "options": null, "default": "false" }
+    ]
+  }
+}

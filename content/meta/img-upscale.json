@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Compare an image before and after a 4x upscale with a split handle.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgUpscale } from \"@/components/lumesec/img-upscale\";\n\nexport function Example() {\n  return <ImgUpscale />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

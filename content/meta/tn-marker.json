@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Select text in a note and mark it with a highlighter.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnMarker } from \"@/components/lumesec/tn-marker\";\n\nexport function Example() {\n  return <TnMarker />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

@@ -1,0 +1,34 @@
+---
+title: "Climate sensor"
+description: "Temperature and humidity with the dew point, and a comfort chart that draws the last 24 hours as a comet."
+tag: home-climate
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="home-climate" />
+
+## Installation
+
+<Install tag="home-climate" />
+
+## Usage
+
+<Usage tag="home-climate" />
+
+## Behaviour
+
+Temperature and humidity with the dew point, and a comfort chart that draws the last 24 hours as a comet. The head is the current reading and the tail fades into the past. The comfort zone is a dithered area.
+
+When the reading is outside the zone, a dotted line runs from the head to the nearest comfortable point and that edge of the zone brightens. Hover or use the arrow keys to read any hour.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="home-climate" />

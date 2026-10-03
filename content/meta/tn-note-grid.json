@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Note cards in a grid with a Pinned section above the rest.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnNoteGrid } from \"@/components/lumesec/tn-note-grid\";\n\nexport function Example() {\n  return <TnNoteGrid />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "One day on an hour rail.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnAgenda } from \"@/components/lumesec/tn-agenda\";\n\nexport function Example() {\n  return <TnAgenda />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

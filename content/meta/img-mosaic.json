@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "An image that resolves from large blocks to full detail.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgMosaic } from \"@/components/lumesec/img-mosaic\";\n\nexport function Example() {\n  return <ImgMosaic />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

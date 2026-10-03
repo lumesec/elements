@@ -1,0 +1,34 @@
+---
+title: "Upscale compare"
+description: "Compare an image before and after a 4x upscale with a split handle."
+tag: img-upscale
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="img-upscale" />
+
+## Installation
+
+<Install tag="img-upscale" />
+
+## Usage
+
+<Usage tag="img-upscale" />
+
+## Behaviour
+
+Compare an image before and after a 4x upscale with a split handle. A loupe magnifies both sides at once, showing the original's pixel grid next to the recovered detail.
+
+Upscale runs tile by tile in serpentine order, the way tiled upscalers work, with a scan head in each tile and the resolution counting up to the final size.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="img-upscale" />

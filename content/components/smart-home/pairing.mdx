@@ -1,0 +1,34 @@
+---
+title: "Device pairing"
+description: "Finding and adding new devices."
+tag: home-pairing
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="home-pairing" />
+
+## Installation
+
+<Install tag="home-pairing" />
+
+## Usage
+
+<Usage tag="home-pairing" />
+
+## Behaviour
+
+Finding and adding new devices. While the hub scans, rings spread out from it, and each device that answers condenses out of noise at a distance that follows its signal strength. It then joins the list, strongest first.
+
+Adding a device runs the handshake: a tether forms between hub and device, pulses go back and forth while keys are exchanged, and the card steps through Identify, Secure and Configure. A failure turns the tether to static and offers a retry.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="home-pairing" />

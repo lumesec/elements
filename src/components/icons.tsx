@@ -247,6 +247,38 @@ export const CollectionGlyph = ({ slug, size = 16, ...props }: IconProps & { slu
           })}
         </svg>
       );
+    case "location":
+      return (
+        <svg {...b}>
+          <circle cx="8" cy="8" r="5.75" />
+          <path d="M2.25 8h11.5M8 2.25c-2.2 2.4-2.2 9.1 0 11.5M8 2.25c2.2 2.4 2.2 9.1 0 11.5" opacity="0.55" />
+          <circle cx="10.6" cy="5.6" r="1.25" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "image-generation":
+      return (
+        <svg {...b}>
+          <rect x="2" y="2.75" width="12" height="10.5" rx="2" />
+          <path d="m2.5 11.5 3.4-3.4a1 1 0 0 1 1.4 0l1.7 1.7 1.2-1.2a1 1 0 0 1 1.4 0l2 2" />
+          <rect x="9.5" y="4.5" width="1.75" height="1.75" fill="currentColor" stroke="none" />
+          <rect x="11.25" y="6.25" width="1.25" height="1.25" fill="currentColor" stroke="none" opacity="0.5" />
+        </svg>
+      );
+    case "tasks-notes":
+      return (
+        <svg {...b}>
+          <rect x="2.25" y="2.75" width="4" height="4" rx="1.1" />
+          <path d="m3.3 4.8 0.9 0.9 1.4-1.6M8.5 4.75h5.25M8.5 11.25h5.25" />
+          <rect x="2.25" y="9.25" width="4" height="4" rx="1.1" />
+        </svg>
+      );
+    case "smart-home":
+      return (
+        <svg {...b}>
+          <path d="M2.5 7.4 8 2.75l5.5 4.65V13a.75.75 0 0 1-.75.75h-9.5A.75.75 0 0 1 2.5 13Z" />
+          <circle cx="8" cy="9.5" r="1.6" fill="currentColor" stroke="none" />
+        </svg>
+      );
     case "network":
       return (
         <svg {...b}>
