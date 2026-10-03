@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "An inbox list that marks the moment it is cleared.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnInboxZero } from \"@/components/lumesec/tn-inbox-zero\";\n\nexport function Example() {\n  return <TnInboxZero />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

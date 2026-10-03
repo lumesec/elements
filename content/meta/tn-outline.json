@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "An outliner for nested lists.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnOutline } from \"@/components/lumesec/tn-outline\";\n\nexport function Example() {\n  return <TnOutline />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "The image is rebuilt from a few hundred translucent shapes, added one at a time.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgShapes } from \"@/components/lumesec/img-shapes\";\n\nexport function Example() {\n  return <ImgShapes />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

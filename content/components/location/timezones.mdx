@@ -1,0 +1,34 @@
+---
+title: "Meeting planner"
+description: "Several cities on one time line, one row per city, with each hour drawn as a block of dots: dense for working hours, sparse for the night."
+tag: geo-timezones
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="geo-timezones" />
+
+## Installation
+
+<Install tag="geo-timezones" />
+
+## Usage
+
+<Usage tag="geo-timezones" />
+
+## Behaviour
+
+Several cities on one time line, one row per city, with each hour drawn as a block of dots: dense for working hours, sparse for the night. Drag the cursor across the rows and every city's local time rolls with it.
+
+Hours when every city is at work light up as a band across all rows, and a light runs down the band when the cursor enters it. Offsets come from the time zone database, so daylight saving time is handled.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="geo-timezones" />

@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "An automation as a chain of cards joined by dotted wires: a trigger, the conditions that must hold and the actions to run.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { HomeRules } from \"@/components/lumesec/home-rules\";\n\nexport function Example() {\n  return <HomeRules />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

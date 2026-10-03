@@ -1,0 +1,76 @@
+{
+  "kind": "react",
+  "summary": "A vertical dimmer for one light, where the fill is the light itself: dithered dots that pour out of the pill when it switches off.",
+  "props": [
+    { "name": "value", "type": "number", "default": "-", "description": "Controlled level, 0 to 100. 0 means off. Use with `onValueChange`." },
+    { "name": "defaultValue", "type": "number", "default": "60", "description": "Initial level when uncontrolled. A form reset returns to it." },
+    { "name": "label", "type": "string", "default": "\"Ceiling light\"", "description": "Name above the readout and the slider's accessible name." },
+    { "name": "minLevel", "type": "number", "default": "1", "description": "Releasing below this level switches the light off. Arrow keys skip from 0 straight to it and from it straight to 0." },
+    { "name": "step", "type": "number", "default": "1", "description": "Arrow key step and snapping, in percent. The readout shows as many decimals as the step (at most 2)." },
+    { "name": "tone", "type": "\"accent\" | \"light\"", "default": "\"accent\"", "description": "Colour of the fill: the LumeSec accent, from `--lumesec-soft` at the bottom to `--lumesec` at the top, or the light's own colour from `kelvin`." },
+    { "name": "kelvin", "type": "number", "default": "2700", "description": "Colour temperature of the light, 1000 to 40000 K, used when `tone` is `light`." },
+    { "name": "name", "type": "string", "default": "-", "description": "Submits the level with a form through a hidden input." },
+    { "name": "disabled", "type": "boolean", "default": "false", "description": "Dims the control and ignores pointer and keyboard input. The slider leaves the tab order." },
+    { "name": "onValueChange", "type": "(value: number) => void", "default": "-", "description": "Called once per gesture: on release, on a tap and on each key press that changes the level." },
+    { "name": "onValueInput", "type": "(value: number) => void", "default": "-", "description": "Called while dragging, each time the level under the pointer changes (0 below `minLevel`), and with the old level when Escape cancels the drag." }
+  ],
+  "extends": "div",
+  "ref": { "type": "HTMLDivElement", "methods": [] },
+  "subcomponents": [],
+  "keyboard": [
+    { "keys": "ArrowUp / ArrowRight", "action": "Raises the level by `step`. From off it goes to `minLevel` or `step`, whichever is higher." },
+    { "keys": "ArrowDown / ArrowLeft", "action": "Lowers the level by `step`. Below `minLevel` the light switches off." },
+    { "keys": "PageUp / PageDown", "action": "Raises or lowers the level by 10." },
+    { "keys": "Home", "action": "Switches the light off." },
+    { "keys": "End", "action": "Sets the level to 100." },
+    { "keys": "Enter / Space", "action": "Switches the light off, or back on at its last level (60 when it has none)." },
+    { "keys": "Escape", "action": "While dragging: cancels the drag and returns to the level it started at." }
+  ],
+  "accessibility": [
+    "The pill is a `role=\"slider\"` with `aria-orientation=\"vertical\"`, `aria-valuemin` 0, `aria-valuemax` 100, `aria-valuenow` and an `aria-valuetext` such as \"60 %\" or \"Off\". The visible label is its accessible name through `aria-labelledby`.",
+    "While dragging, the value attributes follow the level under the pointer; otherwise they show the committed level.",
+    "The readout above the pill repeats the value and is `aria-hidden`. Both canvases are `aria-hidden`.",
+    "The focus ring is a 2px `--lumesec` ring outside a 2px `--card` gap, on keyboard focus only. A press focuses the slider without scrolling.",
+    "Only the pill has `touch-action: none`, so the page still scrolls when a touch starts beside it."
+  ],
+  "motion": "With reduced motion there is no rubber-band stretch, no fill from the bottom, no pouring dots and no sparks: the fill jumps to the new level and the readout swaps without rolling or sliding. The static bloom at 100 % stays.",
+  "form": "With `name`, a hidden input submits the committed level, 0 to 100 (0 when off). It is disabled, and so not submitted, while the dimmer is disabled. A form reset returns to `defaultValue`.",
+  "notes": [
+    "The root is a 132px wide column without a card: the label, the readout and a 96 x 248 px pill. Two dimmers side by side fit a 343px card.",
+    "The fill is a lattice of 2px dots at a 4px pitch. Inside the fill a dot shows where its 4 x 4 ordered-dither threshold is below 0.22 + 0.78 × L*(level) / 100, so the level reads as density as well as height, and dim levels look brighter than their share, as lightness does. The edge of the fill is uneven by each dot's jitter.",
+    "Alpha rises from 0.5 at the bottom of the fill to 0.95 under its top. The top two rows show in full as the filament: toward `--lumesec-shine` for the accent tone, toward white (dark themes) or the foreground (light themes) for the light tone, with a soft haze just above them.",
+    "With `tone=\"light\"` the fill takes the black-body colour of `kelvin`. On light themes it is deepened and saturated so warm whites stay visible on a white card; on dark themes the light is composited additively.",
+    "Dragging is relative: a press holds the level, and each pixel moves it by 100/248 %. The level follows the pointer without snapping; the committed value snaps to `step`. Pulling past either end stretches the pill toward the pull, up to 36 px, and the release springs it back with a slight squash. Arrow keys at either end give the pill a small stretch too.",
+    "A tap (under 6 px and 250 ms) switches the light: off, or back on at its last level. Movement within those 6 px during the first 250 ms does not change the level, so a tap never nudges it first.",
+    "Dragging a lit light below `minLevel` shows `Off` in the readout and keeps only the bottom row, dimmed. Releasing there commits 0.",
+    "Whenever the light goes from on to off (a release, a tap, a key or a new `value`), every lit dot falls out of the pill: each waits up to 120 ms, then falls under gravity with a little sideways drift and fades, higher dots for longer, so the light pours out through the bottom past the edge of the component.",
+    "Switching on from off fills the pill from the bottom in 320 ms behind an uneven, bright edge. Other changes move the level on a slightly under-damped spring.",
+    "At 100 % a bloom in the colour of the fill's top sits over the top of the pill and spills past its edge. Reaching 100 % from below fires 16 sparks upward out of the top.",
+    "While off, the readout keeps the level a tap brings back, so switching on slides the digits in without rolling; other changes roll the digits in the direction of the change.",
+    "The animation runs only while the dimmer is on screen and stops when everything has settled. Colours follow the theme and are re-read when it changes."
+  ],
+  "tokens": [
+    "--lumesec",
+    "--lumesec-soft",
+    "--lumesec-glint",
+    "--lumesec-shine",
+    "--foreground",
+    "--muted-foreground",
+    "--muted",
+    "--card",
+    "--border"
+  ],
+  "usage": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { HomeDimmer } from \"@/components/lumesec/home-dimmer\";\n\nexport function Example() {\n  const [level, setLevel] = React.useState(60);\n  return (\n    <div className=\"flex gap-4\">\n      <HomeDimmer label=\"Ceiling light\" value={level} onValueChange={setLevel} />\n      <HomeDimmer label=\"Reading lamp\" tone=\"light\" kelvin={2400} defaultValue={100} />\n    </div>\n  );\n}\n",
+  "playground": {
+    "props": { "label": "Ceiling light" },
+    "controls": [
+      { "name": "defaultValue", "kind": "number", "options": null, "default": "60" },
+      { "name": "tone", "kind": "enum", "options": ["accent", "light"], "default": "accent" },
+      { "name": "kelvin", "kind": "number", "options": null, "default": "2700" },
+      { "name": "minLevel", "kind": "number", "options": null, "default": "1" },
+      { "name": "step", "kind": "number", "options": null, "default": "1" },
+      { "name": "label", "kind": "string", "options": null, "default": "Ceiling light" },
+      { "name": "disabled", "kind": "boolean", "options": null, "default": "false" }
+    ]
+  }
+}

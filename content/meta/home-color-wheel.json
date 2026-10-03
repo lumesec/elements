@@ -1,0 +1,62 @@
+{
+  "kind": "react",
+  "summary": "An RGBW colour picker on a disc of dots with a polar-spring thumb, and a close-up of the LED whose emitters light in dither density to their channels.",
+  "props": [
+    { "name": "value", "type": "HomeColor", "default": "-", "description": "Controlled colour, `{ hue: number; saturation: number; brightness: number; white: number }`: hue in degrees 0-360, the others in percent 0-100. Use with `onValueChange`. Hue wraps and the other fields are clamped; missing or non-finite fields take the default." },
+    { "name": "defaultValue", "type": "HomeColor", "default": "{ hue: 268, saturation: 78, brightness: 90, white: 0 }", "description": "Initial colour when uncontrolled. A form reset returns to it." },
+    { "name": "channels", "type": "\"rgb\" | \"rgbw\"", "default": "\"rgbw\"", "description": "LED channels. `rgbw` adds the white emitter, the White slider and `W` in the readout." },
+    { "name": "extractWhite", "type": "boolean", "default": "true", "description": "With `rgbw`, moves the grey part of the colour (the lowest of red, green and blue) to the white emitter and subtracts it from the three colour channels." },
+    { "name": "swatches", "type": "readonly string[]", "default": "HOME_COLOR_SWATCHES", "description": "Favourite colours as hex strings (`#rgb`, `#rrggbb`, with or without `#`). The first 8 valid entries are shown; invalid ones are skipped. The default is six saturated colours, exported as `HOME_COLOR_SWATCHES`. Pass an empty array to hide the row." },
+    { "name": "showEmitters", "type": "boolean", "default": "true", "description": "Shows the close-up of the LED's emitters." },
+    { "name": "label", "type": "string", "default": "\"Colour\"", "description": "Heading and the group's accessible name." },
+    { "name": "name", "type": "string", "default": "-", "description": "Submits the committed colour as `#rrggbb` through a hidden input." },
+    { "name": "disabled", "type": "boolean", "default": "false", "description": "Dims the control and ignores pointer and keyboard input. The thumb leaves the tab order; the sliders and swatches are disabled." },
+    { "name": "onValueChange", "type": "(value: HomeColor) => void", "default": "-", "description": "Called once per gesture: on release of the wheel or a slider, on a swatch and on each key press that changes the colour. Not called when the colour stays the same." },
+    { "name": "onValueInput", "type": "(value: HomeColor) => void", "default": "-", "description": "Called while dragging on the wheel or a slider, each time the rounded colour changes, and with the old colour when Escape cancels a wheel drag." }
+  ],
+  "extends": "div",
+  "ref": { "type": "HTMLDivElement", "methods": [] },
+  "subcomponents": [],
+  "keyboard": [
+    { "keys": "ArrowRight / ArrowLeft", "action": "On the thumb: hue up or down by 5 degrees, clockwise or counter-clockwise, wrapping at 0." },
+    { "keys": "ArrowUp / ArrowDown", "action": "On the thumb: saturation up or down by 5." },
+    { "keys": "Shift + Arrow", "action": "On the thumb: steps of 15." },
+    { "keys": "Escape", "action": "While dragging on the wheel or a slider: cancels the drag and returns to the colour it started at." },
+    { "keys": "ArrowLeft / ArrowRight, PageUp / PageDown, Home / End", "action": "On the Brightness and White sliders: by 1, by 10, or to 0 and 100." }
+  ],
+  "accessibility": [
+    "The root is a `role=\"group\"` named by the heading through `aria-labelledby`.",
+    "The thumb is a focusable `role=\"slider\"` named \"Hue\", with `aria-valuemin` 0, `aria-valuemax` 359, `aria-valuenow` the hue and an `aria-valuetext` such as \"268°, violet, saturation 78 %\". Below a saturation of 8 the colour is called white. The left and right arrows change the hue, the up and down arrows the saturation.",
+    "Brightness and White are `HomeSlider`s, each a `role=\"slider\"` with its own name and a value text such as \"90 %\". The rows above them repeat the value and are `aria-hidden`.",
+    "The emitter close-up is `role=\"img\"` with an `aria-label` such as \"Red 33 %, green 0 %, blue 70 %, white 20 %\" (white only with `rgbw`).",
+    "Favourites are buttons in a group named \"Favourites\", each named by its hex value, with `aria-pressed` on the one that matches the colour.",
+    "Keyboard focus shows a 2px `--lumesec` outline on the thumb, the sliders and the swatches. Pressing the wheel focuses the thumb without scrolling.",
+    "Only the wheel and the slider tracks have `touch-action: none`, so a touch elsewhere on the card still scrolls the page. All canvases are `aria-hidden`."
+  ],
+  "motion": "With reduced motion the thumb jumps to its place without the lens, the pop or the ring, the disc appears without its reveal, swatches land without sparks, the emitter cells and the halo switch to their new density at once, and the numbers swap without rolling.",
+  "form": "With `name`, a hidden input submits the committed colour as `#rrggbb`, such as `#8632e6`. It is disabled, and so not submitted, while the control is disabled. A form reset returns to `defaultValue`.",
+  "notes": [
+    "The root is a card up to 400 px wide and a size container: from 360 px of content width the wheel (208 px) sits beside the emitter close-up and the sliders, below that they stack and the four emitter cells form one row. The favourites run along the bottom.",
+    "The header shows the label and a readout of the colour: a small swatch, its hex at the current brightness and, with `rgbw`, `W` and the White setting, such as `#8632e6 · W 0`. The hex does not include the white emitter.",
+    "The disc is a hex lattice of dots on a 7 px pitch, each a circle in its own colour at full value: hue runs clockwise from red at the top, saturation from white in the centre to the rim. It is a swatch, so the colours are the same in both themes; on light themes the pale dots near the centre get a faint rim so they stay visible on the card. The disc is drawn once into an offscreen layer per size and theme, framed by a 1px `--border` ring. The first time it is on screen its dots grow out from the centre with an uneven front in 0.9 s.",
+    "The thumb is a 24 px circle in the colour under it, with a ring in the card colour. Its angle and its radius are on separate springs (stiffness 420, damping 0.78), and the angle always turns the shorter way, so it swings across 0° instead of spinning round. Pressing the disc glides the thumb to the press point, then it follows the pointer; grabbing the thumb itself moves it from where it is. Release pops the thumb and sends one ring out of it.",
+    "While dragging, the dots within 26 px of the thumb swell up to 1.35 times like a lens, eased in and out with an 80 ms half-life. The thumb grows slightly while it is held.",
+    "The output: red, green and blue come from the hue, saturation and brightness. With `rgbw` and `extractWhite`, their lowest value moves to the white emitter and is subtracted from each; the White setting adds to the white emitter, up to full. So Warm white (saturation 0, white 80) leaves the colour emitters dark and drives the white one.",
+    "The emitter close-up has one cell per emitter in its device colour: red, green, blue and a 4000 K white, used only as light. Each cell is a 3 px lattice of 1.5 px dots that light in 4 x 4 ordered-dither order up to the channel level, over a glow in the emitter's colour; the levels ease with a 90 ms half-life. Behind the cells a halo shows the mixed light, as strong as the brightest channel: added light on dark themes, a soft gradient of the colour adjusted for light backgrounds on light themes. Under each cell the level rolls in percent.",
+    "The Brightness and White tracks are dot ramps from the track grey to the light colour (the wheel colour at full value, or the warm white), filling in dither order toward the bright end. Their values roll above them.",
+    "Picking a favourite glides the thumb there and sets hue, saturation and brightness from the hex colour; White stays as it is. When the thumb lands it pops and sparks in the new colour fly out past the edge of the card.",
+    "The animation runs only while the control is on screen and stops when everything has settled. Colours follow the theme and are re-read when it changes."
+  ],
+  "tokens": ["--lumesec", "--foreground", "--muted-foreground", "--muted", "--card", "--border"],
+  "usage": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { HomeColorWheel, type HomeColor } from \"@/components/lumesec/home-color-wheel\";\n\nexport function Example() {\n  const [color, setColor] = React.useState<HomeColor>({ hue: 30, saturation: 80, brightness: 100, white: 0 });\n  return <HomeColorWheel value={color} onValueChange={setColor} />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": [
+      { "name": "channels", "kind": "enum", "options": ["rgbw", "rgb"], "default": "rgbw" },
+      { "name": "extractWhite", "kind": "boolean", "options": null, "default": "true" },
+      { "name": "showEmitters", "kind": "boolean", "options": null, "default": "true" },
+      { "name": "label", "kind": "string", "options": null, "default": "Colour" },
+      { "name": "disabled", "kind": "boolean", "options": null, "default": "false" }
+    ]
+  }
+}

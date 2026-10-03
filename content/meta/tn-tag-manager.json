@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Tags with their counts and colours.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnTagManager } from \"@/components/lumesec/tn-tag-manager\";\n\nexport function Example() {\n  return <TnTagManager />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

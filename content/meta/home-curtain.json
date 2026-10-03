@@ -1,0 +1,75 @@
+{
+  "kind": "react",
+  "summary": "Motorised curtains in front of a window. The panels follow their target at motor speed, and their folds deepen as they gather and sway when they stop.",
+  "props": [
+    { "name": "value", "type": "number", "default": "-", "description": "Controlled target, percent open (0 closed, 100 open). Use with `onValueChange`." },
+    { "name": "defaultValue", "type": "number", "default": "40", "description": "Initial target when uncontrolled." },
+    { "name": "position", "type": "number", "default": "-", "description": "Reported position from the device, percent open. The panels ease to each report and the readout shows it. When omitted the curtain is simulated and travels to the target at motor speed." },
+    { "name": "travelSeconds", "type": "number", "default": "10", "description": "Time for a full open or close, 0.5 to 3600. Sets the simulated speed and the remaining time." },
+    { "name": "split", "type": "CurtainSplit", "default": "\"center\"", "description": "`\"center\" | \"left\" | \"right\"`: two panels that part from the middle, or one panel that gathers to that side." },
+    { "name": "folds", "type": "number", "default": "9", "description": "Folds per half of the window, 5 to 14. A one-sided panel spans both halves and has twice as many. At most 7 per half are drawn when the drawing is narrower than 320px." },
+    { "name": "fabric", "type": "CurtainFabric", "default": "\"sheer\"", "description": "`\"sheer\" | \"blackout\"`: sheer fabric lets daylight through its thin parts; blackout hides the window." },
+    { "name": "label", "type": "string", "default": "\"Bedroom curtain\"", "description": "Heading of the card and the accessible name of the curtain slider." },
+    { "name": "disabled", "type": "boolean", "default": "false", "description": "Dims the curtain and ignores pointer and keyboard input. The drawing keeps following the props." },
+    { "name": "onValueChange", "type": "(value: number) => void", "default": "-", "description": "Called with the new target on release of a drag, on the Open, Stop and Close buttons and on each key press." },
+    { "name": "onStop", "type": "() => void", "default": "-", "description": "Called when Stop is pressed, or Escape is pressed on the curtain, while the panels move." }
+  ],
+  "extends": "div",
+  "ref": { "type": "HTMLDivElement", "methods": [] },
+  "subcomponents": [],
+  "keyboard": [
+    { "keys": "ArrowRight / ArrowUp", "action": "Opens 5 % further (curtain focused)." },
+    { "keys": "ArrowLeft / ArrowDown", "action": "Closes 5 % further." },
+    { "keys": "PageUp / PageDown", "action": "Opens or closes 25 %." },
+    { "keys": "Home", "action": "Closes fully (0 %)." },
+    { "keys": "End", "action": "Opens fully (100 %)." },
+    { "keys": "Escape", "action": "Stops the panels while they move. During a drag it cancels the drag instead and keeps the previous target." }
+  ],
+  "accessibility": [
+    "The root is a `role=\"group\"` named by the heading (`label`).",
+    "The drawing is a `role=\"slider\"` named by `label`, from 0 (closed) to 100 (open). `aria-valuenow` is the target (the value under the pointer while dragging) and `aria-valuetext` reads \"40 % open\", or \"40 % open, moving to 80 %\" while the panels travel. It has `touch-action: pan-y`, so the page still scrolls vertically over it.",
+    "Open, Stop and Close are native buttons with visible text. Stop is `aria-disabled` while nothing moves, so it keeps focus after it has stopped the panels.",
+    "The status line is `aria-hidden`. A visually hidden polite live region announces \"Bedroom curtain: moving to 80 %\" when the panels start and \"Bedroom curtain: 80 % open\" when they stop.",
+    "The readouts are DOM text with a screen reader copy of each value. Both canvases are `aria-hidden`."
+  ],
+  "motion": "With reduced motion the simulated panels jump to their target and a reported position is drawn as it arrives. The folds do not sway and no lint flies, but their shading still follows how far the panels are gathered. Digits swap without rolling.",
+  "notes": [
+    "Positions are percent open. A drag can start anywhere on the drawing and moves the target relative to where it started: the leading edge of the panel on that side follows the pointer, and moving toward the side the fabric gathers to opens the curtain. Targets are whole percent.",
+    "A `--lumesec` triangle on the rail above each leading edge and a dashed line down the drop mark the target as soon as it is set. They fade out when the panels arrive. The readout and the chip follow the panels.",
+    "Without `position` the curtain is simulated with `travelStep`: full speed is 100 % per `travelSeconds`, reached over 0.25 s, and it brakes onto the target. A new target in the other direction slows, stops and reverses. While the simulated motor runs the readout ticks like a counter; reported positions roll in the direction of change.",
+    "With `position` the drawing eases to each report with a half-life of 120 ms. The curtain counts as moving while target and position differ by half a percent or more.",
+    "The chip shows the direction, the target and the remaining time, `|target - position| / 100 × travelSeconds`, rounded up to whole seconds, or to minutes from 60 s.",
+    "Stop sets the target to where the motor can brake: the next whole percent in the direction of travel for a simulated curtain, the rounded reported position otherwise. It calls `onValueChange` with that target and then `onStop`.",
+    "Geometry: each panel hangs from its end of the rail. A panel's width is `stack + (span - stack) × (1 - open / 100)`, where `span` is half the rail for `center` and the whole rail for one side, and `stack` is 18 % of `span`, so a fully open curtain stays gathered at the sides.",
+    "Fabric: vertical columns of 2px dots on a 3px pitch, from the header tape to the hem, in `--foreground`. A column's shading follows its place in a fold. Hanging flat, a fold keeps a third of its full contrast; gathered to a third of its span or less, it has all of it, so the folds deepen as the panel bunches up. Folds narrower than 7.5px merge, so a tight stack never breaks into noise. The hem waves with the folds and a ring on the rail marks each fold.",
+    "Sway: every fold hangs on its own damped spring (stiffness 40, damping ratio 0.22) and swings against the acceleration of its top, which is the leading edge's scaled by how far along the panel the fold sits. Each fold feels it 40 ms after its neighbour on the leading side, so the wobble travels toward the gathered side. The top stays on the rail and the offset grows with the square of the drop, up to 10px at the hem. The panels swing when they start and when they brake to a stop, then settle within about two seconds.",
+    "Sheer fabric hides 55 % of the window behind it, and the thin parts of each fold in front of the window take on the daylight colour. Blackout fabric is woven denser and hides the window completely.",
+    "The window shows daylight as a 4px dot lattice in `--lumesec-info` at 12 % to 28 %, denser toward the top; on dark themes the top turns toward `--lumesec-glint`.",
+    "When the curtain arrives fully open, lint puffs out past the ends of the rail and the edge of the card; when it closes, it puffs out where the panels meet, or at the far end for one side.",
+    "The card is at most 380px wide and fits a 375px screen. The drawing is 240px tall; the window sits 30px in from its sides, 24px when the drawing is narrower than 320px.",
+    "The animation runs only while the drawing is on screen and stops when the panels, the folds and the lint have settled. Colours follow the theme and are re-read when it changes."
+  ],
+  "tokens": [
+    "--lumesec",
+    "--lumesec-glint",
+    "--lumesec-info",
+    "--foreground",
+    "--muted-foreground",
+    "--card",
+    "--card-foreground",
+    "--border"
+  ],
+  "usage": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { HomeCurtain } from \"@/components/lumesec/home-curtain\";\n\nexport function Example() {\n  const [target, setTarget] = React.useState(40);\n  return <HomeCurtain label=\"Living room curtain\" split=\"left\" value={target} onValueChange={setTarget} travelSeconds={12} />;\n}\n",
+  "playground": {
+    "props": { "label": "Bedroom curtain" },
+    "controls": [
+      { "name": "split", "kind": "enum", "options": ["center", "left", "right"], "default": "center" },
+      { "name": "fabric", "kind": "enum", "options": ["sheer", "blackout"], "default": "sheer" },
+      { "name": "defaultValue", "kind": "number", "options": null, "default": "40" },
+      { "name": "folds", "kind": "number", "options": null, "default": "9" },
+      { "name": "travelSeconds", "kind": "number", "options": null, "default": "10" },
+      { "name": "label", "kind": "string", "options": null, "default": "Bedroom curtain" },
+      { "name": "disabled", "kind": "boolean", "options": null, "default": "false" }
+    ]
+  }
+}

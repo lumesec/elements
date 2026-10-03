@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Swipe a task right to complete it or left to schedule or delete it.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnSwipeRow } from \"@/components/lumesec/tn-swipe-row\";\n\nexport function Example() {\n  return <TnSwipeRow />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

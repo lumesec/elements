@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Extend an image past its edges.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgOutpaint } from \"@/components/lumesec/img-outpaint\";\n\nexport function Example() {\n  return <ImgOutpaint />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

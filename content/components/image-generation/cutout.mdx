@@ -1,0 +1,34 @@
+---
+title: "Remove background"
+description: "Removes the background behind a subject."
+tag: img-cutout
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="img-cutout" />
+
+## Installation
+
+<Install tag="img-cutout" />
+
+## Usage
+
+<Usage tag="img-cutout" />
+
+## Behaviour
+
+Removes the background behind a subject. Marching ants trace the subject's outline, the background dithers away outward from the edge to a transparency checkerboard, and the subject lifts with a soft shadow.
+
+Switch between the original and the cut-out, or put the subject on a colour or a blurred copy of its background. Pass a mask for your own images, or let the component estimate one from the border colours.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="img-cutout" />

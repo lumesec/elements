@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A note editor made of blocks: paragraphs, headings, to-dos, bullets, quotes, code and dividers.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnBlockEditor } from \"@/components/lumesec/tn-block-editor\";\n\nexport function Example() {\n  return <TnBlockEditor />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

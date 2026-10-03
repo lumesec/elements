@@ -1,0 +1,34 @@
+---
+title: "Irrigation"
+description: "A garden from above with its watering zones."
+tag: home-irrigation
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="home-irrigation" />
+
+## Installation
+
+<Install tag="home-irrigation" />
+
+## Usage
+
+<Usage tag="home-irrigation" />
+
+## Behaviour
+
+A garden from above with its watering zones. The controller runs one zone at a time: the valve opens, water runs along the main line to the zone, and its sprinklers sweep their arcs while the soil darkens where the water lands.
+
+The queue lists each zone with its run time and counts down the running one; the flow rate and the litres used roll as they change. A rain notice holds the run, and any zone can be started on its own.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="home-irrigation" />

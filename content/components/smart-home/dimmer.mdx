@@ -1,0 +1,34 @@
+---
+title: "Dimmer"
+description: "A vertical dimmer for one light, where the fill is the light itself."
+tag: home-dimmer
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="home-dimmer" />
+
+## Installation
+
+<Install tag="home-dimmer" />
+
+## Usage
+
+<Usage tag="home-dimmer" />
+
+## Behaviour
+
+A vertical dimmer for one light, where the fill is the light itself. Its dots switch on in ordered-dither order, so the level shows as density as well as height, and the top row glows like a filament.
+
+Pulling past either end stretches the pill like a rubber band. Releasing below the minimum level switches the light off and its dots fall out of the pill; at 100 % the glow spills over the edge. A tap switches the light and brings back the last level.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="home-dimmer" />

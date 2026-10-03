@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Finding and adding new devices.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { HomePairing } from \"@/components/lumesec/home-pairing\";\n\nexport function Example() {\n  return <HomePairing />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

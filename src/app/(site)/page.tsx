@@ -71,7 +71,16 @@ export default async function HomePage() {
     principle("hf-area", "The data leads.", "Charts move when the data changes, not for decoration: a new range morphs out of the old curve, and the header rolls to the value under the pointer."),
   ];
   const fresh = newest(8);
-  const signature: Record<string, string> = { interaction: "effort-slider", "pixel-lab": "px-orb", "pixel-ui": "px-otp", "pixel-hd": "hf-gauge" };
+  const signature: Record<string, string> = {
+    interaction: "effort-slider",
+    "pixel-lab": "px-orb",
+    "pixel-ui": "px-otp",
+    "pixel-hd": "hf-gauge",
+    location: "geo-globe",
+    "image-generation": "img-mosaic",
+    "tasks-notes": "tn-task-row",
+    "smart-home": "home-lamp",
+  };
   const gauge = getElement("hf-gauge")!;
 
   const frameworks = [

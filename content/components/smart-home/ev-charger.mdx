@@ -1,0 +1,34 @@
+---
+title: "EV charger"
+description: "A wall charger and the car it is charging."
+tag: home-ev-charger
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="home-ev-charger" />
+
+## Installation
+
+<Install tag="home-ev-charger" />
+
+## Usage
+
+<Usage tag="home-ev-charger" />
+
+## Behaviour
+
+A wall charger and the car it is charging. Packets of energy run down the cable, through the charge port and along the floor of the car into its battery, whose cells fill with dither. In solar mode, packets that come from the roof take the solar colour.
+
+The current limit snaps to the steps a charger supports, from 6 to 32 amperes, and switching between one- and three-phase charging changes the power with it. Power, session energy and the time to the target charge roll as they change, and a sweep runs along the cells when the target is reached.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="home-ev-charger" />

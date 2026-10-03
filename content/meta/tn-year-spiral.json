@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A year of completed tasks on a spiral with one turn per month, January at the centre, so the same date sits on the same spoke every month.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnYearSpiral } from \"@/components/lumesec/tn-year-spiral\";\n\nexport function Example() {\n  return <TnYearSpiral />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

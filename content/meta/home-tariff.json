@@ -1,0 +1,83 @@
+{
+  "kind": "react",
+  "summary": "A day of quarter-hour electricity prices and the best time to run an appliance, with a window that springs onto the cheapest stretch.",
+  "props": [
+    { "name": "prices", "type": "readonly number[]", "default": "96 sample prices", "description": "Price per kWh for each slot, in `currency`, starting at midnight. Non-finite entries are gaps: they are not drawn and no run may cover them. An empty array shows an empty chart with \"No prices yet\"." },
+    { "name": "slotMinutes", "type": "number", "default": "15", "description": "Length of one slot in minutes, 1 to 1440. The chart spans `prices.length * slotMinutes` minutes." },
+    { "name": "value", "type": "number | null", "default": "-", "description": "Controlled start slot. `null` follows the cheapest window. Use with `onValueChange`." },
+    { "name": "defaultValue", "type": "number | null", "default": "null", "description": "Initial start slot when uncontrolled." },
+    { "name": "onValueChange", "type": "(start: number | null) => void", "default": "-", "description": "Called when the window is dropped, moved with the keyboard or reset with Cheapest. A start on the cheapest slot is reported as `null`, so the window keeps following the cheapest stretch." },
+    { "name": "duration", "type": "number", "default": "-", "description": "Controlled run time in minutes. It is rounded to whole slots, from one slot to 12 h. Use with `onDurationChange`." },
+    { "name": "defaultDuration", "type": "number", "default": "150", "description": "Initial run time in minutes when uncontrolled." },
+    { "name": "onDurationChange", "type": "(minutes: number) => void", "default": "-", "description": "Called when the stepper changes the run time, once per step." },
+    { "name": "power", "type": "number", "default": "2", "description": "Average power of the appliance in kW. The cost of a run is the sum of `price * power * slotMinutes / 60` over its slots." },
+    { "name": "deadline", "type": "number", "default": "-", "description": "Latest end of the run, in minutes after midnight. Starts that would end later are not valid, and a dashed line marks the deadline on the chart." },
+    { "name": "now", "type": "Date", "default": "-", "description": "Current time. Read from the clock every 30 s after mounting when omitted. Only starts at or after it are valid, and slots before it are dimmed." },
+    { "name": "currency", "type": "string", "default": "\"EUR\"", "description": "ISO currency code." },
+    { "name": "hour12", "type": "boolean", "default": "false", "description": "Shows times as `1:15 PM` instead of `13:15`." },
+    { "name": "label", "type": "string", "default": "\"Dishwasher\"", "description": "The appliance: the heading, and part of the accessible names of the window and the stepper." },
+    { "name": "locale", "type": "string", "default": "\"en-US\"", "description": "Locale for numbers and currency." }
+  ],
+  "extends": "div",
+  "ref": { "type": "HTMLDivElement", "methods": [] },
+  "subcomponents": [],
+  "keyboard": [
+    { "keys": "ArrowLeft / ArrowDown", "action": "Window: moves the start one slot earlier." },
+    { "keys": "ArrowRight / ArrowUp", "action": "Window: moves the start one slot later." },
+    { "keys": "PageDown / PageUp", "action": "Window: moves the start one hour earlier or later." },
+    { "keys": "Home / End", "action": "Window: moves to the first or the last valid start." },
+    { "keys": "ArrowUp / ArrowDown", "action": "Run time: one slot longer or shorter. PageUp and PageDown step ten slots, Home and End go to the shortest and the longest run." },
+    { "keys": "Escape", "action": "While dragging the window: cancels the drag and puts the window back." }
+  ],
+  "accessibility": [
+    "The card is a `role=\"group\"` labelled by its heading, the `label`.",
+    "The window is a focusable `role=\"slider\"` over the start slot, named \"<label> start time\", with `aria-valuemin` and `aria-valuemax` at the first and last valid start and an `aria-valuetext` such as \"Start 12:00, ends 14:30, €0.12, 79 % cheaper than now\".",
+    "The run time is a `role=\"spinbutton\"` named \"<label> run time\", with an `aria-valuetext` such as \"2 h 30 min\". Its minus and plus buttons are named \"Shorter run\" and \"Longer run\" and stay out of the tab order.",
+    "Cheapest is a button with `aria-pressed` set while the window follows the cheapest window.",
+    "After a change of the run time or a press of Cheapest, a polite live region reads the new run, such as \"Start 12:00, ends 14:30, €0.12, 79 % cheaper than now\". It stays silent while the window itself has focus, whose value text already says the same.",
+    "The cost and the comparison are text; their rolling digits carry a visually hidden copy of the value. The canvas, the axis labels, the now line, the deadline marker and the tooltip are `aria-hidden`.",
+    "The focus ring is a 2px `--lumesec` outline around the window, on keyboard focus only. Only the window has `touch-action: none`; the rest of the chart keeps `pan-y`, so a vertical swipe scrolls the page."
+  ],
+  "motion": "With reduced motion the window jumps to its slot without springing, the columns inside are highlighted at once without the lifting wave and without rising, the landing ring is not shown, and the cost, times, run time and comparison swap without rolling.",
+  "notes": [
+    "Each slot is a column of 2px dots at a 3px pitch, as tall as its price on an axis from zero to the dearest price plus 10 % headroom. Columns at least 5.5px wide have two dots across, narrower ones one. The top dot of a column is solid and the dots below it sit at about 55 % with a 4x4 ordered-dither variation.",
+    "Columns are coloured by price band: below the one-third quantile `--lumesec-success`, below the two-thirds quantile `--muted-foreground` at 60 %, from there up `--lumesec-warning`. With negative prices a zero hairline appears and negative columns grow downward from it.",
+    "The cheapest window is a sliding-window sum over the run's slots, so it costs O(n), and ties go to the earliest start. Valid starts begin at the first slot after `now` and end where the run would leave the day or pass `deadline`. If no start fits, the window sits at the earliest start and the chip reads \"No window before the deadline\", or \"No window left today\" without a deadline. `findCheapestWindow(prices, slots, { from, to })` is exported and returns the start slot, or -1.",
+    "The window is a DOM overlay with a 2px `--lumesec` border over an 8 % `--lumesec` fill. Its position and width are springs in slot units (stiffness 260, damping 0.82), so a new run time or Cheapest makes it glide and stretch. It is placed without springing on mount and when the clock first arrives.",
+    "When the window lands, the columns inside brighten to full opacity and rise 2px in a wave from its left edge, each column 12 ms after its neighbour and over 220 ms, and a soft `--lumesec` ring spreads from the window. Columns that the window leaves settle back in 160 ms.",
+    "Drag the window sideways to compare another start: it snaps to slots while moving and reports the new start on release. A click without movement does nothing, and Escape cancels a drag.",
+    "The chip compares the run with starting at the current time, prorating the slot that has already begun: \"42 % cheaper than now\" (success) or \"18 % dearer than now\" (warning). When starting now costs next to nothing, or the difference is larger than its cost, the difference is shown in money, such as \"€0.12 cheaper than now\". Differences under half a cent read \"Same as starting now\". The chip appears only once the time is known.",
+    "Hovering a column shows a tooltip such as `13:15 · €0.214/kWh` and draws that column at full opacity. Touch and pen show it while pressed. The tooltip sits above the column top, or below it near the top of the chart, and slides sideways so it stays inside the chart.",
+    "Slots that ended before `now` are drawn at 40 %, and a 1px `--lumesec` line with a dot on top marks the current time. Times on the axis are every 3 h, every 6 h when the chart is narrower than 440px; the min and max prices are labelled on the left.",
+    "Without `prices`, 96 quarter-hour sample prices from a fixed seed are shown: a night plateau, a morning and a higher evening peak, and a midday dip from solar with two slightly negative slots at 13:00 and 13:15.",
+    "Times depend on the time zone, so the dimmed past, the now line and the chip appear after mount; the server renders the whole day as ahead and the window on the cheapest start of the day. The demo passes `now` as 09:40 on a fixed day.",
+    "The card is at most 660px wide and the chart is 160px tall at every width. At 375px the columns are about 3px wide and the controls wrap below the cost. The animation runs only while the chart is on screen and stops once the window has landed."
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass the day's prices per kWh as `prices`, one per slot from midnight. Without `prices` the component shows a sample day; with it, nothing invented is added, and an empty array shows an empty chart."
+  },
+  "tokens": [
+    "--lumesec",
+    "--lumesec-success",
+    "--lumesec-warning",
+    "--foreground",
+    "--muted-foreground",
+    "--card",
+    "--card-foreground",
+    "--popover",
+    "--popover-foreground",
+    "--border"
+  ],
+  "usage": "import { HomeTariff } from \"@/components/lumesec/home-tariff\";\n\nconst prices: number[] = Array.from({ length: 96 }, (_, slot) => 0.22 - 0.15 * Math.exp(-(((slot / 4 - 13) / 2) ** 2)));\n\nexport function Example() {\n  return (\n    <HomeTariff\n      prices={prices}\n      label=\"Washing machine\"\n      power={0.9}\n      defaultDuration={120}\n      deadline={18 * 60}\n    />\n  );\n}\n",
+  "playground": {
+    "props": { "label": "Dishwasher" },
+    "controls": [
+      { "name": "defaultDuration", "kind": "number", "options": null, "default": "150" },
+      { "name": "power", "kind": "number", "options": null, "default": "2" },
+      { "name": "label", "kind": "string", "options": null, "default": "Dishwasher" },
+      { "name": "currency", "kind": "enum", "options": ["EUR", "USD", "GBP", "CHF"], "default": "EUR" },
+      { "name": "hour12", "kind": "boolean", "options": null, "default": "false" }
+    ]
+  }
+}

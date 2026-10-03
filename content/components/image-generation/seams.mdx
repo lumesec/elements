@@ -1,0 +1,34 @@
+---
+title: "Content-aware resize"
+description: "Narrow an image without squashing what matters."
+tag: img-seams
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="img-seams" />
+
+## Installation
+
+<Install tag="img-seams" />
+
+## Usage
+
+<Usage tag="img-seams" />
+
+## Behaviour
+
+Narrow an image without squashing what matters. Each step removes the connected path of pixels that carries the least detail; it lights up in the accent before the image closes over it, so the subject keeps its shape while empty areas shrink.
+
+Drag the width handle or use the arrow keys; widening puts the removed seams back. Compare with plain scaling, or show the energy map the algorithm works from.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="img-seams" />

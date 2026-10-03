@@ -1,0 +1,34 @@
+---
+title: "Mosaic resolve"
+description: "An image that resolves from large blocks to full detail."
+tag: img-mosaic
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="img-mosaic" />
+
+## Installation
+
+<Install tag="img-mosaic" />
+
+## Usage
+
+<Usage tag="img-mosaic" />
+
+## Behaviour
+
+An image that resolves from large blocks to full detail. A wave runs out from a focal point, and every block it reaches flips over and lands as four smaller blocks, so detail arrives near the origin first and the edges follow on an uneven line.
+
+Block colours are exact area averages in linear light, not a scaled-down copy. Click anywhere to resolve again from that point; a readout rolls the current block size and the number of regions.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="img-mosaic" />

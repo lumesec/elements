@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A robot vacuum on the map it has built.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { HomeVacuum } from \"@/components/lumesec/home-vacuum\";\n\nexport function Example() {\n  return <HomeVacuum />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

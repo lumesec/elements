@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "What a latent diffusion model holds before decoding: a small four-channel grid with one cell per 8x8 pixels.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgLatent } from \"@/components/lumesec/img-latent\";\n\nexport function Example() {\n  return <ImgLatent />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

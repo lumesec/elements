@@ -1,0 +1,34 @@
+---
+title: "Extend canvas"
+description: "Extend an image past its edges."
+tag: img-outpaint
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="img-outpaint" />
+
+## Installation
+
+<Install tag="img-outpaint" />
+
+## Usage
+
+<Usage tag="img-outpaint" />
+
+## Behaviour
+
+Extend an image past its edges. Drag the frame's handles or pick an aspect ratio; the new area shows as a dot grid, and Generate grows content outward from the original edges on an uneven front.
+
+With the sample scenes the extension is real, painted from the wider scene. For your own images a soft mirrored stand-in fills the space until `onGenerate` returns the result.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="img-outpaint" />

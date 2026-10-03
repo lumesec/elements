@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A water sensor on the floor under a sink.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { HomeLeak } from \"@/components/lumesec/home-leak\";\n\nexport function Example() {\n  return <HomeLeak />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

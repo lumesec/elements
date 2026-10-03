@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A plus button you can drag into a list.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnInsert } from \"@/components/lumesec/tn-insert\";\n\nexport function Example() {\n  return <TnInsert />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

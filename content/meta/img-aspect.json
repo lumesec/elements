@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Pick an aspect ratio and the frame morphs to it, with width and height on separate springs so one axis leads and the box settles with a slight oversho",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgAspect } from \"@/components/lumesec/img-aspect\";\n\nexport function Example() {\n  return <ImgAspect />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

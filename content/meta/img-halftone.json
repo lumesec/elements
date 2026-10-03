@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "The image printed as a rotated dot screen.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgHalftone } from \"@/components/lumesec/img-halftone\";\n\nexport function Example() {\n  return <ImgHalftone />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A smoke and carbon monoxide alarm on the ceiling of a room in section.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { HomeSmoke } from \"@/components/lumesec/home-smoke\";\n\nexport function Example() {\n  return <HomeSmoke />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A guidance scale slider with a live preview.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgGuidance } from \"@/components/lumesec/img-guidance\";\n\nexport function Example() {\n  return <ImgGuidance />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

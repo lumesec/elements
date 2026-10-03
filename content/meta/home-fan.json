@@ -1,0 +1,66 @@
+{
+  "kind": "react",
+  "summary": "A desk fan with up to six speeds. The blades spin up and coast down, blur into a veil of dots, and blow air past the edge of the card.",
+  "props": [
+    { "name": "value", "type": "number", "default": "-", "description": "Controlled speed level, 0 (off) to `levels`. Use with `onValueChange`. Rounded and clamped to that range." },
+    { "name": "defaultValue", "type": "number", "default": "2", "description": "Initial level when uncontrolled." },
+    { "name": "levels", "type": "number", "default": "4", "description": "Number of speed levels, 1 to 6. The speed control shows Off and one option per level." },
+    { "name": "maxRpm", "type": "number", "default": "1400", "description": "Speed at the top level in revolutions per minute, for the readout. Lower levels are linear shares of it." },
+    { "name": "oscillate", "type": "boolean", "default": "-", "description": "Controlled oscillation. Use with `onOscillateChange`." },
+    { "name": "defaultOscillate", "type": "boolean", "default": "false", "description": "Initial oscillation when uncontrolled." },
+    { "name": "label", "type": "string", "default": "\"Desk fan\"", "description": "Heading of the card and the group's accessible name. Also names the speed control (\"<label> speed\")." },
+    { "name": "disabled", "type": "boolean", "default": "false", "description": "Dims and disables the speed control and the switch. The fan keeps running at its level." },
+    { "name": "onValueChange", "type": "(value: number) => void", "default": "-", "description": "Called with the new level when one is picked." },
+    { "name": "onOscillateChange", "type": "(oscillate: boolean) => void", "default": "-", "description": "Called when oscillation is switched." }
+  ],
+  "extends": "div",
+  "ref": { "type": "HTMLDivElement", "methods": [] },
+  "subcomponents": [],
+  "keyboard": [
+    { "keys": "ArrowLeft / ArrowRight", "action": "In the speed control: select the previous or next level (ArrowUp and ArrowDown work too). Selection follows focus." },
+    { "keys": "Home / End", "action": "In the speed control: select Off or the top level." },
+    { "keys": "Space / Enter", "action": "On the Oscillate switch: toggle oscillation." }
+  ],
+  "accessibility": [
+    "The root is a `role=\"group\"` labelled by the visible heading.",
+    "The speed control is a `HomeSegmented` radio group named \"<label> speed\", with roving focus: one Tab stop, arrows move the selection.",
+    "Oscillate is a `HomeSwitch` (`role=\"switch\"`, native button) named by its visible label; clicking the label toggles it.",
+    "The level name and the rpm are regular text in the header. The rpm uses `RollDigits`, which gives screen readers the whole value once.",
+    "The fan drawing and the effects canvas are `aria-hidden`; everything they show is also in text or in the controls."
+  ],
+  "motion": "With reduced motion the blades are drawn still at their current angle with no blur and no veil, the head does not swing, there are no air particles and the fan does not rock when it speeds up. A running fan shows static dotted chevrons streaming out to both sides instead, longer at higher levels. The rpm and the level name swap to their final values without rolling.",
+  "notes": [
+    "The blade speed follows a motor model instead of jumping: spinning up is a lag of 0.9/s toward the target plus a constant torque (about 2.5 s from Off to full speed), coasting down a lag of 0.45/s plus friction (about 4.5 s from full speed to a stop). The readout shows the true speed, `speed / top speed × maxRpm`, updated four times a second while it changes and exactly once it arrives.",
+    "Five swept paddle blades (14px wide at the root, 34px near the rounded tip, curved back 12°) are filled with `--foreground` at 12 % with a 1px edge at 32 %. From just over a fifth of the top speed, four fainter copies trail behind them, and the swept disc fills with a veil of 1.5px dots that appears in a random order from the tips toward the hub. At full speed the sharp blades fade to 60 %, so they read as a translucent disc.",
+    "The front guard has three hairline rings and 24 spokes in `--muted-foreground`, over a short stem and base that stay put while the head swings. The light in the hub turns from `--muted-foreground` to `--lumesec` while the fan is on.",
+    "Air leaves the blade tips at up to 92 particles per second at full speed and fewer at lower levels (at most 90 alive), and flies outward as if toward the viewer: it speeds up, grows from 1 to 2.5px and fades within about 0.9 s. Fresh air is tinted toward `--lumesec-glint` on dark themes and `--lumesec` on light ones, then cools to `--muted-foreground`; each particle has a short ghost behind it. On dark themes it is drawn additively.",
+    "The air is drawn on a canvas that reaches 72px past the stage at the sides and 24px above and below, so it streams past the sides of the card. It fades out just above and below the stage, so it never runs under the header or the controls.",
+    "Oscillation swings the head ±35° over 8 s: the head is foreshortened by `cos(yaw)` and shifted up to 14px sideways, and new air drifts sideways by `tan(yaw) × 0.6` of its speed, so the stream sweeps with the head. The head swings only while the fan runs; switching oscillation off or the fan off brings it back to the middle on a spring.",
+    "Speeding up rocks the whole fan on its base for about 0.5 s, a turn against the spin of up to 1.6° that springs back, larger for larger jumps.",
+    "The card is at most 340px wide and the stage at most 220px square; the stage shrinks with the card on narrow screens. With six levels the speed control uses its small size.",
+    "The animation runs only while the fan is on screen and stops once the blades stand still, the head is back in the middle and the last particle has faded. Colours follow the theme and are re-read when it changes."
+  ],
+  "tokens": [
+    "--lumesec",
+    "--lumesec-glint",
+    "--lumesec-foreground",
+    "--foreground",
+    "--muted-foreground",
+    "--muted",
+    "--card",
+    "--card-foreground",
+    "--border"
+  ],
+  "usage": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { HomeFan } from \"@/components/lumesec/home-fan\";\n\nexport function Example() {\n  const [level, setLevel] = React.useState(2);\n  const [oscillate, setOscillate] = React.useState(false);\n  return (\n    <HomeFan\n      label=\"Bedroom fan\"\n      value={level}\n      onValueChange={setLevel}\n      oscillate={oscillate}\n      onOscillateChange={setOscillate}\n    />\n  );\n}\n",
+  "playground": {
+    "props": { "label": "Desk fan" },
+    "controls": [
+      { "name": "defaultValue", "kind": "number", "options": null, "default": "2" },
+      { "name": "levels", "kind": "number", "options": null, "default": "4" },
+      { "name": "maxRpm", "kind": "number", "options": null, "default": "1400" },
+      { "name": "defaultOscillate", "kind": "boolean", "options": null, "default": "false" },
+      { "name": "label", "kind": "string", "options": null, "default": "Desk fan" },
+      { "name": "disabled", "kind": "boolean", "options": null, "default": "false" }
+    ]
+  }
+}

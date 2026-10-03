@@ -45,6 +45,44 @@ export const COLLECTIONS = [
       "A fine dot grid with bloom and ordered dither behind regular controls. Numerals and labels are real text; the field reacts around them.",
   },
   {
+    slug: "location",
+    title: "Location",
+    prefix: "geo-",
+    summary: "Globes, maps and connection lines for locations, visitors, sign-ins, latency and traffic between regions.",
+    description:
+      "Where things happen and how they connect: dot globes, partial globes and flat maps drawn from an embedded world dataset, with no map tiles. The dots carry the motion; every label and number stays real text.",
+  },
+  {
+    slug: "image-generation",
+    title: "Image Generation",
+    prefix: "img-",
+    // in progress: shown to admins only until every component is built
+    hidden: true,
+    summary: "Image reveals and generation tools: mosaics, dither, halftone, particles, prompt cards, variations, inpainting.",
+    description:
+      "Each component shows one real way an image can arrive or be made: exact area averages, actual dither and DCT passes, true seam carving, an honest denoise preview. Images keep their own colours; masks, fronts, ants and dot lattices come from your theme.",
+  },
+  {
+    slug: "tasks-notes",
+    title: "Tasks & Notes",
+    prefix: "tn-",
+    // in progress: shown to admins only until every component is built
+    hidden: true,
+    summary: "Task rows, capture, scheduling, habits and note editing, with the effect saved for the moment that matters.",
+    description:
+      "Thirty native React components for to-do and note-taking apps: task rows that complete with a travelling strike, natural-language capture, scheduling and planning controls, habit and focus tools, and a block editor with its companions. Text stays real DOM text; dot lattices, sparks and ink are the effect layer.",
+  },
+  {
+    slug: "smart-home",
+    title: "Smart Home",
+    prefix: "home-",
+    // in progress: shown to admins only until every component is built
+    hidden: true,
+    summary: "Lights, climate, covers, energy, water and alarms for a home, with light, heat and current drawn as dots.",
+    description:
+      "Thirty-two components for the devices in a home: lights, heating and air, covers, energy and water, locks and sensors, rooms and automations. Readings and controls are regular interface; light, heat, air, water and current are the dots, and they move when the device does.",
+  },
+  {
     slug: "network",
     title: "Network",
     prefix: "ln-",
@@ -73,7 +111,7 @@ export const HIDDEN_COLLECTIONS = COLLECTIONS.filter((c) => c.hidden);
 /** Tag prefixes of the hidden collections, for example `ln-`. */
 export const HIDDEN_PREFIXES = HIDDEN_COLLECTIONS.map((c) => c.prefix);
 /** Engines (registry/lib/lumesec/{name}.ts) used only by hidden collections. */
-export const HIDDEN_ENGINES = ["network", "service"];
+export const HIDDEN_ENGINES = ["network", "service", "image", "image-scenes", "tasks", "home"];
 
 /** Source kits in catalog order. `added` dates order the "newest" sort. */
 export const KITS = [
@@ -86,6 +124,10 @@ export const KITS = [
   { id: "pixel-hd-2", file: "pixel-hd-2.js", html: "Pixel HD 2.html", family: "pixel", collection: "pixel-hd", added: "2026-09-30" },
   { id: "network", file: "lumesec-network-kit.js", html: "LumeSec Network Kit.html", family: "network", collection: "network", added: "2026-10-01" },
   { id: "service-map", file: "lumesec-service-map-kit.js", html: "LumeSec Service Map.html", family: "service", collection: "service-map", added: "2026-10-01" },
+  { id: "location", inline: true, family: null, collection: "location", added: "2026-10-03" },
+  { id: "image-generation", inline: true, family: null, collection: "image-generation", added: "2026-10-03" },
+  { id: "tasks-notes", inline: true, family: null, collection: "tasks-notes", added: "2026-10-03" },
+  { id: "smart-home", inline: true, family: null, collection: "smart-home", added: "2026-10-03" },
 ];
 
 /** Screen Line fallbacks for the public `--ui-*` theming contract. */
@@ -157,6 +199,14 @@ export const LIB_MODULES = {
   "use-controllable-state": ["Controllable state", "State that can be controlled or uncontrolled, like a native input."],
   data: ["Data inputs", "Reads and validates the JSON `data` attribute and property that custom elements take for your records."],
   fuzzy: ["Fuzzy match", "Fuzzy matching and match highlighting for search and command lists."],
+  geo: ["Geo helpers", "Map and globe projections, great-circle lines, rotation and dot lattices for the Location components."],
+  "geo-data": ["Geo data and text", "Time zones, coordinate, distance and IP parsing and formatting, demo cities and regions, and seeded randomness for the Location components."],
+  "geo-world": ["World data", "An embedded land mask at 0.5° and simplified coastlines (Natural Earth, public domain)."],
+  "geo-countries": ["Country data", "ISO codes, names, regions, label points and simplified outlines of 175 countries (Natural Earth)."],
+  image: ["Image helpers", "Image loading, pixel operations, dither, reveal fronts and denoise previews for the Image Generation components."],
+  "image-scenes": ["Procedural scenes", "Eight procedural scenes painted at any size, with depth, subject and region maps, used when no image is passed."],
+  tasks: ["Task helpers", "Shared task types, date parsing and relative date formatting for the Tasks & Notes components."],
+  home: ["Home helpers", "Colour temperature, colour conversions and power formatting for the Smart Home components."],
   react: ["React bindings", "Renders LumeSec custom elements from React 19 and wires their custom events."],
   pixel: ["Pixel engine", "Runtime for the Pixel Lab and Pixel HD custom elements: theme tokens, base element, animation loop, drawing helpers."],
   network: ["Network engine", "Runtime for the Network custom elements: theme tokens, base element, animation loop, drawing helpers."],

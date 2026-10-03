@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "The image arrives as a damaged signal: shifted slices, split colour channels, smeared blocks and sorted pixel streaks.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgGlitch } from \"@/components/lumesec/img-glitch\";\n\nexport function Example() {\n  return <ImgGlitch />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

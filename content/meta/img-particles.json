@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Thousands of particles, one per cell of the image, fly in from a scattered cloud and settle into the picture.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgParticles } from \"@/components/lumesec/img-particles\";\n\nexport function Example() {\n  return <ImgParticles />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

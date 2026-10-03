@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Deleted and archived items with the time they have left.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnTrash } from \"@/components/lumesec/tn-trash\";\n\nexport function Example() {\n  return <TnTrash />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

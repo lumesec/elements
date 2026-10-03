@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "The image traced as a topographic map.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgContours } from \"@/components/lumesec/img-contours\";\n\nexport function Example() {\n  return <ImgContours />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

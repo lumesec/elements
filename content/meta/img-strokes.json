@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "The image is painted with brush strokes, coarse to fine.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgStrokes } from \"@/components/lumesec/img-strokes\";\n\nexport function Example() {\n  return <ImgStrokes />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A due date as a chip that reads the way people talk: Today 16:00, Tomorrow, Fri, in 9 days, 2 days overdue.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnDueChip } from \"@/components/lumesec/tn-due-chip\";\n\nexport function Example() {\n  return <TnDueChip />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

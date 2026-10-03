@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Work through an inbox as a stack of cards.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnTriage } from \"@/components/lumesec/tn-triage\";\n\nexport function Example() {\n  return <TnTriage />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

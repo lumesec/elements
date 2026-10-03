@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Narrow an image without squashing what matters.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgSeams } from \"@/components/lumesec/img-seams\";\n\nexport function Example() {\n  return <ImgSeams />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

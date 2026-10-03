@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Files attached to a note or task as a tray of tiles with type, name and size.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnAttachments } from \"@/components/lumesec/tn-attachments\";\n\nexport function Example() {\n  return <TnAttachments />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

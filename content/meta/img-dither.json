@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A 1-bit dither that builds up threshold by threshold.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgDither } from \"@/components/lumesec/img-dither\";\n\nexport function Example() {\n  return <ImgDither />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

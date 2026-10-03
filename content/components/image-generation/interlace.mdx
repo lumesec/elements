@@ -1,0 +1,34 @@
+---
+title: "Interlaced load"
+description: "A seven-pass interlaced image load."
+tag: img-interlace
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="img-interlace" />
+
+## Installation
+
+<Install tag="img-interlace" />
+
+## Usage
+
+<Usage tag="img-interlace" />
+
+## Behaviour
+
+A seven-pass interlaced image load. The first pass places one pixel in 64 and draws it as an 8x8 block; each later pass fills the gaps, so the picture sharpens in place while a scan head moves down every pass.
+
+A header and footer show the file name, the bytes received and the current pass. Pass `progress` from a real download, or let it play at a simulated connection speed.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="img-interlace" />

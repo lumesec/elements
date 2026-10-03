@@ -1,0 +1,80 @@
+{
+  "kind": "react",
+  "summary": "An alarm panel beside a plan of its zones. Arming runs light around the house outline zone by zone, and an open window holds the countdown.",
+  "props": [
+    { "name": "mode", "type": "AlarmMode", "default": "-", "description": "Controlled mode: `\"disarmed\" | \"home\" | \"away\" | \"night\"`. Changing it to an armed mode starts the exit delay, also when it changes from one armed mode to another. Use with `onModeChange`." },
+    { "name": "defaultMode", "type": "AlarmMode", "default": "\"disarmed\"", "description": "Initial mode when uncontrolled. An armed initial mode, controlled or not, starts armed without the exit delay, so the server markup is stable; `onArmed` does not fire for it." },
+    { "name": "zones", "type": "readonly AlarmZone[]", "default": "six sample zones", "description": "`{ id: string; label: string; polygon: Point[]; open?: boolean; modes?: AlarmMode[]; contact?: string }` in plan units of 100 x 70, y down. `modes` lists the modes that arm the zone (default `away`, `home` and `night`). `contact` names what opens, for the open notice (`Kitchen window is open`); default the label. Ids must be unique. An empty array shows an empty plan and `No zones`." },
+    { "name": "outline", "type": "readonly Point[]", "default": "sample house", "description": "The outer outline the perimeter runs along, in plan units, in either direction (it is run clockwise). Default: the sample house while `zones` is undefined, else the bounding box of the zones. Fewer than three points: no perimeter." },
+    { "name": "entry", "type": "Point", "default": "sample front door", "description": "Where the perimeter starts, snapped to the nearest point of the outline and marked with a short tick. Default: the sample front door while `zones` and `outline` are undefined, else the outline's first point." },
+    { "name": "exitDelay", "type": "number", "default": "30", "description": "Exit delay in seconds, clamped to 0 to 3600. With 0 the system arms on the next tick unless an open zone holds it." },
+    { "name": "bypassed", "type": "readonly string[]", "default": "-", "description": "Controlled ids of bypassed zones. Use with `onBypassedChange`." },
+    { "name": "defaultBypassed", "type": "readonly string[]", "default": "[]", "description": "Initially bypassed zones when uncontrolled." },
+    { "name": "alarmZone", "type": "string | null", "default": "null", "description": "Id of the zone that triggered the alarm. Takes effect only while armed: it is ignored while disarmed and during the exit delay, and takes effect when the delay ends if it is still set. An id that matches no zone still raises the alarm, named by the id." },
+    { "name": "label", "type": "string", "default": "\"Home alarm\"", "description": "Heading of the card and the group's accessible name." },
+    { "name": "locale", "type": "string", "default": "\"en-US\"", "description": "Locale for the zone counts." },
+    { "name": "onModeChange", "type": "(mode: AlarmMode) => void", "default": "-", "description": "Called when a mode button, Cancel or Disarm changes the mode. Pressing the mode that is already set does nothing." },
+    { "name": "onBypassedChange", "type": "(ids: string[]) => void", "default": "-", "description": "Called with the new ids when Bypass is pressed, and with `[]` when Cancel or Disarm clears the bypasses." },
+    { "name": "onArmed", "type": "(mode: AlarmMode) => void", "default": "-", "description": "Called when the exit delay ends and the system is armed. The exit delay runs on a timer, so it also fires while the card is off screen." }
+  ],
+  "extends": "div",
+  "ref": { "type": "HTMLDivElement", "methods": [] },
+  "subcomponents": [],
+  "keyboard": [
+    { "keys": "Tab / Shift+Tab", "action": "Moves to the mode group (one stop), then to Cancel or Disarm and Bypass when they are shown." },
+    { "keys": "Arrow keys / Home / End", "action": "In the mode group: move focus between Away, Home and Night, wrapping at the ends. Arrows only move focus; they do not arm." },
+    { "keys": "Enter / Space", "action": "On a mode: arms it and starts the exit delay. On a button: cancels the exit delay, disarms, or bypasses the zone that holds the countdown." }
+  ],
+  "accessibility": [
+    "The card is a `role=\"group\"` named by its heading, the `label`.",
+    "The modes are native buttons in a `role=\"radiogroup\"` named \"Mode\", each a `role=\"radio\"` with `aria-checked` and an `aria-describedby` that names the zones it arms, such as \"Arms Entrance, Kitchen, Garage and Terrace door.\" Focus is roving: the group is one tab stop. The modes are disabled during an alarm.",
+    "The status (`Arming away`), the readout (countdown, armed zones or time since the alarm, with its captions) and the zone list are text. The zone list is a list named \"Zones\" with each zone's state: Closed, Open, Bypassed, Not armed, Armed or Alarm.",
+    "A visually hidden `role=\"status\"` region announces changes: \"Arming away. Exit delay 30 s.\", \"Countdown held. Kitchen window is open.\", \"Countdown resumed.\", \"Armed away.\" and \"Disarmed.\"",
+    "An alarm shows the chip `Alarm · Garage` as a `role=\"alert\"`, next to the Disarm button.",
+    "The Bypass button is named after the zone, such as \"Bypass Kitchen window\". Bypass moves focus to Cancel; Cancel and Disarm move focus to the mode group, since the buttons go away.",
+    "The plan, its zone labels, the entry tick and both canvases are `aria-hidden`; everything they show is also in the panel.",
+    "Focus rings are a 2px `--lumesec` outline on keyboard focus only."
+  ],
+  "motion": "With reduced motion the perimeter is a static partial line during the exit delay, lit up to the share of the countdown that has passed and updated ten times a second, without the head, sparks, glow or twinkle; the dots past an open zone are steady amber instead of blinking. Armed, the ring appears complete without the closing pulse, the burst, the plan flash and the travelling glint. An alarm shows a steady red ring and a steady zone fill instead of pulses. The status and the digits swap instead of rolling.",
+  "notes": [
+    "The plan is 100 x 70 units at a fixed 10:7 ratio, about 240 px tall at 375 px. Zones are hairline polygons in `--border` with their labels at the centroid on a small card-coloured backdrop, each with a status dot. The perimeter is a canvas over the plan: one 1.75 px dot every 4 px along the outline, `--muted-foreground` at 25 % while disarmed. A short tick marks the entry.",
+    "Each dot belongs to the zones within 2 units of it. A zone's span is the shortest stretch of the outline, counted clockwise from the entry, that covers its dots; it may wrap past the entry, like the sample entrance. A zone that does not touch the outline gets the nearest point.",
+    "While disarmed, the stretch of an open zone is tinted amber and its label and list entry say Open. The readout shows the exit delay (`0:30`) and which zone is open. A zone that is open while armed (one the mode does not arm, or one opened later) keeps the amber tint.",
+    "Arming: the front starts at the entry and runs clockwise, covering the outline in `exitDelay` seconds. Dots behind it turn `--lumesec` at 85 % with a slight twinkle, switching on in jittered order within 3 units of the front; the freshly lit stretch glows toward `--lumesec-glint` (`--lumesec-shine` on light themes). The head is three bright dots with a small glow, and sparks fly backwards from it past the plan's edge. The drawn front follows the countdown on a spring, so it eases off the door and settles where it stops. A zone fills with `--lumesec` at 6 % once the front has passed its span; a zone whose span wraps past the entry fills when the ring closes.",
+    "An open zone that the mode arms stops the front at the start of its span and holds the countdown: the digits turn amber, the readout says `Held` and `Kitchen window is open`, the next 12 dots blink amber at 2 Hz and the head sputters amber sparks. Bypass dashes the zone's outline in `--muted-foreground`; the front then runs on, leaving the dots that belong only to bypassed zones dark as a gap. Closing the zone also resumes the countdown. Cancel returns to disarmed. A zone that opens after the front has passed it holds the front where it is. Open zones that the mode does not arm never hold it.",
+    "When the front reaches the entry again, the system is armed and `onArmed` fires: a bright band runs once round in 600 ms, leaving the ring at 35 %, sparks burst from the entry past the card's edge and the plan's border flashes `--lumesec`. Armed, one glint with a short tail travels round every 6 s, drawn at 30 fps; the readout shows the number of armed zones and how many are bypassed.",
+    "Modes: Away, Home and Night each arm the zones whose `modes` list them; the others read `Not armed`. The line under the modes summarises them (`Away arms 6 zones, Home 4, Night 5.`) and names the zones of the mode under the pointer or focus, whose excluded zones also dim on the plan. Pressing another mode while armed starts a new exit delay for it.",
+    "Alarm: with `alarmZone` set while armed, the zone fills with `--destructive`, pulsing between 25 % and 60 % at 1 Hz; the perimeter turns `--destructive` with three pulses circling once a second; the plan flashes red once; the status reads `Alarm` and the readout counts the time since the alarm. Disarm returns to disarmed from any state and clears the bypasses.",
+    "From 540 px of card width the plan takes 56 % beside the panel; below that they stack, plan first. The card is at most 660 px wide. The animation runs only while the plan is on screen and stops when disarmed and settled. Colours follow the theme and are re-read when it changes.",
+    "The sample house is exported as `DEFAULT_ALARM_ZONES`, `DEFAULT_ALARM_OUTLINE` and `DEFAULT_ALARM_ENTRY`, for example to change one zone's `open` state as the demo does."
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass your zones as `zones`, with their outlines, the modes that arm them and their `open` state from the door and window contacts, and pass `outline` and `entry` for the house. The sample house is used only while `zones` is undefined; custom zones without an `outline` get their bounding box as the outline, and an empty array shows an empty plan. Nothing else is invented."
+  },
+  "tokens": [
+    "--lumesec",
+    "--lumesec-foreground",
+    "--lumesec-glint",
+    "--lumesec-shine",
+    "--lumesec-warning",
+    "--destructive",
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--card",
+    "--card-foreground",
+    "--border"
+  ],
+  "usage": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { HomeAlarm, type AlarmMode, type AlarmZone } from \"@/components/lumesec/home-alarm\";\n\nconst OUTLINE = [\n  { x: 10, y: 10 },\n  { x: 90, y: 10 },\n  { x: 90, y: 60 },\n  { x: 10, y: 60 },\n];\n\nexport function Example({ frontDoorOpen, triggered }: { frontDoorOpen: boolean; triggered: string | null }) {\n  const [mode, setMode] = React.useState<AlarmMode>(\"disarmed\");\n  const zones: AlarmZone[] = [\n    {\n      id: \"hall\",\n      label: \"Hall\",\n      contact: \"Front door\",\n      open: frontDoorOpen,\n      polygon: [\n        { x: 10, y: 10 },\n        { x: 50, y: 10 },\n        { x: 50, y: 60 },\n        { x: 10, y: 60 },\n      ],\n    },\n    {\n      id: \"lounge\",\n      label: \"Lounge\",\n      modes: [\"away\"],\n      polygon: [\n        { x: 50, y: 10 },\n        { x: 90, y: 10 },\n        { x: 90, y: 60 },\n        { x: 50, y: 60 },\n      ],\n    },\n  ];\n  return (\n    <HomeAlarm\n      zones={zones}\n      outline={OUTLINE}\n      entry={{ x: 30, y: 60 }}\n      mode={mode}\n      onModeChange={setMode}\n      exitDelay={45}\n      alarmZone={triggered}\n    />\n  );\n}\n",
+  "playground": {
+    "props": { "exitDelay": 8 },
+    "controls": [
+      { "name": "defaultMode", "kind": "enum", "options": ["disarmed", "away", "home", "night"], "default": "disarmed" },
+      { "name": "exitDelay", "kind": "number", "options": null, "default": "30" },
+      { "name": "alarmZone", "kind": "string", "options": null, "default": "" },
+      { "name": "label", "kind": "string", "options": null, "default": "Home alarm" },
+      { "name": "locale", "kind": "string", "options": null, "default": "en-US" }
+    ]
+  }
+}

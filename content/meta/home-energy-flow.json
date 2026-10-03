@@ -1,0 +1,68 @@
+{
+  "kind": "react",
+  "summary": "Live power between solar, battery, grid and home. Particles stream along every path, and a reversal slows, stops and turns them around.",
+  "props": [
+    { "name": "solar", "type": "number", "default": "-", "description": "PV production in watts. Negative and non-finite values count as 0. While `solar`, `grid`, `battery` and `home` are all undefined the card shows a demo (4,200 W solar, -1,400 W grid, -1,600 W battery, 1,200 W home, 64 % charge)." },
+    { "name": "grid", "type": "number", "default": "-", "description": "Grid power in watts: positive is import, negative is export. Non-finite values count as 0." },
+    { "name": "battery", "type": "number", "default": "-", "description": "Battery power in watts: positive is discharge, negative is charge. Non-finite values count as 0." },
+    { "name": "home", "type": "number", "default": "-", "description": "Home consumption in watts. Negative and non-finite values count as 0." },
+    { "name": "batterySoc", "type": "number", "default": "-", "description": "Battery charge in percent, clamped to 0-100. It draws the ring on the battery's circle and the percentage beside it. Undefined hides both, except in the demo." },
+    { "name": "showBattery", "type": "boolean", "default": "true", "description": "Shows the battery node and its path. Turn it off for homes without storage; `battery` is then ignored." },
+    { "name": "labels", "type": "Partial<Record<EnergyNode, string>>", "default": "-", "description": "Overrides the node names `solar`, `grid`, `battery` and `home` (default Solar, Grid, Battery, Home). They are also the nodes' accessible names." },
+    { "name": "label", "type": "string", "default": "\"Energy now\"", "description": "Heading of the card and the group's accessible name." },
+    { "name": "locale", "type": "string", "default": "\"en-US\"", "description": "Locale for numbers." }
+  ],
+  "extends": "div",
+  "ref": { "type": "HTMLDivElement", "methods": [] },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [
+    "The root is a `role=\"group\"` named by the heading. Nothing in it is focusable; it is a readout.",
+    "Each node is a `role=\"group\"` named by its label, with its state in text after it, for example \"Grid, Exporting 1.4 kW\" or \"Battery, Charging 1.6 kW, 64 % charged\". The visible circle and name are `aria-hidden`, so nothing is read twice.",
+    "The junction is a `role=\"group\"` named \"On site\" that reads, for example, \"100 % of demand covered on site\".",
+    "The header chip states the grid's direction (\"Grid: Exporting\").",
+    "A visually hidden polite live region announces when the grid or the battery changes direction, for example \"Grid: importing 700 W.\" It does not repeat every reading.",
+    "The canvas with the paths, particles, supply ring and sparks is `aria-hidden`."
+  ],
+  "motion": "With reduced motion there are no particles, sparks, ripples or roll animations. Each path that carries power shows static dotted chevrons every 16 px pointing the way it flows; a reversal flips them, values swap in place, the supply ring appears at once, and the animation loop stops after drawing.",
+  "notes": [
+    "Each path runs from a node's circle to the junction. Paths carrying 10 W or more stream particles: 2.5 px squares with a short tail that grows with speed, plus a soft glow on dark themes. Speed and spacing come from `powerFlow`: speed grows with the log of the power and spacing shrinks with its square root (16 + 30 log10(1 + W/10) px/s, spacing 7 to 64 px).",
+    "Each path's speed is two springs: the node end follows the target speed (stiffness 24, critically damped, about 600 ms) and the junction end follows the node end, with speeds in between interpolated along the path. A slowing stream therefore bunches up toward the node, and on a reversal the particles stop, gather and are swept the other way while new ones enter from the new upstream end. No particles enter while the upstream end still runs the old way.",
+    "When the grid or the battery turns around, 22 sparks in the node's colour fly out of the node away from the junction, past the edge of the card, and the node rings and pops once.",
+    "Particles take the colour of their source: solar `--lumesec-warning`, grid `--lumesec-info`, battery `--lumesec-success`. Paths that leave the junction (home, grid export, battery charge) pick each new particle's source at random in proportion to what feeds that node, so the home's stream mixes colours. Hairlines sit near `--border` and move 35 % toward their source's colour while active.",
+    "The junction shows the share of the home's demand covered on site, `1 - import / home` in whole percent (100 only when nothing is imported; `–` below 10 W of demand), with `on site` under it. A ring of dots around it splits the demand clockwise from the top into solar, battery and grid with dithered seams; the seams move on springs and the ring grows in clockwise the first time the card is seen.",
+    "The battery's circle border is the track of its charge ring, drawn in `--lumesec-success`, `--lumesec-warning` below 20 % and `--destructive` below 10 %. Its name is followed by the charge and `Charging`, `Discharging` or `Idle`. Active nodes take their colour on the border and icon; nodes under 10 W stay muted.",
+    "Powers drawn on the canvas ease toward new props with a 400 ms half-life. The readouts follow the props at most once a second, in whole W below 1 kW and in kW with one decimal from there (back to W below 950 W), and roll up when a value grows and down when it shrinks. Inputs that do not balance are drawn as given.",
+    "Below 480 px of stage width the circles shrink from 64 to 52 px and the junction from 72 to 60 px. The stage keeps a 16:10 ratio and is at least 300 px tall.",
+    "The animation runs only while the card is on screen and while any path carries power, a reversal is settling, or sparks are in flight; with every path idle it stops. Colours follow the theme and are re-read when it changes."
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass the live powers as `solar`, `grid`, `battery` and `home`, and the charge as `batterySoc`. The demo values are used only while all four powers are undefined; once any of them is set, the others count as 0 and the charge ring shows only when `batterySoc` is set, so nothing invented is mixed in."
+  },
+  "tokens": [
+    "--lumesec",
+    "--lumesec-warning",
+    "--lumesec-info",
+    "--lumesec-success",
+    "--destructive",
+    "--foreground",
+    "--muted-foreground",
+    "--card",
+    "--card-foreground",
+    "--border"
+  ],
+  "usage": "import { HomeEnergyFlow } from \"@/components/lumesec/home-energy-flow\";\n\nexport function Example({ pv, meter, storage, load, soc }: { pv: number; meter: number; storage: number; load: number; soc: number }) {\n  return <HomeEnergyFlow solar={pv} grid={meter} battery={storage} home={load} batterySoc={soc} />;\n}\n",
+  "playground": {
+    "props": { "solar": 4200, "grid": -1400, "battery": -1600, "home": 1200, "batterySoc": 64 },
+    "controls": [
+      { "name": "solar", "kind": "number", "options": null, "default": "4200" },
+      { "name": "grid", "kind": "number", "options": null, "default": "-1400" },
+      { "name": "battery", "kind": "number", "options": null, "default": "-1600" },
+      { "name": "home", "kind": "number", "options": null, "default": "1200" },
+      { "name": "batterySoc", "kind": "number", "options": null, "default": "64" },
+      { "name": "showBattery", "kind": "boolean", "options": null, "default": "true" },
+      { "name": "label", "kind": "string", "options": null, "default": "Energy now" }
+    ]
+  }
+}

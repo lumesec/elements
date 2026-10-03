@@ -1,0 +1,34 @@
+---
+title: "Latent decode"
+description: "What a latent diffusion model holds before decoding: a small four-channel grid with one cell per 8x8 pixels."
+tag: img-latent
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="img-latent" />
+
+## Installation
+
+<Install tag="img-latent" />
+
+## Usage
+
+<Usage tag="img-latent" />
+
+## Behaviour
+
+What a latent diffusion model holds before decoding: a small four-channel grid with one cell per 8x8 pixels. The four channels denoise side by side, the washed-out preview combines them, and then a decode front turns each cell into its real pixels.
+
+Hover the preview while it denoises to look through a decoded loupe. Preview colours come from the published linear approximation used for quick step previews.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="img-latent" />

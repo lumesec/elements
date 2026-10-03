@@ -1,0 +1,34 @@
+---
+title: "Prompt card"
+description: "A generation card with a prompt, seed, steps and guidance."
+tag: img-prompt
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="img-prompt" />
+
+## Installation
+
+<Install tag="img-prompt" />
+
+## Usage
+
+<Usage tag="img-prompt" />
+
+## Behaviour
+
+A generation card with a prompt, seed, steps and guidance. Pressing Generate turns the button into its own progress bar: a dot trail grows inside it step by step while the label rolls through the steps and the time left.
+
+The preview sharpens from a blurred prediction to the final image, the way a diffusion model's predicted output does. Connect `onGenerate` to your backend with a promise or an async iterable of progress; without it the card simulates a run.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="img-prompt" />

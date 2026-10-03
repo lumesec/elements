@@ -1,0 +1,66 @@
+{
+  "kind": "react",
+  "summary": "A pendant lamp over a table. Switching on warms the filament and grows a dithered cone of light down to the table.",
+  "props": [
+    { "name": "checked", "type": "boolean", "default": "-", "description": "Controlled on/off state. Use with `onCheckedChange`." },
+    { "name": "defaultChecked", "type": "boolean", "default": "true", "description": "Initial state when uncontrolled." },
+    { "name": "brightness", "type": "number", "default": "-", "description": "Controlled brightness, 1 to 100, rounded to whole percent. Use with `onBrightnessChange`." },
+    { "name": "defaultBrightness", "type": "number", "default": "70", "description": "Initial brightness when uncontrolled." },
+    { "name": "kelvin", "type": "number", "default": "2700", "description": "Colour temperature of the light, 1800 to 6500 K. Values outside the range are clamped." },
+    { "name": "shade", "type": "\"dome\" | \"cone\" | \"globe\"", "default": "\"dome\"", "description": "Shape of the shade. A dome or cone casts a beam; a clear globe lights the whole scene and the ceiling above it." },
+    { "name": "beamAngle", "type": "number", "default": "70", "description": "Opening angle of the beam in degrees, 30 to 120. Ignored for a globe." },
+    { "name": "label", "type": "string", "default": "\"Dining table\"", "description": "Name next to the switch and its accessible name. The slider is named \"<label> brightness\"." },
+    { "name": "showControls", "type": "boolean", "default": "true", "description": "Shows the switch and brightness rows under the scene. Without them the scene itself becomes the switch." },
+    { "name": "disabled", "type": "boolean", "default": "false", "description": "Dims the controls and ignores input from the switch, the slider and the scene." },
+    { "name": "onCheckedChange", "type": "(checked: boolean) => void", "default": "-", "description": "Called when the lamp is switched: by the switch, by a click on the scene, or with `true` when the brightness is changed while the lamp is off." },
+    { "name": "onBrightnessChange", "type": "(brightness: number) => void", "default": "-", "description": "Called when the brightness slider is released or moved with the keyboard." }
+  ],
+  "extends": "div",
+  "ref": { "type": "HTMLDivElement", "methods": [] },
+  "subcomponents": [],
+  "keyboard": [
+    { "keys": "Space / Enter", "action": "On the switch: switches the lamp on or off. With `showControls={false}` the scene is the switch and takes the same keys." },
+    { "keys": "ArrowRight / ArrowUp", "action": "On the slider: raises the brightness by 1." },
+    { "keys": "ArrowLeft / ArrowDown", "action": "On the slider: lowers the brightness by 1." },
+    { "keys": "PageUp / PageDown", "action": "On the slider: raises or lowers the brightness by 10." },
+    { "keys": "Home / End", "action": "On the slider: sets the brightness to 1 or 100." },
+    { "keys": "Escape", "action": "While dragging the slider: cancels the drag and returns to the committed brightness." }
+  ],
+  "accessibility": [
+    "The switch is a native button with `role=\"switch\"` and `aria-checked`. Its accessible name is the visible label, through `aria-labelledby`.",
+    "The brightness slider is a `role=\"slider\"` with `aria-valuemin` 1, `aria-valuemax` 100, `aria-valuenow` and an `aria-valuetext` such as \"70 %\". It is named \"<label> brightness\". While dragging, its value follows the pointer.",
+    "The scene is `aria-hidden` and can be clicked to switch the lamp; the switch is the accessible control. With `showControls={false}` the scene becomes a focusable `role=\"switch\"` with `aria-checked`, `aria-label` set to `label`, and an inset focus ring.",
+    "The percent readout next to the slider repeats its value and is `aria-hidden`. The colour temperature line is plain text. The canvas is `aria-hidden`.",
+    "Focus rings are 2px `--lumesec` outlines on keyboard focus only. Only the slider has `touch-action: none`."
+  ],
+  "motion": "With reduced motion the light switches instantly: no filament warm-up, no growing or retracting cone, no flare on the table, no afterglow and no dust. Brightness, colour temperature and shade changes apply at once, and the digits swap without rolling. The pool is drawn at its final brightness.",
+  "notes": [
+    "The root is a card, 380px at most and the full width below that. The scene is 240px tall at every width and the lamp stays centred; the controls sit below a hairline. The colour temperature line wraps under the label when the card is narrow.",
+    "The scene is one canvas of 1.75px dots on a 4px lattice. Unlit dots form a faint veil in the foreground colour, so the room reads as a dim screen. A dot is lit where its 4 x 4 ordered-dither threshold is below 1.5 times the light that reaches it, with alpha 1.7 times that light.",
+    "The light reaching each dot is computed once per size, shade and beam angle: an inverse-square falloff from the bulb (full within 40 px), times the cosine of the angle from straight down, times the beam, which is full inside half the beam angle and fades over the 10 degrees at its edge. The beam is measured from a point up to 30 px above the bulb, so it leaves the whole mouth of the shade. The rows just above the tabletop catch three times the light, the floor twice. Below the table, dots whose ray from the bulb passes through the tabletop are in its shadow at 12 %.",
+    "A globe lights every direction, most strongly downward, washes the ceiling above it, and its glass fills with the filament colour.",
+    "Brightness is mapped to perceived lightness (L*), so low settings stay visible. Each frame scales the stored light by brightness and warmth only.",
+    "Switching on walks the filament from 1000 K to `kelvin` in mireds over 420 ms (ease-out), while its warmth rises as the power 1.5 of that progress. The cone grows over 520 ms: each dot appears when the eased growth passes its distance from the bulb (82 %) plus its jitter (18 %), so the front travels down from the shade unevenly and flashes as it goes. When it reaches the table, the pool flares and settles within a second.",
+    "Switching off pulls the cone back into the shade in 220 ms. The bulb alone keeps an afterglow that cools toward 1000 K and fades with a 350 ms time constant, gone after 1.2 s. Switching again partway through continues from where the light is.",
+    "While the lamp is on, 26 dust motes drift through the beam: Brownian at about 6 px/s with a 2 px/s rise, at 30 frames per second over a cached image of the light. Motes that leave the beam or reach the table respawn inside it.",
+    "Brightness follows the slider while it is dragged and eases with a 90 ms half-life; colour temperature eases in mireds with a 160 ms half-life. A new shade or beam angle cross-fades over 200 ms.",
+    "Moving the brightness while the lamp is off switches it on. A click anywhere on the scene switches the lamp.",
+    "Light colours on light themes are deepened and saturated so warm and cool whites stay visible on a white card; on dark themes the light is added to the scene, with a halo around the bulb.",
+    "The animation runs only while the lamp is on screen. It keeps running for the dust while the lamp is on, and stops once the lamp is off and settled. Colours follow the theme and are re-read when it changes."
+  ],
+  "tokens": ["--foreground", "--card", "--card-foreground", "--border", "--muted", "--muted-foreground", "--lumesec", "--lumesec-foreground"],
+  "usage": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { HomeLamp } from \"@/components/lumesec/home-lamp\";\n\nexport function Example() {\n  const [on, setOn] = React.useState(true);\n  const [brightness, setBrightness] = React.useState(70);\n  return (\n    <HomeLamp\n      label=\"Dining table\"\n      checked={on}\n      onCheckedChange={setOn}\n      brightness={brightness}\n      onBrightnessChange={setBrightness}\n      kelvin={2700}\n      shade=\"dome\"\n    />\n  );\n}\n",
+  "playground": {
+    "props": { "label": "Dining table" },
+    "controls": [
+      { "name": "defaultChecked", "kind": "boolean", "options": null, "default": "true" },
+      { "name": "defaultBrightness", "kind": "number", "options": null, "default": "70" },
+      { "name": "kelvin", "kind": "number", "options": null, "default": "2700" },
+      { "name": "shade", "kind": "enum", "options": ["dome", "cone", "globe"], "default": "dome" },
+      { "name": "beamAngle", "kind": "number", "options": null, "default": "70" },
+      { "name": "label", "kind": "string", "options": null, "default": "Dining table" },
+      { "name": "showControls", "kind": "boolean", "options": null, "default": "true" },
+      { "name": "disabled", "kind": "boolean", "options": null, "default": "false" }
+    ]
+  }
+}

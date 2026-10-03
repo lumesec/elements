@@ -115,6 +115,86 @@
       ]
     },
     {
+      "name": "lumesec-geo",
+      "type": "registry:lib",
+      "title": "Geo helpers",
+      "description": "Map and globe projections, great-circle lines, rotation and dot lattices for the Location components.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-countries.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-world.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/lumesec/geo.ts",
+          "type": "registry:lib",
+          "target": "@lib/lumesec/geo.ts"
+        }
+      ],
+      "categories": [
+        "core"
+      ]
+    },
+    {
+      "name": "lumesec-geo-countries",
+      "type": "registry:lib",
+      "title": "Country data",
+      "description": "ISO codes, names, regions, label points and simplified outlines of 175 countries (Natural Earth).",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-geo-world.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/lumesec/geo-countries.ts",
+          "type": "registry:lib",
+          "target": "@lib/lumesec/geo-countries.ts"
+        }
+      ],
+      "categories": [
+        "core"
+      ]
+    },
+    {
+      "name": "lumesec-geo-data",
+      "type": "registry:lib",
+      "title": "Geo data and text",
+      "description": "Time zones, coordinate, distance and IP parsing and formatting, demo cities and regions, and seeded randomness for the Location components.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-world.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/lumesec/geo-data.ts",
+          "type": "registry:lib",
+          "target": "@lib/lumesec/geo-data.ts"
+        }
+      ],
+      "categories": [
+        "core"
+      ]
+    },
+    {
+      "name": "lumesec-geo-world",
+      "type": "registry:lib",
+      "title": "World data",
+      "description": "An embedded land mask at 0.5° and simplified coastlines (Natural Earth, public domain).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/lumesec/geo-world.ts",
+          "type": "registry:lib",
+          "target": "@lib/lumesec/geo-world.ts"
+        }
+      ],
+      "categories": [
+        "core"
+      ]
+    },
+    {
       "name": "lumesec-math",
       "type": "registry:lib",
       "title": "Math helpers",
@@ -5581,6 +5661,1163 @@
       }
     },
     {
+      "name": "geo-globe",
+      "type": "registry:component",
+      "title": "Connection globe",
+      "description": "A dotted globe with connections as dotted arcs. Each landing lights the land around the destination in an uneven ring and throws sparks past the edge.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-sparks.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-globe.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-globe.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "globes"
+      ],
+      "docs": "Connection globe docs: https://elements.lumesec.ai/components/location/globe",
+      "meta": {
+        "tag": "geo-globe",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoGlobe",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-horizon",
+      "type": "registry:component",
+      "title": "Horizon globe",
+      "description": "The top of a large dotted globe rising from the bottom edge, for page heroes, with arcs that climb into the sky between places.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-horizon.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-horizon.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "globes"
+      ],
+      "docs": "Horizon globe docs: https://elements.lumesec.ai/components/location/horizon",
+      "meta": {
+        "tag": "geo-horizon",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoHorizon",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-daynight",
+      "type": "registry:component",
+      "title": "Day and night",
+      "description": "A dotted globe split by the terminator, with a dithered twilight band and city lights that switch on as night reaches them.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-daynight.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-daynight.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "globes"
+      ],
+      "docs": "Day and night docs: https://elements.lumesec.ai/components/location/daynight",
+      "meta": {
+        "tag": "geo-daynight",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoDaynight",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-spikes",
+      "type": "registry:component",
+      "title": "Event spikes",
+      "description": "Counts per location as dot spikes on a globe; new data grows them in a wave from the biggest increase, led by a ring of light.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-sparks.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-spikes.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-spikes.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "globes"
+      ],
+      "docs": "Event spikes docs: https://elements.lumesec.ai/components/location/spikes",
+      "meta": {
+        "tag": "geo-spikes",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoSpikes",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-unfold",
+      "type": "registry:component",
+      "title": "Globe to map",
+      "description": "One set of land dots that is either a globe or a flat map: switching peels the globe open at the back and lays it flat, routes and packets included.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-sparks.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-unfold.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-unfold.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "globes"
+      ],
+      "docs": "Globe to map docs: https://elements.lumesec.ai/components/location/unfold",
+      "meta": {
+        "tag": "geo-unfold",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoUnfold",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-badge",
+      "type": "registry:component",
+      "title": "Region badge",
+      "description": "A pill with a tiny dotted globe, a region name and its latency. On a region change the globe turns to it and a ring pings across its dots.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-badge.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-badge.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "globes"
+      ],
+      "docs": "Region badge docs: https://elements.lumesec.ai/components/location/badge",
+      "meta": {
+        "tag": "geo-badge",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoBadge",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-marker-map",
+      "type": "registry:component",
+      "title": "Marker map",
+      "description": "A flat map of land dots with markers. Values light halos of dots sized by area, which spring to new values; labels place themselves.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-sparks.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-marker-map.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-marker-map.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "maps-traffic"
+      ],
+      "docs": "Marker map docs: https://elements.lumesec.ai/components/location/marker-map",
+      "meta": {
+        "tag": "geo-marker-map",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoMarkerMap",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-visitors",
+      "type": "registry:component",
+      "title": "Live visitors",
+      "description": "A live map of visits with a feed and an online-now count: each visit drops onto the map with a ring of light, and leaves an afterglow.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-countries.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-sparks.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-visitors.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-visitors.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "maps-traffic"
+      ],
+      "docs": "Live visitors docs: https://elements.lumesec.ai/components/location/visitors",
+      "meta": {
+        "tag": "geo-visitors",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoVisitors",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-flows",
+      "type": "registry:component",
+      "title": "Region traffic",
+      "description": "Traffic between regions as dotted curves whose rows and particle rate follow throughput; selecting a region isolates its flows and rolls its totals.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-flows.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-flows.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "maps-traffic"
+      ],
+      "docs": "Region traffic docs: https://elements.lumesec.ai/components/location/flows",
+      "meta": {
+        "tag": "geo-flows",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoFlows",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-choropleth",
+      "type": "registry:component",
+      "title": "Country values",
+      "description": "Values per country as dot density: land dots switch on in an ordered-dither pattern, and a change rebuilds each country's print dot by dot.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-countries.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-choropleth.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-choropleth.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "maps-traffic"
+      ],
+      "docs": "Country values docs: https://elements.lumesec.ai/components/location/choropleth",
+      "meta": {
+        "tag": "geo-choropleth",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoChoropleth",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-cluster",
+      "type": "registry:component",
+      "title": "Clustered map",
+      "description": "A zoomable dot map for many points: nearby points merge into counted clusters that split apart as you zoom in and pull back together as you zoom out.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-sparks.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-cluster.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-cluster.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "maps-traffic"
+      ],
+      "docs": "Clustered map docs: https://elements.lumesec.ai/components/location/cluster",
+      "meta": {
+        "tag": "geo-cluster",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoCluster",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-mini-map",
+      "type": "registry:component",
+      "title": "Location cell",
+      "description": "A world thumbnail with one point for table cells. Hover or focus it and a popover grows out of the point while the map inside zooms in on it.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-countries.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-mini-map.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-mini-map.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "maps-traffic"
+      ],
+      "docs": "Location cell docs: https://elements.lumesec.ai/components/location/mini-map",
+      "meta": {
+        "tag": "geo-mini-map",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoMiniMap",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-catchment",
+      "type": "registry:component",
+      "title": "Anycast catchment",
+      "description": "Which point of presence serves which part of the world, as a dot map. Turn a site off and its neighbours flood the hole from their own side.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-sparks.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-catchment.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-catchment.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "network-latency"
+      ],
+      "docs": "Anycast catchment docs: https://elements.lumesec.ai/components/location/catchment",
+      "meta": {
+        "tag": "geo-catchment",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoCatchment",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-mesh",
+      "type": "registry:component",
+      "title": "Mesh connections",
+      "description": "The devices of a private network and how this device reaches each one, directly or through a relay server; an upgrade lets go of the relay with a wobble.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-sparks.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-mesh.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-mesh.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "network-latency"
+      ],
+      "docs": "Mesh connections docs: https://elements.lumesec.ai/components/location/mesh",
+      "meta": {
+        "tag": "geo-mesh",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoMesh",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-traceroute",
+      "type": "registry:component",
+      "title": "Traceroute",
+      "description": "A traceroute as a hop table and a dotted map; the packet waits at each hop for its share of the round-trip time, so slow hops are slow to watch.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-sparks.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-traceroute.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-traceroute.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "network-latency"
+      ],
+      "docs": "Traceroute docs: https://elements.lumesec.ai/components/location/traceroute",
+      "meta": {
+        "tag": "geo-traceroute",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoTraceroute",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-latency-matrix",
+      "type": "registry:component",
+      "title": "Latency matrix",
+      "description": "Round-trip times between regions as dot blocks that fill with latency; a map beside the grid slides the measured route from pair to pair.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-latency-matrix.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-latency-matrix.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "network-latency"
+      ],
+      "docs": "Latency matrix docs: https://elements.lumesec.ai/components/location/latency-matrix",
+      "meta": {
+        "tag": "geo-latency-matrix",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoLatencyMatrix",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-probes",
+      "type": "registry:component",
+      "title": "Global checks",
+      "description": "Uptime checks from many locations against one target: the arcs race to the target, so the order they land in is the latency ranking.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-sparks.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-probes.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-probes.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "network-latency"
+      ],
+      "docs": "Global checks docs: https://elements.lumesec.ai/components/location/probes",
+      "meta": {
+        "tag": "geo-probes",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoProbes",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-azimuthal",
+      "type": "registry:component",
+      "title": "Distance from here",
+      "description": "A round map with one place at the centre and every other place at its true distance and direction. Re-centring grows the map outward.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-sparks.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-azimuthal.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-azimuthal.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "network-latency"
+      ],
+      "docs": "Distance from here docs: https://elements.lumesec.ai/components/location/azimuthal",
+      "meta": {
+        "tag": "geo-azimuthal",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoAzimuthal",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-access",
+      "type": "registry:component",
+      "title": "Sign-in travel",
+      "description": "An account's sign-ins joined by legs on a map, with the time and distance between them. A move faster than travel allows tears apart.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-countries.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-sparks.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-access.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-access.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "access-security"
+      ],
+      "docs": "Sign-in travel docs: https://elements.lumesec.ai/components/location/access",
+      "meta": {
+        "tag": "geo-access",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoAccess",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-threats",
+      "type": "registry:component",
+      "title": "Attack origins",
+      "description": "Inbound requests converge on a protected site at the centre of a dotted globe. Blocked ones dent its shield ring and burst off it.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-sparks.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-threats.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-threats.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "access-security"
+      ],
+      "docs": "Attack origins docs: https://elements.lumesec.ai/components/location/threats",
+      "meta": {
+        "tag": "geo-threats",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoThreats",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-geofence",
+      "type": "registry:component",
+      "title": "Geofence",
+      "description": "Geofence zones as true geodesic circles on a dot map. A device that leaves every zone plucks the fence it crossed, and a wave runs around it.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-sparks.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-geofence.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-geofence.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "access-security"
+      ],
+      "docs": "Geofence docs: https://elements.lumesec.ai/components/location/geofence",
+      "meta": {
+        "tag": "geo-geofence",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoGeofence",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-sessions",
+      "type": "registry:component",
+      "title": "Active sessions",
+      "description": "The places an account is signed in, as a list with a dot map. Signing out other sessions sends a wave from this device that removes them nearest first.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-sparks.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-sessions.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-sessions.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "access-security"
+      ],
+      "docs": "Active sessions docs: https://elements.lumesec.ai/components/location/sessions",
+      "meta": {
+        "tag": "geo-sessions",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoSessions",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-residency",
+      "type": "registry:component",
+      "title": "Data residency",
+      "description": "Where data is stored and processed, measured against a jurisdiction. Transfers that cross the zone's border flare there and turn into warning lines.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-sparks.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-residency.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-residency.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "access-security"
+      ],
+      "docs": "Data residency docs: https://elements.lumesec.ai/components/location/residency",
+      "meta": {
+        "tag": "geo-residency",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoResidency",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-ip",
+      "type": "registry:component",
+      "title": "IP lookup",
+      "description": "A field that looks up where an IP address is located and shows the result on a small map.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-countries.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-sparks.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-ip.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-ip.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "access-security"
+      ],
+      "docs": "IP lookup docs: https://elements.lumesec.ai/components/location/ip",
+      "meta": {
+        "tag": "geo-ip",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoIp",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-region-picker",
+      "type": "registry:component",
+      "title": "Region picker",
+      "description": "Pick a deployment region from a list with a dot map. The reticle travels along the great circle, magnifying the land dots it passes.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-sparks.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-region-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-region-picker.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "inputs-time"
+      ],
+      "docs": "Region picker docs: https://elements.lumesec.ai/components/location/region-picker",
+      "meta": {
+        "tag": "geo-region-picker",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoRegionPicker",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-location-picker",
+      "type": "registry:component",
+      "title": "Location picker",
+      "description": "Choose a point on a dot map by click, search or typed coordinates. The pin drops on a spring and lands with a splash that ripples the dots.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-fuzzy.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-location-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-location-picker.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "inputs-time"
+      ],
+      "docs": "Location picker docs: https://elements.lumesec.ai/components/location/location-picker",
+      "meta": {
+        "tag": "geo-location-picker",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoLocationPicker",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-area",
+      "type": "registry:component",
+      "title": "Area select",
+      "description": "Select an area by drawing a latitude and longitude box on a dot map. The land inside fills behind the pointer and the edges snap to whole degrees.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-countries.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-area.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-area.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "inputs-time"
+      ],
+      "docs": "Area select docs: https://elements.lumesec.ai/components/location/area",
+      "meta": {
+        "tag": "geo-area",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoArea",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-coordinate",
+      "type": "registry:component",
+      "title": "Coordinate field",
+      "description": "A text field for coordinates in decimal or DMS notation, with a small world map whose parallel and meridian follow what it reads.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-sparks.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-coordinate.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-coordinate.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "inputs-time"
+      ],
+      "docs": "Coordinate field docs: https://elements.lumesec.ai/components/location/coordinate",
+      "meta": {
+        "tag": "geo-coordinate",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoCoordinate",
+        "kind": "react"
+      }
+    },
+    {
+      "name": "geo-timezones",
+      "type": "registry:component",
+      "title": "Meeting planner",
+      "description": "A meeting planner: one row of hour blocks per city, dense for working hours, with the hours every city shares lit as an accent band.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-timezones.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-timezones.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "inputs-time"
+      ],
+      "docs": "Meeting planner docs: https://elements.lumesec.ai/components/location/timezones",
+      "meta": {
+        "tag": "geo-timezones",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoTimezones",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
+      "name": "geo-route",
+      "type": "registry:component",
+      "title": "Route playback",
+      "description": "Replays a recorded track on a dotted map: the marker turns along its heading and leaves a wake of dots that cools behind it; stops leave a ring.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/lumesec-theme.json",
+        "https://elements.lumesec.ai/r/lumesec-canvas.json",
+        "https://elements.lumesec.ai/r/lumesec-color.json",
+        "https://elements.lumesec.ai/r/lumesec-geo.json",
+        "https://elements.lumesec.ai/r/lumesec-geo-data.json",
+        "https://elements.lumesec.ai/r/lumesec-math.json",
+        "https://elements.lumesec.ai/r/lumesec-motion.json",
+        "https://elements.lumesec.ai/r/lumesec-roll-text.json",
+        "https://elements.lumesec.ai/r/lumesec-sparks.json",
+        "https://elements.lumesec.ai/r/lumesec-use-controllable-state.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/components/lumesec/geo-route.tsx",
+          "type": "registry:component",
+          "target": "@components/lumesec/geo-route.tsx"
+        }
+      ],
+      "categories": [
+        "location",
+        "inputs-time"
+      ],
+      "docs": "Route playback docs: https://elements.lumesec.ai/components/location/route",
+      "meta": {
+        "tag": "geo-route",
+        "collection": "location",
+        "tier": "free",
+        "react": "GeoRoute",
+        "kind": "react",
+        "data": "input"
+      }
+    },
+    {
       "name": "interaction",
       "type": "registry:item",
       "title": "Interaction collection",
@@ -5786,6 +7023,50 @@
         "collection"
       ],
       "docs": "Pixel HD: https://elements.lumesec.ai/components/pixel-hd"
+    },
+    {
+      "name": "location",
+      "type": "registry:item",
+      "title": "Location collection",
+      "description": "Every Location component (30). Globes, maps and connection lines for locations, visitors, sign-ins, latency and traffic between regions.",
+      "registryDependencies": [
+        "https://elements.lumesec.ai/r/geo-globe.json",
+        "https://elements.lumesec.ai/r/geo-horizon.json",
+        "https://elements.lumesec.ai/r/geo-daynight.json",
+        "https://elements.lumesec.ai/r/geo-spikes.json",
+        "https://elements.lumesec.ai/r/geo-unfold.json",
+        "https://elements.lumesec.ai/r/geo-badge.json",
+        "https://elements.lumesec.ai/r/geo-marker-map.json",
+        "https://elements.lumesec.ai/r/geo-visitors.json",
+        "https://elements.lumesec.ai/r/geo-flows.json",
+        "https://elements.lumesec.ai/r/geo-choropleth.json",
+        "https://elements.lumesec.ai/r/geo-cluster.json",
+        "https://elements.lumesec.ai/r/geo-mini-map.json",
+        "https://elements.lumesec.ai/r/geo-catchment.json",
+        "https://elements.lumesec.ai/r/geo-mesh.json",
+        "https://elements.lumesec.ai/r/geo-traceroute.json",
+        "https://elements.lumesec.ai/r/geo-latency-matrix.json",
+        "https://elements.lumesec.ai/r/geo-probes.json",
+        "https://elements.lumesec.ai/r/geo-azimuthal.json",
+        "https://elements.lumesec.ai/r/geo-access.json",
+        "https://elements.lumesec.ai/r/geo-threats.json",
+        "https://elements.lumesec.ai/r/geo-geofence.json",
+        "https://elements.lumesec.ai/r/geo-sessions.json",
+        "https://elements.lumesec.ai/r/geo-residency.json",
+        "https://elements.lumesec.ai/r/geo-ip.json",
+        "https://elements.lumesec.ai/r/geo-region-picker.json",
+        "https://elements.lumesec.ai/r/geo-location-picker.json",
+        "https://elements.lumesec.ai/r/geo-area.json",
+        "https://elements.lumesec.ai/r/geo-coordinate.json",
+        "https://elements.lumesec.ai/r/geo-timezones.json",
+        "https://elements.lumesec.ai/r/geo-route.json"
+      ],
+      "files": [],
+      "categories": [
+        "location",
+        "collection"
+      ],
+      "docs": "Location: https://elements.lumesec.ai/components/location"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "An undo bar that keeps a short stack of recent actions: Completed 2 tasks, Moved to Someday, Deleted note.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnUndoBar } from \"@/components/lumesec/tn-undo-bar\";\n\nexport function Example() {\n  return <TnUndoBar />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

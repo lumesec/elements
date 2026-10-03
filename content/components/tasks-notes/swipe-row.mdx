@@ -1,0 +1,34 @@
+---
+title: "Swipe actions"
+description: "Swipe a task right to complete it or left to schedule or delete it."
+tag: tn-swipe-row
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="tn-swipe-row" />
+
+## Installation
+
+<Install tag="tn-swipe-row" />
+
+## Usage
+
+<Usage tag="tn-swipe-row" />
+
+## Behaviour
+
+Swipe a task right to complete it or left to schedule or delete it. Dots flood in from the edge as you drag, and each side has a short and a long threshold.
+
+Crossing a threshold pops the action icon and changes its colour; past the long one the row flies away on release. A menu button gives the same actions without swiping.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="tn-swipe-row" />

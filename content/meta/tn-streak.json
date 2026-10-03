@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "The last weeks of a habit as a chain of linked dots, with freeze days shown frosted.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnStreak } from \"@/components/lumesec/tn-streak\";\n\nexport function Example() {\n  return <TnStreak />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

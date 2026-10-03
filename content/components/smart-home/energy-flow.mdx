@@ -1,0 +1,34 @@
+---
+title: "Energy flow"
+description: "Live power between solar, battery, grid and home."
+tag: home-energy-flow
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="home-energy-flow" />
+
+## Installation
+
+<Install tag="home-energy-flow" />
+
+## Usage
+
+<Usage tag="home-energy-flow" />
+
+## Behaviour
+
+Live power between solar, battery, grid and home. Particles stream along every path that carries more than 10 W. Their speed follows the power on a log scale and their number its square root, so 5 W and 5 kW are both readable.
+
+When the grid flips from import to export, the particles on its path slow down, stop and run the other way instead of jumping. The battery shows its charge as a ring, and the centre shows how much of the home's demand is covered on site.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="home-energy-flow" />

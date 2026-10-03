@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Habits by day for one week.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnHabitWeek } from \"@/components/lumesec/tn-habit-week\";\n\nexport function Example() {\n  return <TnHabitWeek />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A task list whose rows open in place into a detail card with notes, a checklist, the schedule and tags.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnInspector } from \"@/components/lumesec/tn-inspector\";\n\nexport function Example() {\n  return <TnInspector />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

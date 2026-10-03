@@ -1,14 +1,14 @@
 ---
 title: Introduction
 description: Interactive components from the LumeSec design lab, published as a shadcn registry. Install one, read the source, ship it.
-updated: "2026-10-02"
+updated: "2026-10-03"
 ---
 
-LumeSec Elements is where the LumeSec design team publishes the components it builds for its own products: controls, meters, charts and dot-matrix displays. Every component is strict TypeScript. You install it with the shadcn CLI and the source lands in your repository.
+LumeSec Elements is where the LumeSec design team publishes the components it builds for its own products: controls, meters, charts, maps and globes, and dot-matrix displays. Every component is strict TypeScript. You install it with the shadcn CLI and the source lands in your repository.
 
 <Cards>
   <Card title="Installation" href="/docs/installation">Register the registry once and add your first component.</Card>
-  <Card title="Browse components" href="/components">151 components in four collections, all running live.</Card>
+  <Card title="Browse components" href="/components">181 components in five collections, all running live.</Card>
   <Card title="Use from React" href="/docs/react">Controlled and uncontrolled state, typed callbacks, ref handles.</Card>
   <Card title="Theming" href="/docs/theming">Your shadcn theme plus one `--lumesec` accent drives every component.</Card>
 </Cards>
@@ -16,7 +16,7 @@ LumeSec Elements is where the LumeSec design team publishes the components it bu
 ## What you get
 
 - **Source, not a package.** The CLI copies the files into your project. You can read, change and delete any line.
-- **Two kinds, one standard.** Interaction and Pixel UI are native React 19 components styled with Tailwind CSS v4, written like shadcn/ui. Pixel Lab and Pixel HD are canvas-heavy custom elements that also run in plain HTML, Vue or Svelte, with a typed React wrapper. Both are strict TypeScript with no `any`.
+- **Two kinds, one standard.** Interaction, Pixel UI and Location are native React 19 components styled with Tailwind CSS v4, written like shadcn/ui. Pixel Lab and Pixel HD are canvas-heavy custom elements that also run in plain HTML, Vue or Svelte, with a typed React wrapper. Both are strict TypeScript with no `any`.
 - **No extra dependencies.** React components need React and `cn`; custom elements need their family's engine (one file). No animation library, no icon set, no UI kit.
 - **Your theme.** Colours and fonts come from your shadcn theme variables, plus one set of `--lumesec` accent tokens. Light and dark follow your theme.
 - **Accessible by default.** Keyboard support, ARIA roles and live regions, inputs that submit with native forms, and a reduced-motion mode that keeps every number.
@@ -40,6 +40,7 @@ The components share a short list of rules. They came out of design reviews and 
 | [Pixel Lab](/components/pixel-lab) | 50 | Custom element | Components that live in a pixel lattice: meters, gauges, radars, model moments |
 | [Pixel UI](/components/pixel-ui) | 30 | React | Form controls you can ship, each with one pixel detail |
 | [Pixel HD](/components/pixel-hd) | 60 | Custom element | Regular controls on a fine dot field with bloom and ordered dither |
+| [Location](/components/location) | 30 | React | Globes, maps and connection lines for visitors, sign-ins, latency and traffic between regions |
 
 ## Free, and later Pro
 

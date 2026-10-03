@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "The image starts in two colours and the palette doubles step by step to 256.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgPalette } from \"@/components/lumesec/img-palette\";\n\nexport function Example() {\n  return <ImgPalette />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

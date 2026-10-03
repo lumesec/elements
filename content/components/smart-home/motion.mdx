@@ -1,0 +1,34 @@
+---
+title: "Motion sensor"
+description: "A motion sensor's field of view from above, divided into the zones its lens sees."
+tag: home-motion
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="home-motion" />
+
+## Installation
+
+<Install tag="home-motion" />
+
+## Usage
+
+<Usage tag="home-motion" />
+
+## Behaviour
+
+A motion sensor's field of view from above, divided into the zones its lens sees. A zone lights up when it detects movement and the signal runs back to the sensor. Once nothing moves, the room counts down to clear.
+
+In presence mode the sensor works like a radar: people show as dots with their distance and a short trail, and someone sitting still shows a small breathing pulse instead of disappearing.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="home-motion" />

@@ -1,0 +1,34 @@
+---
+title: "Wireless button"
+description: "A battery-powered scene button and what it does."
+tag: home-button
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="home-button" />
+
+## Installation
+
+<Install tag="home-button" />
+
+## Usage
+
+<Usage tag="home-button" />
+
+## Behaviour
+
+A battery-powered scene button and what it does. Each press is drawn on a timeline as it happens: a dot for a short press, a dash for a long one. When the presses stop, the sequence is decoded and its action runs.
+
+Single, double, triple and long presses can each have an action. The decoded gesture rolls into place and its row in the list flashes.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="home-button" />

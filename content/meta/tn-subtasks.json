@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A parent task with its subtasks and a segmented progress ring.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnSubtasks } from \"@/components/lumesec/tn-subtasks\";\n\nexport function Example() {\n  return <TnSubtasks />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

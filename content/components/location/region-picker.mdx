@@ -1,0 +1,34 @@
+---
+title: "Region picker"
+description: "Pick a deployment region from a list with a map above it."
+tag: geo-region-picker
+updated: "2026-10-03"
+---
+
+<ComponentPreview tag="geo-region-picker" />
+
+## Installation
+
+<Install tag="geo-region-picker" />
+
+## Usage
+
+<Usage tag="geo-region-picker" />
+
+## Behaviour
+
+Pick a deployment region from a list with a map above it. The selection reticle travels to the new region along the great-circle path with a comet tail, and the land dots under it are magnified as it passes.
+
+Give it a `from` location and every region shows an estimated round trip, with a dotted line from that location to the region you point at. It submits with forms through a hidden input.
+
+## API reference
+
+### Ref
+
+`ref` points at the root `HTMLDivElement`.
+
+## Theming
+
+Styled with Tailwind classes on your shadcn theme tokens, so light and dark follow your theme. The accent comes from `--lumesec`. See [Theming](/docs/theming).
+
+<RelatedComponents tag="geo-region-picker" />

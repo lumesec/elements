@@ -1,0 +1,77 @@
+{
+  "kind": "react",
+  "summary": "CO₂, fine dust and VOC readings with their bands, beside a room in section whose air is drawn as particles that a draft carries out.",
+  "props": [
+    { "name": "co2", "type": "number", "default": "1180", "description": "CO₂ in ppm, 0-10000. A new value replaces the shown one, also while the simulation runs." },
+    { "name": "pm25", "type": "number", "default": "14", "description": "Fine dust PM2.5 in µg/m³, 0-1000. A new value replaces the shown one." },
+    { "name": "voc", "type": "number", "default": "160", "description": "VOC index, 0-500. A new value replaces the shown one." },
+    { "name": "ventilating", "type": "boolean", "default": "-", "description": "Controlled window state: true while the window is open. Use with `onVentilatingChange`." },
+    { "name": "defaultVentilating", "type": "boolean", "default": "false", "description": "Initial window state when uncontrolled." },
+    { "name": "simulate", "type": "boolean", "default": "true", "description": "While ventilating, lowers the shown values with the air-change model once per second until new readings arrive, and closes the window by itself near the outdoor CO₂ level. Turn it off for live sensor data." },
+    { "name": "outdoorCo2", "type": "number", "default": "420", "description": "Outdoor CO₂ level in ppm that the room decays toward." },
+    { "name": "airChangesPerHour", "type": "number", "default": "8", "description": "Air changes per hour with the window open, 0.1-100." },
+    { "name": "timeScale", "type": "number", "default": "60", "description": "Speed of the simulated decay: 60 means one simulated minute per second." },
+    { "name": "label", "type": "string", "default": "\"Living room\"", "description": "Heading, and the accessible name of the group." },
+    { "name": "locale", "type": "string", "default": "\"en-US\"", "description": "Locale for numbers." },
+    { "name": "onVentilatingChange", "type": "(ventilating: boolean) => void", "default": "-", "description": "Called when the button is pressed, and with `false` when the window closes by itself." }
+  ],
+  "extends": "div",
+  "ref": { "type": "HTMLDivElement", "methods": [] },
+  "subcomponents": [],
+  "keyboard": [
+    { "keys": "Tab", "action": "Moves to the Ventilate button." },
+    { "keys": "Space / Enter", "action": "Opens or closes the window." }
+  ],
+  "accessibility": [
+    "The card is a `role=\"group\"` labelled by its heading.",
+    "Ventilate is a native toggle button with `aria-pressed`. Its label reads Ventilate while the window is closed and Close window while it is open.",
+    "Each reading is a `role=\"group\"` named after it (CO₂, Fine dust PM2.5, VOC index) and holds the value, its unit and the band name as text, so colour is not the only cue. The rolling digits carry a visually hidden copy of the value.",
+    "Band changes are announced in a polite live region, such as \"Living room: CO₂ fair\". When the window closes by itself, a second polite live region says so, with the CO₂ level it closed at.",
+    "The room drawing (the section, both canvases and the sash) and the bars under the readings are `aria-hidden`.",
+    "The button has the collection's focus ring: a 2px `--lumesec` outline on keyboard focus only."
+  ],
+  "motion": "With reduced motion the particles stand still as a static field at the current density, the sash opens without swinging and there is no draft: static chevrons show stale air leaving through the upper half of the opening and fresh air coming in along the floor. Particle counts change at once, the bars jump, and values, band names and labels swap without rolling.",
+  "notes": [
+    "Bands: CO₂ up to 800 ppm is Good, up to 1000 Fair, up to 1400 Poor, above Bad. PM2.5 up to 9 µg/m³ is Good, up to 35.4 Moderate, up to 55.4 Sensitive groups, above Unhealthy. The VOC index up to 100 is Good, up to 200 Fair, above Poor. Values show as whole numbers and are banded as shown. Good chips use `--lumesec-success`, the middle bands `--lumesec-warning`, the rest `--destructive`.",
+    "The line under the heading reads \"Air is good\", \"fair\", \"poor\" or \"bad\" after the worst of the three bands, and \"Ventilating\" with the time the window has been open while it is. With `simulate` that time is simulated, so at the default `timeScale` it counts one minute per second. The root carries `data-state=\"ventilating\" | \"closed\"` and `data-air` with the overall word.",
+    "Each reading has a dotted bar of 2px dots on a 4px grid over a fixed scale: CO₂ 400-2000 ppm, PM2.5 0-75 µg/m³, VOC 0-500. Band boundaries are hairlines, and a marker shows the value. The bar springs to a new value with a small overshoot.",
+    "The room is drawn in section: walls, ceiling and floor as hairline bands, a radiator at the left wall and a window 46px high in the middle of the right wall, whose sash is hinged at its top and swings out to -32° in 420 ms.",
+    "CO₂ is drawn as 1.5px particles, one per 6 ppm above 380 (8 to 520), in `--muted-foreground` at 50 % while the band is Good, `--lumesec-warning` while Fair and `--destructive` above. Fine dust is drawn as 2.5px grains in `--foreground` at 45 %, four per µg/m³ (at most 160), moving at half speed. When a count changes, at most 8 particles a frame fade in at random places or fade out where they are.",
+    "The air turns over in one slow convection cell, up at the radiator and down at the window, from a stream function, with curl-noise turbulence, Brownian jitter and bounces at the walls. Both flows are divergence-free, so the density stays even.",
+    "Ventilate builds a draft over 600 ms: the convection speeds up, and the particles the falling CO₂ level no longer needs, those nearest to the window first, are pulled to the upper half of the opening. They pass through it onto a canvas that reaches 40px past the room, rise a little and fade as they leave the card. Fresh air comes in through the lower half of the opening as `--lumesec-info` particles, about 150 a second, which sink, spread along the floor and fade after 2 s.",
+    "With `simulate`, the readings fall from where they stood when the window opened, or when a prop last changed: CO₂ follows `C(t) = Cout + (C0 - Cout) · e^(-ACH · t / 3600)` with `t` in simulated seconds, and PM2.5 and the VOC index fall at 0.8 times that rate toward 5 µg/m³ and 80. The shown values update once per second and roll down; the particle counts follow the smooth curve. At the defaults the room goes from 1,180 to 480 ppm in about 19 s.",
+    "Once CO₂ reaches `outdoorCo2` + 60 ppm the window closes by itself and `onVentilatingChange(false)` fires once. If the window opens with CO₂ already at or below that level, it stays open until it is closed. Simulated values stay after the window closes, until new props arrive.",
+    "The particles keep moving while the card is on screen: at 30 fps with the window closed and at the full frame rate while the draft runs. The animation pauses off screen.",
+    "From a container width of 520px the readings sit in a column on the left (42 %) and the room on the right (58 %), so the draft leaves through the card's right edge; below that, the room is full width and 220px tall with the readings under it. The card is at most 660px wide and fits a 375px screen."
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass the sensor readings as `co2`, `pm25` and `voc`, and set `simulate={false}` when they are live. Without them the card shows demo readings of 1,180 ppm, 14 µg/m³ and a VOC index of 160. A prop that changes replaces its shown value; nothing invented is mixed in."
+  },
+  "tokens": [
+    "--lumesec",
+    "--lumesec-success",
+    "--lumesec-warning",
+    "--lumesec-info",
+    "--destructive",
+    "--foreground",
+    "--muted-foreground",
+    "--muted",
+    "--card",
+    "--card-foreground",
+    "--border"
+  ],
+  "usage": "import * as React from \"react\";\n\nimport { HomeAirQuality } from \"@/components/lumesec/home-air-quality\";\n\nexport function Example() {\n  const [open, setOpen] = React.useState(false);\n  return (\n    <HomeAirQuality\n      label=\"Office\"\n      co2={1240}\n      pm25={8}\n      voc={120}\n      ventilating={open}\n      onVentilatingChange={setOpen}\n    />\n  );\n}\n",
+  "playground": {
+    "props": { "label": "Living room" },
+    "controls": [
+      { "name": "co2", "kind": "number", "options": null, "default": "1180" },
+      { "name": "pm25", "kind": "number", "options": null, "default": "14" },
+      { "name": "voc", "kind": "number", "options": null, "default": "160" },
+      { "name": "defaultVentilating", "kind": "boolean", "options": null, "default": "false" },
+      { "name": "simulate", "kind": "boolean", "options": null, "default": "true" },
+      { "name": "timeScale", "kind": "number", "options": null, "default": "60" },
+      { "name": "label", "kind": "string", "options": null, "default": "Living room" }
+    ]
+  }
+}

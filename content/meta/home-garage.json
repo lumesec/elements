@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A sectional garage door seen from outside, with the wall above the opening cut away, so you can see the panels turn into the ceiling track one by one ",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { HomeGarage } from \"@/components/lumesec/home-garage\";\n\nexport function Example() {\n  return <HomeGarage />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

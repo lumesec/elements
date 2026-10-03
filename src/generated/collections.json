@@ -84,6 +84,93 @@
     "updated": "2026-09-30"
   },
   {
+    "slug": "location",
+    "title": "Location",
+    "prefix": "geo-",
+    "summary": "Globes, maps and connection lines for locations, visitors, sign-ins, latency and traffic between regions.",
+    "description": "Where things happen and how they connect: dot globes, partial globes and flat maps drawn from an embedded world dataset, with no map tiles. The dots carry the motion; every label and number stays real text.",
+    "count": 30,
+    "kind": "react",
+    "kits": [
+      "location"
+    ],
+    "family": null,
+    "groups": [
+      "Globes",
+      "Maps & traffic",
+      "Network & latency",
+      "Access & security",
+      "Inputs & time"
+    ],
+    "updated": "2026-10-03"
+  },
+  {
+    "slug": "image-generation",
+    "title": "Image Generation",
+    "prefix": "img-",
+    "hidden": true,
+    "summary": "Image reveals and generation tools: mosaics, dither, halftone, particles, prompt cards, variations, inpainting.",
+    "description": "Each component shows one real way an image can arrive or be made: exact area averages, actual dither and DCT passes, true seam carving, an honest denoise preview. Images keep their own colours; masks, fronts, ants and dot lattices come from your theme.",
+    "count": 30,
+    "kind": "react",
+    "kits": [
+      "image-generation"
+    ],
+    "family": null,
+    "groups": [
+      "Reveals",
+      "Coarse to fine",
+      "Print & pattern",
+      "Generation",
+      "Editing"
+    ],
+    "updated": "2026-10-03"
+  },
+  {
+    "slug": "tasks-notes",
+    "title": "Tasks & Notes",
+    "prefix": "tn-",
+    "hidden": true,
+    "summary": "Task rows, capture, scheduling, habits and note editing, with the effect saved for the moment that matters.",
+    "description": "Thirty native React components for to-do and note-taking apps: task rows that complete with a travelling strike, natural-language capture, scheduling and planning controls, habit and focus tools, and a block editor with its companions. Text stays real DOM text; dot lattices, sparks and ink are the effect layer.",
+    "count": 30,
+    "kind": "react",
+    "kits": [
+      "tasks-notes"
+    ],
+    "family": null,
+    "groups": [
+      "Tasks",
+      "Capture & time",
+      "Habits & focus",
+      "Notes",
+      "Organise & recover"
+    ],
+    "updated": "2026-10-03"
+  },
+  {
+    "slug": "smart-home",
+    "title": "Smart Home",
+    "prefix": "home-",
+    "hidden": true,
+    "summary": "Lights, climate, covers, energy, water and alarms for a home, with light, heat and current drawn as dots.",
+    "description": "Thirty-two components for the devices in a home: lights, heating and air, covers, energy and water, locks and sensors, rooms and automations. Readings and controls are regular interface; light, heat, air, water and current are the dots, and they move when the device does.",
+    "count": 32,
+    "kind": "react",
+    "kits": [
+      "smart-home"
+    ],
+    "family": null,
+    "groups": [
+      "Lighting",
+      "Climate & shading",
+      "Energy & water",
+      "Security & safety",
+      "Rooms & automation"
+    ],
+    "updated": "2026-10-03"
+  },
+  {
     "slug": "network",
     "title": "Network",
     "prefix": "ln-",

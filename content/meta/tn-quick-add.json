@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "Type a task in plain words.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { TnQuickAdd } from \"@/components/lumesec/tn-quick-add\";\n\nexport function Example() {\n  return <TnQuickAdd />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

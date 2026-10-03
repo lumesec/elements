@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "A heating schedule for the week: seven rows of 24 hours, with blocks at their target temperatures.",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { HomeSchedule } from \"@/components/lumesec/home-schedule\";\n\nexport function Example() {\n  return <HomeSchedule />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

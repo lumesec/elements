@@ -1,0 +1,82 @@
+{
+  "kind": "react",
+  "summary": "A radiator valve and its radiator. Opening the valve lets hot water in, and the fins warm one after another from the inlet, top first.",
+  "props": [
+    { "name": "value", "type": "number", "default": "-", "description": "Controlled target in °C. Use with `onValueChange`. Clamped to `min`-`max`." },
+    { "name": "defaultValue", "type": "number", "default": "21", "description": "Initial target in °C when uncontrolled." },
+    { "name": "currentTemperature", "type": "number", "default": "19.2", "description": "Measured room temperature in °C. Shown as the `Room` reading, and used to estimate the valve opening when `valve` is omitted." },
+    { "name": "valve", "type": "number", "default": "-", "description": "Valve opening reported by the device, 0-100. When given it is used as is, in every mode. When omitted it is estimated with `estimateRadiatorValve`." },
+    { "name": "mode", "type": "RadiatorMode", "default": "-", "description": "Controlled mode, `\"auto\" | \"boost\" | \"off\"`. Use with `onModeChange`." },
+    { "name": "defaultMode", "type": "RadiatorMode", "default": "\"auto\"", "description": "Initial mode when uncontrolled." },
+    { "name": "windowOpen", "type": "boolean", "default": "false", "description": "A window in the room is open: the estimated valve closes, the status reads `Paused · window open`, the Boost countdown stops and a cold draft runs across the fins." },
+    { "name": "boostSeconds", "type": "number", "default": "300", "description": "Length of Boost in seconds. Changing it during Boost starts the countdown over." },
+    { "name": "fins", "type": "number", "default": "10", "description": "Number of fins, 6 to 16. At most 8 are drawn when the drawing is narrower than 300px." },
+    { "name": "min", "type": "number", "default": "5", "description": "Lowest target in °C." },
+    { "name": "max", "type": "number", "default": "30", "description": "Highest target in °C. At least `min` + 1." },
+    { "name": "step", "type": "number", "default": "0.5", "description": "Step of the target in the display unit. The target shows as many decimals as the step (at most 2)." },
+    { "name": "unit", "type": "TemperatureUnit", "default": "\"C\"", "description": "Display unit, `\"C\" | \"F\"`. Props and callbacks stay in Celsius." },
+    { "name": "battery", "type": "number | null", "default": "68", "description": "Battery level of the valve in percent. `null` hides the chip." },
+    { "name": "label", "type": "string", "default": "\"Bedroom radiator\"", "description": "Heading, the accessible name of the group, and part of the names of the target and the mode control." },
+    { "name": "locale", "type": "string", "default": "\"en-US\"", "description": "Locale for numbers." },
+    { "name": "disabled", "type": "boolean", "default": "false", "description": "Dims the stepper and the mode control and ignores their input. The drawing keeps following the props." },
+    { "name": "onValueChange", "type": "(value: number) => void", "default": "-", "description": "Called with the new target in °C on each step: per click, per repeat while a button is held and per key press." },
+    { "name": "onModeChange", "type": "(mode: RadiatorMode) => void", "default": "-", "description": "Called when a mode is picked, and with `\"auto\"` when Boost runs out." }
+  ],
+  "extends": "div",
+  "ref": { "type": "HTMLDivElement", "methods": [] },
+  "subcomponents": [],
+  "keyboard": [
+    { "keys": "ArrowUp / ArrowRight", "action": "Raises the target by `step` (target focused)." },
+    { "keys": "ArrowDown / ArrowLeft", "action": "Lowers the target by `step` (target focused)." },
+    { "keys": "PageUp / PageDown", "action": "Raises or lowers the target by 2 degrees in the display unit (at least one step)." },
+    { "keys": "Home / End", "action": "Sets the target to `min` or `max`." },
+    { "keys": "Arrow keys, Home, End (mode group)", "action": "Move the selection between Auto, Boost and Off." }
+  ],
+  "accessibility": [
+    "The root is a `role=\"group\"` named by the heading (`label`).",
+    "The target is a `role=\"spinbutton\"` named \"<label> target\", with `aria-valuemin`, `aria-valuemax` and `aria-valuenow` in the display unit and an `aria-valuetext` such as \"21.5 °C\". The minus and plus buttons are named Lower target and Raise target; they are pointer targets outside the tab order.",
+    "The modes are a `HomeSegmented` radio group named \"<label> mode\", with roving focus.",
+    "The status line is `aria-hidden`; a visually hidden polite live region announces it instead, such as \"Bedroom radiator: Heating\". During Boost a visually hidden text gives the time left, such as \"Boost ends in 4:59\".",
+    "The valve head states the opening in text, read as \"Valve 42 % open\". The room temperature is plain text next to its `Room` label.",
+    "Both canvases, the scale ring and the Boost ring are `aria-hidden`."
+  ],
+  "motion": "With reduced motion the valve and the fins jump to their new levels, there is no warm air, no draft and no shimmer in the fins, and the water in the pipes is drawn as static chevrons pointing along the flow. The Boost ring steps with the countdown instead of emptying smoothly, and digits and the status swap without rolling.",
+  "notes": [
+    "Values are in Celsius in every prop and callback. With `unit=\"F\"` the stepper shows and snaps in Fahrenheit, so a target of 70 °F reports about 21.11 °C.",
+    "`estimateRadiatorValve(mode, currentTemperature, target, windowOpen?)` is exported and returns 0-100: 0 when off or with a window open, 100 during Boost, otherwise `clamp((target - current) / 2, 0, 1)` as a percentage. The component uses it when `valve` is omitted; a simulation can use it to drive the room temperature, as the demo does.",
+    "The status reads Off when the mode is off, `Paused · window open` with a window open, Boost during Boost, and otherwise Heating while the valve is open or Holding while it is closed. It rolls up toward Boost and down toward Off.",
+    "The valve head on the left shows the opening in `RollDigits` and a scale ring whose `--lumesec` arc follows the opening as the valve motor moves (half-life 300 ms). During Boost a `--lumesec` ring around the head empties as the time runs out, and the status line shows the countdown (`4:59`). While a window is open the countdown stops and the ring turns grey.",
+    "Hot water fills the fins from the inlet: fin i is reached `i × 0.35 s / max(opening, 0.15)` after the valve opens, then warms toward `opening × (1 - 0.06 i)` with a 1.2 s time constant and fills from the top with a jittered, brighter front. Dots are cooler toward the bottom of each fin. When the valve closes, the fins cool with a 6 s time constant, 3.5 s in a draft.",
+    "Each fin holds a lattice of 2px dots on a 4px pitch. Cold dots are `--muted-foreground` at 22 %; warm dots mix from `--muted-foreground` to `--lumesec-warning`, and the hottest mix further toward `--lumesec-glint` on dark themes or a deeper amber on light ones. On dark themes hot fins also glow and the dots are drawn additively.",
+    "While the valve is open, water dots run up the supply pipe into the radiator and out of the return at a speed proportional to the opening, and a faint wave runs down inside the fins. About four dots of warm air a second rise from fins above half heat and fade out before they reach the heading.",
+    "With a window open, 20 `--lumesec-info` dots stream right to left across the fins at about 60 px/s with a sine wobble, on a canvas that reaches 40px past the drawing, so the draft leaves the card on both sides.",
+    "A radiator whose valve is open at mount starts warm. After the valve has been closed for about 8 s, reopening it sweeps the heat across the fins again.",
+    "The card is at most 380px wide and fits a 375px screen. The drawing is 150px tall; with less than 300px of width at most 8 fins are drawn.",
+    "The animation runs only while the drawing is on screen and stops when the fins have settled and the valve is closed. Colours follow the theme and are re-read when it changes."
+  ],
+  "tokens": [
+    "--lumesec",
+    "--lumesec-glint",
+    "--lumesec-warning",
+    "--lumesec-info",
+    "--foreground",
+    "--muted-foreground",
+    "--muted",
+    "--card",
+    "--border"
+  ],
+  "usage": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { HomeRadiator, type RadiatorMode } from \"@/components/lumesec/home-radiator\";\n\nexport function Example() {\n  const [target, setTarget] = React.useState(21);\n  const [mode, setMode] = React.useState<RadiatorMode>(\"auto\");\n  return (\n    <HomeRadiator\n      label=\"Bedroom radiator\"\n      value={target}\n      onValueChange={setTarget}\n      mode={mode}\n      onModeChange={setMode}\n      currentTemperature={19.6}\n      valve={42}\n    />\n  );\n}\n",
+  "playground": {
+    "props": { "label": "Bedroom radiator" },
+    "controls": [
+      { "name": "defaultValue", "kind": "number", "options": null, "default": "21" },
+      { "name": "currentTemperature", "kind": "number", "options": null, "default": "19.2" },
+      { "name": "defaultMode", "kind": "enum", "options": ["auto", "boost", "off"], "default": "auto" },
+      { "name": "windowOpen", "kind": "boolean", "options": null, "default": "false" },
+      { "name": "fins", "kind": "number", "options": null, "default": "10" },
+      { "name": "unit", "kind": "enum", "options": ["C", "F"], "default": "C" },
+      { "name": "label", "kind": "string", "options": null, "default": "Bedroom radiator" },
+      { "name": "disabled", "kind": "boolean", "options": null, "default": "false" }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "react",
+  "summary": "An image built up the way an illustrator works: ink lines first, traced along the picture's edges like pen strokes, then flat tonal values, then a col",
+  "props": [],
+  "extends": "div",
+  "ref": {
+    "type": "HTMLDivElement",
+    "methods": []
+  },
+  "subcomponents": [],
+  "keyboard": [],
+  "accessibility": [],
+  "motion": "",
+  "notes": [],
+  "tokens": [],
+  "usage": "import { ImgStages } from \"@/components/lumesec/img-stages\";\n\nexport function Example() {\n  return <ImgStages />;\n}\n",
+  "playground": {
+    "props": {},
+    "controls": []
+  }
+}

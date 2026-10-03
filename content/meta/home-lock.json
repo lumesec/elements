@@ -1,0 +1,75 @@
+{
+  "kind": "react",
+  "summary": "A smart lock drawn as a section through door and frame. Locking throws the bolt into the strike on a spring, and a shock runs through the frame.",
+  "props": [
+    { "name": "value", "type": "LockState", "default": "-", "description": "Controlled state: `\"locked\" | \"unlocked\"`. Use with `onValueChange`. Any other string counts as locked." },
+    { "name": "defaultValue", "type": "LockState", "default": "\"locked\"", "description": "Initial state when uncontrolled." },
+    { "name": "jammed", "type": "boolean", "default": "false", "description": "The bolt is stuck. It stops halfway, the strike shows the jam, the chip `Jammed · check the door` appears and every change is blocked, auto-lock included." },
+    { "name": "doorOpen", "type": "boolean", "default": "false", "description": "Door contact state. The door edge swings away from the frame, the chip reads `Door open`, locking is refused and auto-lock pauses." },
+    { "name": "autoLockSeconds", "type": "number", "default": "30", "description": "Locks again this many seconds after unlocking, counted while the door is closed and the bolt is free. Opening the door pauses the count and closing it starts it over. 0 turns auto-lock off. Values are clamped to 0 to 86,400." },
+    { "name": "holdToUnlock", "type": "boolean", "default": "true", "description": "Requires a press and hold to unlock. When false, a single press unlocks. Locking always takes a single press." },
+    { "name": "holdMs", "type": "number", "default": "700", "description": "Hold time to unlock, in milliseconds, clamped to 150 to 5000." },
+    { "name": "battery", "type": "number | null", "default": "82", "description": "Battery level in percent, clamped to 0 to 100. The chip turns amber below 20 and red below 10. `null` hides the chip." },
+    { "name": "label", "type": "string", "default": "\"Front door\"", "description": "The door's name: the heading, the switch's accessible name and the name used in announcements." },
+    { "name": "disabled", "type": "boolean", "default": "false", "description": "Dims and disables the button and drops a hold in progress. Auto-lock keeps running." },
+    { "name": "onValueChange", "type": "(value: LockState) => void", "default": "-", "description": "Called when the lock locks or unlocks, including auto-lock. Not called for refused attempts." }
+  ],
+  "extends": "div",
+  "ref": { "type": "HTMLDivElement", "methods": [] },
+  "subcomponents": [],
+  "keyboard": [
+    { "keys": "Space / Enter", "action": "While unlocked: lock. While locked: hold for `holdMs` to unlock, or press once when `holdToUnlock` is false. Key repeat is ignored, and releasing the key early cancels the hold." },
+    { "keys": "Escape", "action": "Cancels a hold in progress; the bolt springs home." }
+  ],
+  "accessibility": [
+    "The root is a `role=\"group\"` named by the visible label.",
+    "The round button is a native button with `role=\"switch\"`, named by the label. `aria-checked` is true while the lock is locked, also while the bolt is still travelling.",
+    "`aria-describedby` points at the hint under the status: `Hold to unlock`, `Keep holding`, `Locks in 0:24 · press to lock`, `Auto-lock paused · door open`, `Close the door first` or the jam chip.",
+    "While jammed the button has `aria-disabled=\"true\"` but stays focusable, and the chip `Jammed · check the door` is a `role=\"alert\"`.",
+    "A visually hidden `role=\"status\"` region announces each change, for example \"Front door unlocked.\" and \"Front door locked automatically.\", and refused presses (\"Close the door first.\").",
+    "A click without a pointer or key press, as assistive technology sends it, cannot be held, so it locks or unlocks at once.",
+    "The status, the hint, the countdown and the chips are regular text. The section canvas, the effects canvas, the ring and the padlock glyph are `aria-hidden`."
+  ],
+  "motion": "With reduced motion the bolt and the door jump to their positions, and there is no shock ring, sparks, flash, card pop, reseat pop, tremble or red static: a jam shows its steady red dither and outline at once. The status swaps instead of rolling, the countdown digits swap, the ring steps once a second, and hold progress shows only in the ring while the bolt stays home until the hold completes.",
+  "notes": [
+    "The section is a top-down cut through the lock: the door edge on the left (0 to 58 % of the width, with the mortise the bolt runs in) and the frame on the right (from 64 %, with the door stop above the gap and a 34 x 16 px strike pocket). Both are 1.75 px dots on a 4 px lattice with hairline outlines; the strike plate is 2 px on the jamb face. The labels `Door` and `Frame` are regular text above the drawing.",
+    "The bolt is a 52 x 14 px bar on a spring (stiffness 520, damping 0.55) that follows a motor target, which covers the full travel in 0.3 s. On a lock it overshoots against the bottom of the pocket. The status reads `Locking` from the change until the bolt reaches the strike.",
+    "When the bolt reaches the strike, a shock ring runs through the frame lattice at 340 px/s: dots within ±5 px of the ring turn `--lumesec` and toward `--lumesec-shine`, fading with distance, and the door edge takes 40 % of it. At the same moment 16 sparks fly out to the right past the card edge, the strike flashes, the card pops (scale 0.98 to 1.01 to 1 over 260 ms) and the padlock's shackle closes. While locked, the frame around the strike keeps a dithered `--lumesec` seal and the plate turns `--lumesec`, so the locked state reads at rest.",
+    "Unlocking with `holdToUnlock`: the bolt pulls back with the hold, barely in the first 15 % (like a latch that resists) and then on an ease-in-out, while a 2 px ring around the button fills clockwise. Letting go early, sliding more than 24 px off the button or pressing Escape springs the bolt home, and it seats with a weaker shock and a small pop of the button. A completed hold unlocks; the release that follows does nothing.",
+    "After unlocking with the door closed, the ring drains clockwise over `autoLockSeconds` and the hint counts down in rolling digits. The countdown runs on a timer, so the door also locks while the card is off screen. With `autoLockSeconds={0}` the ring empties and the hint reads `Press to lock`.",
+    "Pressing to lock while `doorOpen` is true shakes the card and shows `Close the door first` in amber for 2.4 s. An open door also swings the door edge 22 px away from the frame.",
+    "A new jam stops the bolt halfway, where it trembles by ±1 px at 30 Hz for 600 ms, while dots around the strike show red static at 30 fps for 1.4 s; then the pocket and the bolt keep a steady `--destructive` outline over a red dither. The card shakes once. A jam that is present at mount shows the steady state directly. Clearing a jam on a locked door finishes the throw, with the full lock effect.",
+    "The animation loop runs only while the card is on screen and stops once the bolt, the door and the effects have settled; during a non-reduced countdown it only updates the ring. Colours follow the theme and are re-read when it changes."
+  ],
+  "data": {
+    "kind": "input",
+    "note": "Pass the device's readings as props: `value` (or `defaultValue`) for the bolt, `doorOpen` from the door contact, `jammed` from the motor's fault state and `battery` in percent. `battery` shows a placeholder of 82 % while it is undefined; pass `null` for a lock that does not report one. Nothing else is invented."
+  },
+  "tokens": [
+    "--lumesec",
+    "--lumesec-glint",
+    "--lumesec-shine",
+    "--lumesec-warning",
+    "--destructive",
+    "--foreground",
+    "--muted-foreground",
+    "--card",
+    "--card-foreground",
+    "--border"
+  ],
+  "usage": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { HomeLock, type LockState } from \"@/components/lumesec/home-lock\";\n\nexport function Example({ doorOpen, battery }: { doorOpen: boolean; battery: number }) {\n  const [state, setState] = React.useState<LockState>(\"locked\");\n  return (\n    <HomeLock\n      label=\"Front door\"\n      value={state}\n      onValueChange={setState}\n      doorOpen={doorOpen}\n      battery={battery}\n      autoLockSeconds={60}\n    />\n  );\n}\n",
+  "playground": {
+    "props": { "label": "Front door" },
+    "controls": [
+      { "name": "defaultValue", "kind": "enum", "options": ["locked", "unlocked"], "default": "locked" },
+      { "name": "doorOpen", "kind": "boolean", "options": null, "default": "false" },
+      { "name": "jammed", "kind": "boolean", "options": null, "default": "false" },
+      { "name": "autoLockSeconds", "kind": "number", "options": null, "default": "30" },
+      { "name": "holdToUnlock", "kind": "boolean", "options": null, "default": "true" },
+      { "name": "holdMs", "kind": "number", "options": null, "default": "700" },
+      { "name": "battery", "kind": "number", "options": null, "default": "82" },
+      { "name": "label", "kind": "string", "options": null, "default": "Front door" },
+      { "name": "disabled", "kind": "boolean", "options": null, "default": "false" }
+    ]
+  }
+}
